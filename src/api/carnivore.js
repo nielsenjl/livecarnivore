@@ -44,6 +44,12 @@ async function schema(db) {
   }
 }
 
+function canadianArea(value) {
+  const code = value.trim().toUpperCase();
+  return /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z](?:[\s-]*\d[ABCEGHJ-NPRSTV-Z]\d)?$/.test(code)
+    ? code.slice(0, 3) : '';
+}
+
 async function geocode(cc, zip) {
   if (ZIPPO.has(cc)) {
     const code = cc === "GB" ? zip.toUpperCase().split(" ")[0] : zip;
@@ -132,7 +138,8 @@ export async function onRequest({ request, env }) {
 
   const email = clean(b.email, 120).toLowerCase();
   const cc = clean(b.cc, 2).toUpperCase();
-  const zip = clean(b.zip, 12);
+  const zip = cc === "CA" ? canadianArea(String(b.zip ?? "")) : clean(b.zip, 12);
+  if (cc === "CA" && !zip) return json({ error: "Enter a Canadian postal code or its first three characters." }, 400);
   let name = clean(b.name, 40);
   const goal = GOALS.includes(b.goal) ? b.goal : "strict";
 
