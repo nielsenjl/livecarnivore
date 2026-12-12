@@ -770,10 +770,19 @@ q.addEventListener('keydown',function(e){
 res.addEventListener('mousedown',function(e){var li=e.target.closest('li');if(li){e.preventDefault();choose(items[+li.dataset.i]);}});
 q.addEventListener('blur',function(){setTimeout(function(){items=[];render();},150);});
 
+/* ---------- staging copy: test keys, banner, no indexing ---------- */
+var LIVE=/(^|\.)livecarnivore\.org$/.test(location.hostname);
+if(!LIVE){
+  var b=document.createElement('div');b.textContent='Staging \u2014 test copy. Sign-ups here go to a test database, not the real map.';
+  b.style.cssText='position:sticky;top:0;z-index:30;background:#2A1D17;color:#F3E9DC;text-align:center;font:600 15px/1.4 sans-serif;padding:8px 12px';
+  document.body.insertBefore(b,document.body.firstChild);
+  var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);
+}
+
 /* ---------- "are you human" check (Cloudflare Turnstile) ---------- */
 var tsToken='',tsId=null;
 window.onTurnstile=function(){
-  tsId=turnstile.render('#cf-turnstile',{sitekey:'0x4AAAAAAGsc7WaAc1Pbrqlq',appearance:'interaction-only',theme:'light',action:'signup',
+  tsId=turnstile.render('#cf-turnstile',{sitekey:LIVE?'0x4AAAAAAGsc7WaAc1Pbrqlq':'1x00000000000000000000AA',appearance:'interaction-only',theme:'light',action:'signup',
     callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});
 };
 function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.reset(tsId);}catch(e){}}

@@ -4,12 +4,20 @@ World Carnivore Month: an interactive globe where people sign up and drop a pin 
 plus what to eat, common questions, links to carnivore doctors and creators, and sponsors.
 
 ## How it's hosted
-- Cloudflare Worker (`livecarnivore`) connected to this repo. Every push to `main` builds and deploys to livecarnivore.org.
-  Other branches get a preview URL; use one to check changes before merging.
-- `wrangler.jsonc` is the config: static files from `public/`, code entry `src/worker.js`, D1 database bound as `DB`.
-- `public/index.html` is the whole page (markup, styles and script in one file).
+- Two Cloudflare Workers, both built from this repo by Workers Builds (config in `wrangler.jsonc`):
+  - `main` branch -> **production** Worker `livecarnivore` -> https://livecarnivore.org (real database `livecarnivore`, real Turnstile keys)
+  - any other branch (use `staging`) -> **staging** Worker `livecarnivore-staging` -> https://livecarnivore-staging.nielsenj.workers.dev
+    (test database `livecarnivore-staging`, Cloudflare's always-pass Turnstile test keys, "Staging" banner, not indexed)
+  - Build settings: production deploy command `npx wrangler deploy`; preview branches `npx wrangler deploy --env staging`.
+- `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
-  Tables are created on first request.
+  Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
+
+## Workflow (required)
+1. Work on the `staging` branch (or a feature branch). Push it; it deploys to the staging URL only.
+2. Test there: page loads on desktop and phone width, sign-up saves, map/search work, no console errors.
+3. Only then merge into `main` (that deploys to livecarnivore.org) and spot-check production.
+Never push untested changes straight to `main`. Never test sign-ups against the production database.
 
 ## Rules
 - Participant emails are never returned by the API or shown on the page. Pins sit at the ZIP centre, never an address.
