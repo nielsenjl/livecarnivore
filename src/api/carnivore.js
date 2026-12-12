@@ -1,9 +1,9 @@
 // World Carnivore Month sign-ups for livecarnivore.org
 // Stored in Cloudflare D1 (binding name: DB), table cm_participants.
 //
-// GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,zip,lat,lng,goal,joined,social}]}
+// GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,lat,lng,goal,joined,social}]}
 //                        (email is never returned)
-// POST /api/carnivore  JSON {name,email,cc,zip,state,city,lat,lng,goal,social_platform,social_handle,consent,website,turnstile}
+// POST /api/carnivore  JSON {name,email,cc,zip,showCity,state,city,lat,lng,goal,social_platform,social_handle,consent,website,turnstile}
 //                       turnstile = Cloudflare Turnstile token, checked when the TURNSTILE_SECRET secret is set on the Worker
 //                        -> {ok, participant} ; same email again updates that person's entry
 //
@@ -39,7 +39,7 @@ async function schema(db) {
       state TEXT, city TEXT, zip TEXT, lat REAL, lng REAL, goal TEXT, created TEXT, updated TEXT)`),
     db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)"),
   ]);
-  for (const col of ["social_platform TEXT", "social_handle TEXT"]) {
+  for (const col of ["social_platform TEXT", "social_handle TEXT", "show_city INTEGER NOT NULL DEFAULT 0"]) {
     try { await db.prepare("ALTER TABLE cm_participants ADD COLUMN " + col).run(); } catch (e) {} // already there
   }
 }
@@ -105,9 +105,10 @@ async function ipHash(request) {
   return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Apply the same one-degree grid to legacy pins and new submissions.
 const publicRow = (r) => ({
-  id: r.id, name: r.name, cc: r.cc, country: r.country, state: r.state, city: r.city, zip: r.zip,
-  lat: r.lat, lng: r.lng, goal: r.goal, joined: r.created,
+  id: r.id, name: r.name, cc: r.cc, country: r.country, state: r.state, city: r.show_city === 1 ? r.city : "",
+  lat: Math.round(r.lat), lng: Math.round(r.lng), goal: r.goal, joined: r.created,
   social: r.social_platform && r.social_handle ? { platform: r.social_platform, handle: r.social_handle } : null,
 });
 
@@ -118,7 +119,7 @@ export async function onRequest({ request, env }) {
 
   if (request.method === "GET") {
     const { results } = await db.prepare(
-      "SELECT id,name,cc,country,state,city,zip,lat,lng,goal,created,social_platform,social_handle FROM cm_participants ORDER BY id DESC LIMIT 20000"
+      "SELECT id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle FROM cm_participants ORDER BY id DESC LIMIT 20000"
     ).all();
     return json({ count: results.length, participants: results.map(publicRow) });
   }
@@ -171,13 +172,13 @@ export async function onRequest({ request, env }) {
   const ts = new Date().toISOString();
 
   const row = await db.prepare(
-    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,created,updated)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,show_city,created,updated)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(email) DO UPDATE SET name=excluded.name, cc=excluded.cc, country=excluded.country, state=excluded.state,
        city=excluded.city, zip=excluded.zip, lat=excluded.lat, lng=excluded.lng, goal=excluded.goal,
-       social_platform=excluded.social_platform, social_handle=excluded.social_handle, updated=excluded.updated
-     RETURNING id,name,cc,country,state,city,zip,lat,lng,goal,created,social_platform,social_handle`
-  ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, sp || null, sh || null, ts, ts).first();
+       social_platform=excluded.social_platform, social_handle=excluded.social_handle, show_city=excluded.show_city, updated=excluded.updated
+     RETURNING id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle`
+  ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, sp || null, sh || null, b.showCity === true ? 1 : 0, ts, ts).first();
   await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
 
   return json({ ok: true, participant: publicRow(row) });
