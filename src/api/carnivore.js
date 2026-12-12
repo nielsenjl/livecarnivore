@@ -85,6 +85,12 @@ async function human(env, token, request) {
   try {
     const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
     const d = await r.json();
+    const codes = d["error-codes"] || [];
+    // If the problem is our own secret key (not the visitor), don't lock real people out. Log it so it gets fixed.
+    if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret")) {
+      console.error("Turnstile secret key is invalid: check TURNSTILE_SECRET on the Worker", codes);
+      return true;
+    }
     return d.success === true && (!d.hostname || HOSTS.includes(d.hostname));
   } catch (e) {
     return false;
