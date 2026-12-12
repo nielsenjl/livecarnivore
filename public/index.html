@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>World Carnivore Month — Join the map</title>
-<meta name="description" content="World Carnivore Month is every January: 31 days of eating meat, eggs and animal foods. Put your pin on the world map, see who else is in, and get answers to common questions.">
-<meta property="og:title" content="World Carnivore Month — Join the map">
+<title>Live Carnivore — World Carnivore Month map and carnivore resources</title>
+<meta name="description" content="Live Carnivore: carnivore doctors, creators, recipes, places to buy meat and community in one place, plus World Carnivore Month every January. Put your pin on the world map and see who else is in.">
+<meta property="og:title" content="Live Carnivore — World Carnivore Month 2027">
 <meta property="og:description" content="31 days of meat. Put your pin on the world map and see who else is in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://livecarnivore.org/">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="31 days. Just meat. A globe with a pin in Utah, and livecarnivore.org">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="World Carnivore Month — Join the map">
+<meta name="twitter:title" content="Live Carnivore — World Carnivore Month 2027">
 <meta name="twitter:description" content="31 days of meat. Put your pin on the world map and see who else is in.">
 <meta name="twitter:image" content="https://livecarnivore.org/og.png">
 <meta name="twitter:image:alt" content="31 days. Just meat. A globe with a pin in Utah, and livecarnivore.org">
@@ -36,7 +36,7 @@
 [hidden]{display:none!important}
 img.fl{width:21px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(42,29,23,.25)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-section[id],#join,#people,#about,#faq,#voices,#sponsors{scroll-margin-top:76px}
+section[id],#join,#people,#about,#faq,#resources,h3.cat,#sponsors{scroll-margin-top:76px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.6;
   background-image:radial-gradient(rgba(122,31,26,.035) 1px,transparent 1px),radial-gradient(rgba(42,29,23,.03) 1px,transparent 1px);
   background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
@@ -186,6 +186,14 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--blood);backgroun
 .voice h3{font-size:30px;margin-bottom:6px}
 .voice p{font-size:16px;color:var(--ink-soft);margin-bottom:12px}
 .voice .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:16px}
+.kicker{font-family:var(--display);font-weight:800;font-size:22px;color:var(--blood);margin:0 0 6px}
+.suggest{font-size:17px;max-width:62ch;margin-top:10px}
+h3.cat{font-size:34px;margin:56px 0 0}
+h3.cat+.voices{margin-top:14px}
+a.voice.add{display:block;text-decoration:none;color:var(--ink);padding-left:16px;border-left:2px dashed var(--twine)}
+a.voice.add h3{color:var(--blood)}
+a.voice.add .go{font-size:15px;text-decoration:underline}
+a.voice.add:hover{background:rgba(243,233,220,.7)}
 
 /* sponsors */
 .supported{padding:28px 0;border-bottom:1px solid var(--rule);background:rgba(243,233,220,.55)}
@@ -253,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .bar nav{order:3;width:100%;margin:0 -28px;padding:2px 28px 10px;gap:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .bar nav::-webkit-scrollbar{display:none}
   .bar nav a{white-space:nowrap;font-size:15px}
-  section[id],#join,#people,#about,#faq,#voices,#sponsors{scroll-margin-top:110px}
+  section[id],#join,#people,#about,#faq,#resources,h3.cat,#sponsors{scroll-margin-top:110px}
 }
 @media (max-width:560px){
   body{font-size:17px}
@@ -289,14 +297,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <header class="bar">
 <div class="wrap">
-<a class="brand" href="#top" aria-label="World Carnivore Month, back to top">
+<a class="brand" href="#top" aria-label="Live Carnivore, back to top">
 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34c0-14 12-24 26-22 10 2 14 10 12 18-3 12-16 22-28 20-6-1-10-7-10-16z" fill="#7A1F1A"/><path d="M24 34c2-6 8-10 14-9" stroke="#F3E9DC" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="41" cy="33" r="4" fill="#F3E9DC"/></svg>
-World Carnivore Month</a>
+Live Carnivore</a>
 <nav aria-label="Sections">
 <a href="#people">Who's in</a>
 <a href="#about">What to eat</a>
 <a href="#faq">Questions</a>
-<a href="#voices">Where to learn</a>
+<a href="#resources">Resources</a>
 <a href="#sponsors">Sponsors</a>
 </nav>
 <a class="btn" href="#join">Join the map</a>
@@ -306,6 +314,7 @@ World Carnivore Month</a>
 <main id="top">
 <section class="hero">
 <div class="hero-text">
+<p class="kicker">World Carnivore Month</p>
 <h1>31 days.<span>Just meat.</span></h1>
 <p class="when" id="when">January 1 – 31, 2027. Eat meat, eggs and other animal foods for one month, and put your pin on the map with everyone else doing it.</p>
 <div id="clock" aria-live="polite"></div>
@@ -490,18 +499,38 @@ World Carnivore Month</a>
 </div>
 </section>
 
-<section class="block" id="voices">
+<section class="block" id="resources">
 <div class="wrap">
-<h2>Where to learn more</h2>
-<p class="lede">Doctors and creators people in the carnivore community follow. These are their own sites and channels; this page isn't affiliated with any of them.</p>
+<h2>Carnivore resources</h2>
+<p class="lede">The people, places and communities that help you live carnivore all year. Everyone here asked to be listed or was picked by us. Nobody pays to be in this section, and listing someone isn't medical advice: talk to your own doctor before a big change in how you eat.</p>
+<p class="suggest">Run a ranch, write recipes, coach, host a podcast or know a resource that belongs here? <a href="mailto:contact@livecarnivore.org?subject=Suggest%20a%20resource%20for%20Live%20Carnivore">Email us</a> and we'll take a look. We review every listing before it goes up.</p>
+
+<h3 class="cat" id="res-people">Doctors, creators and podcasts</h3>
 <div class="voices">
 <div class="voice"><h3>Dr. Shawn Baker</h3><p>Orthopedic surgeon, author of <i>The Carnivore Diet</i> and the person behind World Carnivore Month. Co-founder of Revero.</p><div class="links"><a href="https://www.revero.com/" target="_blank" rel="noopener">Revero</a><a href="https://shawn-baker.com/" target="_blank" rel="noopener">Website</a><a href="https://www.youtube.com/@ShawnBakerMD" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/SBakerMD" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/shawnbaker1967/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="voice"><h3>Dr. Ken Berry</h3><p>Tennessee family physician, author of <i>Lies My Doctor Told Me</i>, known for the "Proper Human Diet".</p><div class="links"><a href="https://drberry.com/" target="_blank" rel="noopener">Website</a><a href="https://www.youtube.com/user/KenDBerry" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/KenDBerryMD" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/kendberry.md/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="voice"><h3>Dr. Anthony Chaffee</h3><p>Medical doctor and former pro rugby player, host of The Plant Free MD podcast. Runs a paid 90-day carnivore challenge and community.</p><div class="links"><a href="https://www.dranthonychaffee.com/" target="_blank" rel="noopener">Website</a><a href="https://community.dranthonychaffee.com/" target="_blank" rel="noopener">90-day challenge</a><a href="https://www.youtube.com/@AnthonyChaffeeMD" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/anthony_chaffee" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/anthonychaffeemd/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="voice"><h3>Steak and Butter Gal</h3><p>Bella switched from six years vegan to a high-fat carnivore diet. Simple recipes and beginner questions.</p><div class="links"><a href="https://www.instagram.com/steakandbuttergal/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="voice"><h3>Dr. Robert Kiltz</h3><p>Fertility doctor who writes widely about high-fat, low-carb and carnivore eating.</p><div class="links"><a href="https://kiltzhealth.com/" target="_blank" rel="noopener">Website</a><a href="https://x.com/DrRobKiltz" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/doctorkiltz/" target="_blank" rel="noopener">Instagram</a></div></div>
+<a class="voice add" href="mailto:contact@livecarnivore.org?subject=Get%20listed%20on%20Live%20Carnivore%3A%20Doctors%2C%20creators%20and%20podcasts"><h3>Get listed here</h3><p>Doctor, coach, creator or podcaster? Send us your site and channels.</p><span class="go">Email contact@livecarnivore.org</span></a>
+</div>
+
+<h3 class="cat" id="res-start">Getting started and recipes</h3>
+<div class="voices">
 <div class="voice"><h3>Dr. Eric Westman</h3><p>Duke physician and long-time low-carb researcher, with a free beginner's carnivore guide.</p><div class="links"><a href="https://adaptyourlifeacademy.com/carnivore-diet-explained-bonus/" target="_blank" rel="noopener">Carnivore guide</a></div></div>
+<a class="voice add" href="mailto:contact@livecarnivore.org?subject=Get%20listed%20on%20Live%20Carnivore%3A%20Getting%20started%20and%20recipes"><h3>Get listed here</h3><p>Beginner guides, meal plans and recipe sites.</p><span class="go">Email contact@livecarnivore.org</span></a>
+</div>
+
+<h3 class="cat" id="res-meat">Where to buy meat</h3>
+<div class="voices">
+<div class="voice"><h3>Bug Out Ranch Beef</h3><p>Texas beef and pork raised on their ranch, shipped every Monday. Also a sponsor of this year's map.</p><div class="links"><a href="https://bugoutranchbeef.com/" target="_blank" rel="noopener">Shop</a></div></div>
+<a class="voice add" href="mailto:contact@livecarnivore.org?subject=Get%20listed%20on%20Live%20Carnivore%3A%20Where%20to%20buy%20meat"><h3>Get listed here</h3><p>Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.</p><span class="go">Email contact@livecarnivore.org</span></a>
+</div>
+
+<h3 class="cat" id="res-community">Community, books and research</h3>
+<div class="voices">
 <div class="voice"><h3>r/carnivore</h3><p>A large community forum for everyday questions, meal photos and progress stories.</p><div class="links"><a href="https://www.reddit.com/r/carnivore/" target="_blank" rel="noopener">Reddit</a></div></div>
+<a class="voice add" href="mailto:contact@livecarnivore.org?subject=Get%20listed%20on%20Live%20Carnivore%3A%20Community%2C%20books%20and%20research"><h3>Get listed here</h3><p>Groups, meetups, events, books and studies.</p><span class="go">Email contact@livecarnivore.org</span></a>
 </div>
 </div>
 </section>
@@ -524,7 +553,7 @@ World Carnivore Month</a>
 
 <footer>
 <div class="wrap">
-<span>Built by <a href="https://jnsoundworx.com/" target="_blank" rel="noopener">JNSoundWorx</a>. Not affiliated with any of the people or sites listed.</span>
+<span>Live Carnivore is built by <a href="https://jnsoundworx.com/" target="_blank" rel="noopener">JNSoundWorx</a>. Not affiliated with any of the people or sites listed.</span>
 <span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></span>
 <span>Map data © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span>
 </div>
