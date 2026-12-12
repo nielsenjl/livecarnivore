@@ -8,7 +8,11 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
   - `main` branch -> **production** Worker `livecarnivore` -> https://livecarnivore.org (real database `livecarnivore`, real Turnstile keys)
   - any other branch (use `staging`) -> **staging** Worker `livecarnivore-staging` -> https://livecarnivore-staging.nielsenj.workers.dev
     (test database `livecarnivore-staging`, Cloudflare's always-pass Turnstile test keys, "Staging" banner, not indexed)
-  - Build settings: production deploy command `npx wrangler deploy`; preview branches `npx wrangler deploy --env staging`.
+  - These are two separate Workers Builds projects on the same repo:
+    `livecarnivore` builds `main` with `npx wrangler deploy` (preview-branch builds are OFF so branches can't touch production);
+    `livecarnivore-staging` builds `staging` with `npx wrangler deploy --env staging`.
+  - Cloudflare may open an automatic PR to change `"name"` in wrangler.jsonc to "livecarnivore-staging". Never merge it: it would break production.
+  - Staging config: `TURNSTILE_SECRET` = Cloudflare's always-pass test secret, `TURNSTILE_HOSTNAMES` = "any" (test keys report example.com).
 - `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
   Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
