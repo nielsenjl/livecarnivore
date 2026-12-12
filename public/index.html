@@ -243,8 +243,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media (max-width:560px){
   body{font-size:17px}
   .wrap{padding:0 18px}
-  .brand{font-size:20px;gap:8px}.brand svg{width:24px;height:24px}
-  .bar .btn{font-size:17px;padding:5px 14px}
+  .brand{font-size:19px;gap:6px}.brand svg{width:22px;height:22px}
+  .bar .wrap{flex-wrap:wrap;gap:8px 10px}
+  .bar .btn{font-size:16px;padding:4px 12px;flex:none}
   .bar nav{margin:0 -18px;padding:2px 18px 10px}
   .hero-text{padding:32px 18px}
   .hero h1{font-size:clamp(60px,19vw,90px)}
@@ -264,6 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .clock{gap:14px}.clock b{font-size:42px}
   .reset{top:76px;right:18px}.search{right:18px}
 }
+@media (max-width:370px){.brand{font-size:17px}.bar .btn{font-size:15px;padding:4px 10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
 </style>
 </head>
@@ -604,7 +606,7 @@ $('ledger').addEventListener('click',pick);
 $('ledger').addEventListener('keydown',function(e){if(e.key==='Enter')pick(e);});
 
 /* ---------- map ---------- */
-var map,mapReady=false,popup,spinning=!reduce,HOME={center:[-40,28],zoom:window.innerWidth>980?1.9:1.4};
+var map,mapReady=false,popup,spinning=!reduce,HOME={center:[-40,28],zoom:window.innerWidth>980?1.9:window.innerWidth<600?0.9:1.4};
 var C={paper:'#E6D5BC',deep:'#D4BC98',water:'#B9A58A',ink:'#2A1D17',soft:'#5A4636',blood:'#7A1F1A',fat:'#F3E9DC',road:'#CBB18D'};
 function tint(){
   map.getStyle().layers.forEach(function(l){
