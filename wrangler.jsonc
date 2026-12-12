@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker for livecarnivore.org. Every push to main builds and deploys.
+  "name": "livecarnivore",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "livecarnivore", "database_id": "d1d32220-d2ca-4109-8f31-4b40131bec39" }
+  ],
+  "observability": { "enabled": true }
+}

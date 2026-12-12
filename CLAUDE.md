@@ -4,15 +4,16 @@ World Carnivore Month: an interactive globe where people sign up and drop a pin 
 plus what to eat, common questions, links to carnivore doctors and creators, and sponsors.
 
 ## How it's hosted
-- Cloudflare Pages project connected to this repo. Every push to `main` deploys to livecarnivore.org.
+- Cloudflare Worker (`livecarnivore`) connected to this repo. Every push to `main` builds and deploys to livecarnivore.org.
   Other branches get a preview URL; use one to check changes before merging.
-- No build step. `index.html` is the whole page (markup, styles and script in one file).
-- `functions/api/carnivore.js` = sign-ups, `functions/api/sponsors.js` = sponsor list.
-  Both use a Cloudflare D1 database bound to the project as `DB`. Tables are created on first request.
+- `wrangler.jsonc` is the config: static files from `public/`, code entry `src/worker.js`, D1 database bound as `DB`.
+- `public/index.html` is the whole page (markup, styles and script in one file).
+- `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
+  Tables are created on first request.
 
 ## Rules
 - Participant emails are never returned by the API or shown on the page. Pins sit at the ZIP centre, never an address.
-- Sponsors are added by hand in the D1 console after they pay (commands at the top of `functions/api/sponsors.js`).
+- Sponsors are added by hand in the D1 console after they pay (commands at the top of `src/api/sponsors.js`).
   The "This year's map is supported by" strip always shows, with a "Your business here" spot while there are fewer than 3 Featured sponsors.
 - Sponsorship pricing is not shown on the page for now: "coming soon", email for details.
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
