@@ -20,5 +20,8 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
 - `?demo=1` shows clearly labelled sample pins and sponsors. Never mix sample data into real data.
 - Before adding a creator's social link, check the account exists and is active.
 
+## Contact
+Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
+
 ## Removing a participant
 D1 > database > Console: `DELETE FROM cm_participants WHERE email = 'person@example.com';`
