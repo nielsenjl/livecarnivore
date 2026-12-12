@@ -821,10 +821,19 @@ function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.res
 
 /* ---------- sign-up form ---------- */
 var found=null,lookSeq=0;
+function canadianArea(value) {
+  const code = value.trim().toUpperCase();
+  return /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z](?:[\s-]*\d[ABCEGHJ-NPRSTV-Z]\d)?$/.test(code)
+    ? code.slice(0, 3) : '';
+}
 function lookup(){
   var cc=$('f-cc').value,zip=$('f-zip').value.trim(),w=$('where'),my=++lookSeq;
   found=null;w.className='where';
   if(!zip){w.textContent='';return;}
+  if(cc==='CA'){
+    zip=canadianArea(zip);
+    if(!zip){w.className='where err';w.textContent='Enter a Canadian postal code or its first three characters.';return;}
+  }
   w.textContent='Finding '+zip+'…';
   var code=cc==='GB'?zip.toUpperCase().split(' ')[0]:zip;
   var p=ZIPPO.indexOf(cc)>-1?fetch('https://api.zippopotam.us/'+cc.toLowerCase()+'/'+encodeURIComponent(code)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var x=d.places[0];return {lat:+x.latitude,lng:+x.longitude,state:x.state||'',city:x['place name']||''};}):Promise.reject();
@@ -849,6 +858,10 @@ $('form').addEventListener('submit',function(e){
   var email=$('f-email').value.trim(),zip=$('f-zip').value.trim(),cc=$('f-cc').value;
   function err(t,el){msg.className='form-msg err';msg.textContent=t;if(el)el.focus();}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Enter a valid email, so you can update your pin later.',$('f-email'));
+  if(cc==='CA'){
+    zip=canadianArea(zip);
+    if(!zip)return err('Enter a Canadian postal code or its first three characters.',$('f-zip'));
+  }
   if(!zip)return err('Enter your ZIP or postal code.',$('f-zip'));
   if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
   if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
