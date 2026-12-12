@@ -3,7 +3,8 @@
 //
 // GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,zip,lat,lng,goal,joined,social}]}
 //                        (email is never returned)
-// POST /api/carnivore  JSON {name,email,cc,zip,state,city,lat,lng,goal,social_platform,social_handle,consent,website}
+// POST /api/carnivore  JSON {name,email,cc,zip,state,city,lat,lng,goal,social_platform,social_handle,consent,website,turnstile}
+//                       turnstile = Cloudflare Turnstile token, checked when the TURNSTILE_SECRET secret is set on the Worker
 //                        -> {ok, participant} ; same email again updates that person's entry
 //
 // To remove someone: in the Cloudflare dashboard, D1 > your database > Console:
@@ -71,6 +72,25 @@ async function geocode(cc, zip) {
   return null;
 }
 
+const HOSTS = ["livecarnivore.org", "www.livecarnivore.org"];
+// Ask Cloudflare whether the "are you human" token from the form is genuine (each token works once).
+async function human(env, token, request) {
+  if (!env.TURNSTILE_SECRET) return true; // not configured yet: don't block sign-ups
+  if (!token || typeof token !== "string" || token.length > 2048) return false;
+  const form = new FormData();
+  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("response", token);
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) form.append("remoteip", ip);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const d = await r.json();
+    return d.success === true && (!d.hostname || HOSTS.includes(d.hostname));
+  } catch (e) {
+    return false;
+  }
+}
+
 async function ipHash(request) {
   const ip = request.headers.get("cf-connecting-ip") || "0";
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("cm-salt-" + ip));
@@ -118,6 +138,9 @@ export async function onRequest({ request, env }) {
   if (sh === null) return json({ error: "That social handle doesn't look right. Enter just the name, like @yourname." }, 400);
   if (sh && BLOCK.test(sh)) return json({ error: "Please use a different social handle." }, 400);
   if (!sh) sp = "";
+
+  if (!(await human(env, b.turnstile, request)))
+    return json({ error: "We couldn't confirm you're human. Wait for the check above the button to finish, then try again." }, 403);
 
   // Rate limit: 5 sign-ups per hour per connection
   const ip = await ipHash(request);

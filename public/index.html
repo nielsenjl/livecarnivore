@@ -133,6 +133,7 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--blood);backgroun
 .check{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin:6px 0 22px}
 .check input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blood)}
 .hp{position:absolute;left:-9999px}
+.human{margin:0 0 16px;min-height:0}
 .form-msg{margin-top:14px;font-size:17px}
 .form-msg.err{color:var(--blood)}
 .form-msg.ok{font-family:var(--display);font-weight:800;font-size:28px;color:var(--blood);line-height:1.05}
@@ -387,6 +388,7 @@ World Carnivore Month</a>
 </div>
 <label class="check"><input type="checkbox" id="f-consent" required> <span>I'm 16 or older. Show my pin, display name, city, state, ZIP and social handle on this public map, under the <a href="/privacy/" target="_blank">Privacy Policy</a> and <a href="/terms/" target="_blank">Terms of Use</a>.</span></label>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div id="cf-turnstile" class="human"></div>
 <button class="btn" type="submit" id="f-submit">Put me on the map</button>
 <div class="form-msg" id="form-msg" role="status"></div>
 </form>
@@ -527,6 +529,7 @@ World Carnivore Month</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile" async defer></script>
 <script>
 (function(){
 "use strict";
@@ -767,6 +770,14 @@ q.addEventListener('keydown',function(e){
 res.addEventListener('mousedown',function(e){var li=e.target.closest('li');if(li){e.preventDefault();choose(items[+li.dataset.i]);}});
 q.addEventListener('blur',function(){setTimeout(function(){items=[];render();},150);});
 
+/* ---------- "are you human" check (Cloudflare Turnstile) ---------- */
+var tsToken='',tsId=null;
+window.onTurnstile=function(){
+  tsId=turnstile.render('#cf-turnstile',{sitekey:'0x4AAAAAAGsc7WaAc1Pbrqlq',appearance:'interaction-only',theme:'light',action:'signup',
+    callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});
+};
+function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.reset(tsId);}catch(e){}}
+
 /* ---------- sign-up form ---------- */
 var found=null,lookSeq=0;
 function lookup(){
@@ -800,10 +811,11 @@ $('form').addEventListener('submit',function(e){
   if(!zip)return err('Enter your ZIP or postal code.',$('f-zip'));
   if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
   if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
+  if(window.turnstile&&!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
   btn.disabled=true;btn.textContent='Adding your pin…';
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
     name:$('f-name').value.trim(),email:email,cc:cc,country:cname(cc),zip:zip,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
-    website:f.website.value,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
+    website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
     if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||'Your sign-up didn’t go through. Try again.');}
@@ -815,7 +827,7 @@ $('form').addEventListener('submit',function(e){
     setTimeout(function(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);},reduce?0:900);
   })
   .catch(function(e2){err(e2.message||'Your sign-up didn’t go through. Check your connection and try again.');})
-  .then(function(){btn.disabled=false;btn.textContent='Put me on the map';});
+  .then(function(){btn.disabled=false;btn.textContent='Put me on the map';tsReset();});
 });
 
 /* ---------- sponsors ---------- */
