@@ -108,6 +108,11 @@ export async function onRequest({ request, env }) {
   const db = env.DB;
   await schema(db);
 
+  if (request.method === "GET" && new URL(request.url).searchParams.has("diag")) {
+    // TEMPORARY: confirms the Turnstile secret is present without revealing it. Remove after setup.
+    const v = env.TURNSTILE_SECRET;
+    return json({ turnstile_secret_set: typeof v === "string" && v.length > 0, length_ok: typeof v === "string" && v.length >= 30 && v.length <= 60, starts_like_secret: typeof v === "string" && v.startsWith("0x4") });
+  }
   if (request.method === "GET") {
     const { results } = await db.prepare(
       "SELECT id,name,cc,country,state,city,zip,lat,lng,goal,created,social_platform,social_handle FROM cm_participants ORDER BY id DESC LIMIT 20000"
