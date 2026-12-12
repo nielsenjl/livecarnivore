@@ -19,6 +19,9 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
 - `?demo=1` shows clearly labelled sample pins and sponsors. Never mix sample data into real data.
 - Before adding a creator's social link, check the account exists and is active.
+- `public/privacy/` and `public/terms/` must match what the site really does. Any change to what's collected, shown publicly,
+  sent to a third-party service, or how long it's kept means updating the Privacy Policy (and its "Last updated" date) in the same commit.
+- Sign-up is 16+ (checkbox). Pins are kept until removal is requested, or at most two years after the person's last event.
 
 ## Contact
 Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
