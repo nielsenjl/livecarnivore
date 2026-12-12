@@ -79,3 +79,14 @@ test('participant list, filter and popup do not publish postal codes', async () 
   $('l-q').value = pin.zip;
   assert.equal(context.filtered().length, 0);
 });
+
+test('Canadian form and Worker accept area or full code and reject partial suffixes', async () => {
+  const {readFileSync} = await import('node:fs');
+  const {runInNewContext} = await import('node:vm');
+  for (const file of ['../public/index.html', '../src/api/carnivore.js']) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    const area = runInNewContext('(' + source.match(/function canadianArea[^]*?\n}/)[0] + ')');
+    for (const code of ['K1A', 'k1a0b1', ' K1A 0B1 ', 'K1A-0B1']) assert.equal(area(code), 'K1A');
+    for (const code of ['12345', 'K1A 0B', 'K1A 0B11', 'D1A']) assert.equal(area(code), '');
+  }
+});
