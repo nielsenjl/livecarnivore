@@ -1,9 +1,9 @@
 // World Carnivore Month sign-ups for livecarnivore.org
 // Stored in Cloudflare D1 (binding name: DB), table cm_participants.
 //
-// GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,zip,lat,lng,goal,joined}]}
+// GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,zip,lat,lng,goal,joined,social}]}
 //                        (email is never returned)
-// POST /api/carnivore  JSON {name,email,cc,zip,state,city,lat,lng,goal,consent,website}
+// POST /api/carnivore  JSON {name,email,cc,zip,state,city,lat,lng,goal,social_platform,social_handle,consent,website}
 //                        -> {ok, participant} ; same email again updates that person's entry
 //
 // To remove someone: in the Cloudflare dashboard, D1 > your database > Console:
@@ -16,6 +16,14 @@ const json = (body, status = 200) =>
   });
 
 const GOALS = ["strict", "lion", "ketovore", "animal", "curious"];
+const SOCIAL = ["instagram", "x", "facebook", "tiktok", "youtube", "threads"];
+// Accepts "@name", "name" or a pasted profile link; keeps only the handle.
+function handle(v) {
+  let h = String(v == null ? "" : v).trim();
+  if (!h) return "";
+  h = h.replace(/^https?:\/\/[^/]+\/?/i, "").split(/[/?#]/)[0].replace(/^@/, "");
+  return /^[A-Za-z0-9._-]{1,50}$/.test(h) ? h : null;
+}
 // Countries that api.zippopotam.us can resolve by postal code
 const ZIPPO = new Set(("AD AR AS AT AU BD BE BG BR CA CH CZ DE DK DO ES FI FO FR GB GF GG GL GP GT GU GY HR HU IM IN IS IT JE JP LI LK LT LU MC MD MH MK MP MQ MX MY NL NO NZ PH PK PL PM PR PT RE RU SE SI SJ SK SM TH TR US VA VI YT ZA").split(" "));
 const BLOCK = /(fuck|shit|cunt|nigg|fag|retard|whore|slut|nazi|hitler|porn|https?:|www\.)/i;
@@ -30,6 +38,9 @@ async function schema(db) {
       state TEXT, city TEXT, zip TEXT, lat REAL, lng REAL, goal TEXT, created TEXT, updated TEXT)`),
     db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)"),
   ]);
+  for (const col of ["social_platform TEXT", "social_handle TEXT"]) {
+    try { await db.prepare("ALTER TABLE cm_participants ADD COLUMN " + col).run(); } catch (e) {} // already there
+  }
 }
 
 async function geocode(cc, zip) {
@@ -69,6 +80,7 @@ async function ipHash(request) {
 const publicRow = (r) => ({
   id: r.id, name: r.name, cc: r.cc, country: r.country, state: r.state, city: r.city, zip: r.zip,
   lat: r.lat, lng: r.lng, goal: r.goal, joined: r.created,
+  social: r.social_platform && r.social_handle ? { platform: r.social_platform, handle: r.social_handle } : null,
 });
 
 export async function onRequest({ request, env }) {
@@ -78,7 +90,7 @@ export async function onRequest({ request, env }) {
 
   if (request.method === "GET") {
     const { results } = await db.prepare(
-      "SELECT id,name,cc,country,state,city,zip,lat,lng,goal,created FROM cm_participants ORDER BY id DESC LIMIT 20000"
+      "SELECT id,name,cc,country,state,city,zip,lat,lng,goal,created,social_platform,social_handle FROM cm_participants ORDER BY id DESC LIMIT 20000"
     ).all();
     return json({ count: results.length, participants: results.map(publicRow) });
   }
@@ -101,6 +113,11 @@ export async function onRequest({ request, env }) {
   if (b.consent !== true) return json({ error: "Please tick the box to show your pin on the map." }, 400);
   if (BLOCK.test(name)) return json({ error: "Please choose a different display name." }, 400);
   if (!name) name = "Anonymous carnivore";
+  let sp = SOCIAL.includes(b.social_platform) ? b.social_platform : "";
+  let sh = sp ? handle(b.social_handle) : "";
+  if (sh === null) return json({ error: "That social handle doesn't look right. Enter just the name, like @yourname." }, 400);
+  if (sh && BLOCK.test(sh)) return json({ error: "Please use a different social handle." }, 400);
+  if (!sh) sp = "";
 
   // Rate limit: 5 sign-ups per hour per connection
   const ip = await ipHash(request);
@@ -123,12 +140,13 @@ export async function onRequest({ request, env }) {
   const ts = new Date().toISOString();
 
   const row = await db.prepare(
-    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,created,updated)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,created,updated)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(email) DO UPDATE SET name=excluded.name, cc=excluded.cc, country=excluded.country, state=excluded.state,
-       city=excluded.city, zip=excluded.zip, lat=excluded.lat, lng=excluded.lng, goal=excluded.goal, updated=excluded.updated
-     RETURNING id,name,cc,country,state,city,zip,lat,lng,goal,created`
-  ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, ts, ts).first();
+       city=excluded.city, zip=excluded.zip, lat=excluded.lat, lng=excluded.lng, goal=excluded.goal,
+       social_platform=excluded.social_platform, social_handle=excluded.social_handle, updated=excluded.updated
+     RETURNING id,name,cc,country,state,city,zip,lat,lng,goal,created,social_platform,social_handle`
+  ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, sp || null, sh || null, ts, ts).first();
   await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
 
   return json({ ok: true, participant: publicRow(row) });

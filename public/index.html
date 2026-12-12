@@ -115,6 +115,8 @@ label small{font-weight:400;color:var(--ink-soft)}
 input,select{-webkit-appearance:none;appearance:none;font:inherit;font-size:17px;padding:11px 14px;border:none;border-bottom:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:6px 6px 0 0;width:100%}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232A1D17' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:38px}
 input:focus,select:focus{outline:none;border-bottom-color:var(--blood);background:#E9DAC4}
+.social-row{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.social{font-size:14px;font-weight:400;display:inline-block;margin-top:2px}
 .where{min-height:28px;font-size:16px;color:var(--ink-soft);margin:-6px 0 16px}
 .where.ok{color:var(--ink)}
 .where.err{color:var(--blood)}
@@ -260,6 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .feat{max-width:none}
   .sp-contact{padding:26px 20px}
   .row2{grid-template-columns:1fr}
+  .social-row{grid-template-columns:130px 1fr}
   .ticket{padding:32px 20px 24px}
   .ledger .hide-sm{display:none}
   .clock{gap:14px}.clock b{font-size:42px}
@@ -355,6 +358,13 @@ World Carnivore Month</a>
 </div>
 <div class="where" id="where" aria-live="polite"></div>
 <div class="field">
+<label for="f-sp">Social media <small>(optional, shown on the map so people can follow along)</small></label>
+<div class="social-row">
+<select id="f-sp" aria-label="Social media platform"><option value="">None</option><option value="instagram">Instagram</option><option value="x">X</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="threads">Threads</option></select>
+<input id="f-sh" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname" aria-label="Your handle">
+</div>
+</div>
+<div class="field">
 <label for="f-goal">How are you doing it?</label>
 <select id="f-goal" name="goal">
 <option value="strict">Strict carnivore: meat, fish, eggs, salt, water</option>
@@ -364,7 +374,7 @@ World Carnivore Month</a>
 <option value="curious">Just curious for now</option>
 </select>
 </div>
-<label class="check"><input type="checkbox" id="f-consent" required> <span>Show my pin, display name, city, state and ZIP on this public map.</span></label>
+<label class="check"><input type="checkbox" id="f-consent" required> <span>Show my pin, display name, city, state, ZIP and social handle on this public map.</span></label>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit" id="f-submit">Put me on the map</button>
 <div class="form-msg" id="form-msg" role="status"></div>
@@ -456,7 +466,7 @@ World Carnivore Month</a>
 <details><summary>Is there research on the carnivore diet?</summary><div class="ans"><p>Not much yet. A 2021 survey of about 2,000 people eating a carnivore diet, published in <i>Current Developments in Nutrition</i>, found most reported feeling healthier and few reported side effects. Surveys like that rely on what people say about themselves, so they can't prove the diet caused the changes, and there are no long-term trials.</p></div></details>
 <details><summary>Isn't this expensive?</summary><div class="ans"><p>It doesn't have to be. Ground beef, eggs, chuck roast, chicken thighs, pork shoulder and canned sardines are cheap ways to do it. You'll also stop buying snacks, drinks and takeout, which offsets a lot of the meat.</p></div></details>
 <details><summary>What do I do on February 1?</summary><div class="ans"><p>Whatever you want. Some people keep going. Others bring foods back one at a time, a few days apart, to see which ones they react to. That's the most useful thing the month can teach you.</p></div></details>
-<details><summary>Who can see my sign-up?</summary><div class="ans"><p>Anyone visiting this page can see your display name, city, state, ZIP and country, and your pin sits at the middle of your ZIP area. Your email is never shown. To update your pin, sign up again with the same email. To be removed, email <a href="mailto:licensing@jnsoundworx.com?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map">licensing@jnsoundworx.com</a> from the address you signed up with.</p></div></details>
+<details><summary>Who can see my sign-up?</summary><div class="ans"><p>Anyone visiting this page can see your display name, city, state, ZIP, country and social handle if you added one, and your pin sits at the middle of your ZIP area. Your email is never shown. To update your pin, sign up again with the same email. To be removed, email <a href="mailto:licensing@jnsoundworx.com?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map">licensing@jnsoundworx.com</a> from the address you signed up with.</p></div></details>
 </div>
 <div class="care">
 <p><b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and doses often need to change in the first days. You're pregnant or breastfeeding, have kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.</p>
@@ -519,6 +529,9 @@ function cname(cc){try{return names.of(cc)||cc;}catch(e){return cc;}}
 function flag(cc){return /^[A-Z]{2}$/.test(cc||'')?'<img class="fl" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+cc.toLowerCase()+'.svg" alt="" loading="lazy">':'';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function place(p){return [p.city,p.state].filter(Boolean).join(', ');}
+var SOC={instagram:['Instagram','https://www.instagram.com/{h}/'],x:['X','https://x.com/{h}'],facebook:['Facebook','https://www.facebook.com/{h}'],tiktok:['TikTok','https://www.tiktok.com/@{h}'],youtube:['YouTube','https://www.youtube.com/@{h}'],threads:['Threads','https://www.threads.net/@{h}']};
+function social(p){var s=p.social;if(!s||!SOC[s.platform]||!/^[A-Za-z0-9._-]{1,50}$/.test(s.handle))return '';
+  return '<a class="social" href="'+SOC[s.platform][1].replace('{h}',encodeURIComponent(s.handle))+'" target="_blank" rel="nofollow ugc noopener">@'+esc(s.handle)+' on '+SOC[s.platform][0]+'</a>';}
 function $(id){return document.getElementById(id);}
 
 /* ---------- countdown ---------- */
@@ -573,14 +586,14 @@ function filtered(){
   return people.filter(function(p){
     if(cc&&p.cc!==cc)return false;
     if(!q)return true;
-    return [p.name,p.city,p.state,p.zip,p.country,cname(p.cc)].join(' ').toLowerCase().indexOf(q)>-1;
+    return [p.name,p.city,p.state,p.zip,p.country,cname(p.cc),p.social&&p.social.handle].join(' ').toLowerCase().indexOf(q)>-1;
   });
 }
 function ledger(){
   var list=filtered(),tb=$('ledger');
   tb.innerHTML=list.slice(0,shown).map(function(p){
     var d=p.joined?new Date(p.joined).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
-    return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+'</td><td>'+esc(place(p)||'')+'<div class="muted">'+esc(cname(p.cc))+'</div></td><td class="hide-sm">'+esc(p.zip)+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
+    return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+esc(place(p)||'')+'<div class="muted">'+esc(cname(p.cc))+'</div></td><td class="hide-sm">'+esc(p.zip)+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
   }).join('');
   var e=$('ledger-empty');
   e.hidden=list.length>0;
@@ -601,7 +614,7 @@ $('l-q').addEventListener('input',function(){shown=60;ledger();});
 $('more').addEventListener('click',function(){shown+=60;ledger();});
 $('cbars').addEventListener('click',function(e){var b=e.target.closest('.cbar');if(!b)return;$('l-cc').value=b.dataset.cc;shown=60;ledger();
   var pts=people.filter(function(p){return p.cc===b.dataset.cc;});fitTo(pts);});
-function pick(e){var tr=e.target.closest('tr[data-id]');if(!tr)return;var p=people.find(function(x){return String(x.id)===tr.dataset.id;});if(p){goTo(p);$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}}
+function pick(e){if(e.target.closest('a'))return;var tr=e.target.closest('tr[data-id]');if(!tr)return;var p=people.find(function(x){return String(x.id)===tr.dataset.id;});if(p){goTo(p);$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}}
 $('ledger').addEventListener('click',pick);
 $('ledger').addEventListener('keydown',function(e){if(e.key==='Enter')pick(e);});
 
@@ -635,7 +648,7 @@ function geo(){
 function setData(){var s=map.getSource('people');if(s)s.setData(geo());}
 function byId(id){return people.find(function(p){return p.id===id;});}
 function card(p){
-  return '<div class="pop-name">'+flag(p.cc)+' '+esc(p.name)+'</div><div class="pop-where">'+esc([place(p),p.zip].filter(Boolean).join(' '))+'<br>'+esc(cname(p.cc))+'</div>'+(p.goal?'<div class="pop-goal">'+esc(GOALS[p.goal]||'')+(p.sample?' (sample)':'')+'</div>':'');
+  return '<div class="pop-name">'+flag(p.cc)+' '+esc(p.name)+'</div><div class="pop-where">'+esc([place(p),p.zip].filter(Boolean).join(' '))+'<br>'+esc(cname(p.cc))+'</div>'+(p.goal?'<div class="pop-goal">'+esc(GOALS[p.goal]||'')+(p.sample?' (sample)':'')+'</div>':'')+(social(p)?'<div style="margin-top:6px">'+social(p)+'</div>':'');
 }
 function showPop(ll,html){if(popup)popup.remove();popup=new maplibregl.Popup({offset:14,maxWidth:'300px'}).setLngLat(ll).setHTML(html).addTo(map);}
 function goTo(p){
@@ -708,7 +721,7 @@ function choose(it){
 function search(text){
   var t=text.trim().toLowerCase(),my=++seq;
   if(t.length<2){items=[];render();return;}
-  var local=people.filter(function(p){return [p.name,p.city,p.state,p.zip,cname(p.cc)].join(' ').toLowerCase().indexOf(t)>-1;}).slice(0,5).map(function(p){
+  var local=people.filter(function(p){return [p.name,p.city,p.state,p.zip,cname(p.cc),p.social&&p.social.handle].join(' ').toLowerCase().indexOf(t)>-1;}).slice(0,5).map(function(p){
     return {person:p,html:'<span>'+flag(p.cc)+' <b>'+esc(p.name)+'</b> <small>'+esc([place(p),p.zip].filter(Boolean).join(' '))+'</small></span><span class="kind">Person</span>'};});
   items=local;sel=items.length?0:-1;render();
   fetch('https://photon.komoot.io/api/?limit=5&lang=en&q='+encodeURIComponent(text.trim())).then(function(r){return r.json();}).then(function(d){
@@ -773,10 +786,11 @@ $('form').addEventListener('submit',function(e){
   function err(t,el){msg.className='form-msg err';msg.textContent=t;if(el)el.focus();}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Enter a valid email, so you can update your pin later.',$('f-email'));
   if(!zip)return err('Enter your ZIP or postal code.',$('f-zip'));
+  if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
   if(!$('f-consent').checked)return err('Tick the box to show your pin on the public map.',$('f-consent'));
   btn.disabled=true;btn.textContent='Adding your pin…';
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
-    name:$('f-name').value.trim(),email:email,cc:cc,country:cname(cc),zip:zip,goal:$('f-goal').value,consent:true,
+    name:$('f-name').value.trim(),email:email,cc:cc,country:cname(cc),zip:zip,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
     website:f.website.value,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
