@@ -73,6 +73,7 @@ async function geocode(cc, zip) {
 }
 
 const HOSTS = ["livecarnivore.org", "www.livecarnivore.org"];
+// Staging sets TURNSTILE_HOSTNAMES = "any" because Cloudflare's test keys report the hostname "example.com".
 // Ask Cloudflare whether the "are you human" token from the form is genuine (each token works once).
 async function human(env, token, request) {
   if (!env.TURNSTILE_SECRET) return true; // not configured yet: don't block sign-ups
@@ -91,7 +92,8 @@ async function human(env, token, request) {
       console.error("Turnstile secret key is invalid: check TURNSTILE_SECRET on the Worker", codes);
       return true;
     }
-    return d.success === true && (!d.hostname || HOSTS.includes(d.hostname));
+    const anyHost = env.TURNSTILE_HOSTNAMES === "any";
+    return d.success === true && (anyHost || !d.hostname || HOSTS.includes(d.hostname));
   } catch (e) {
     return false;
   }
