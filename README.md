@@ -44,6 +44,15 @@ Keep production credentials in Worker secrets. Use test Turnstile credentials on
 - The Worker adds the integer show_city column on first use with a default of zero. Existing rows keep their private data. Test both a fresh database and an upgrade before release.
 - Update signup copy, FAQ, privacy policy, terms and applicable dates alongside behavior changes. If a rollback is needed, preserve the public response filtering. Reverting to the previous API could republish private fields.
 
+## Location lookups
+
+- Postal codes go to Zippopotam.us where it covers the country. Otherwise they go to OpenStreetMap Nominatim, filtered to the chosen country.
+- Where there's no postal code, the text is searched as a town: first filtered to the country, then as "town, Country name". Canada stays postal-area only.
+- Every Nominatim answer must be in the chosen country: `inCountry()` in `src/api/carnivore.js`, with the same check in `public/index.html`.
+- OpenStreetMap files some territories under another country: Hong Kong and Macau under China, Puerto Rico and Guam under the US, Réunion and Guadeloupe under France, Aruba and Curaçao under the Netherlands. `TERRITORIES` accepts the parent country only when the address names the territory. Both files must keep the same list; `tests/location.test.mjs` checks this.
+- The sign-up sends and stores the country's English name whatever language the page is in. Lookups also use the English name.
+- Known gap: when the server's own lookup fails, it still accepts the coordinates the browser found. The browser applies the same country check, but the server doesn't re-check those coordinates.
+
 ## Translations
 
 The homepage is available in 12 languages: English plus es, pt, fr, de, it, nl, pl, sv, ja, ko and zh-Hans.
@@ -59,7 +68,7 @@ When you change any English text on the homepage:
 2. Add the new strings to every language file. Keep each tag, link and `{placeholder}` exactly as in English.
 3. Run `node --test tests/*.test.mjs`. `tests/i18n.test.mjs` fails if a language is missing a string or changed a tag, link or placeholder.
 
-Health and safety wording (the "Talk to your doctor first" box and the FAQ) should be reviewed by a native speaker before large changes. The Privacy Policy and Terms are English only for now.
+Health and safety wording (the "Talk to your doctor first" box and the FAQ) was revised on December 12, 2026 after ChatGPT's review. It now gives emergency guidance for chest pain, fainting and trouble breathing, cautions on salt for people with high blood pressure, heart failure or kidney disease, states the established link between LDL and heart disease, and says never to stop or change a prescribed medicine alone. It should still be reviewed by a native speaker in each language. The Privacy Policy and Terms are English only for now.
 
 ## Checks before release
 
