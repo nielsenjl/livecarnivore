@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <ul>
 <li>When you sign up, your approximate pin, country, state or region, join date, dietary goal and any display name or social handle you provide are shown publicly on the map.</li>
 <li>Your email address is never shown. We use it only so you can update or remove your pin, and to reply if you contact us.</li>
-<li>We keep your postal code private. We round map coordinates to the nearest whole degree. Pins can appear across a border or in water. Your city is hidden unless you opt in, including for older pins.</li>
+<li>We keep your postal code private, or the town you entered if you don't have one. We round map coordinates to the nearest whole degree. Pins can appear across a border or in water. Your city is hidden unless you opt in, including for older pins.</li>
 <li>No advertising, no tracking, no analytics, and we don't sell or share your information.</li>
 <li>Email <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a> any time to see, change or delete your information.</li>
 </ul>
@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <tbody>
 <tr><td>Display name (optional; "Anonymous carnivore" if left blank)</td><td>To label your pin</td><td>Yes</td></tr>
 <tr><td>Email address</td><td>So you can update your pin by signing up again, so we can confirm removal requests, and to reply if you write to us</td><td>No, never</td></tr>
-<tr><td>Country, postal code and lookup coordinates</td><td>To look up your region and place your pin</td><td>Only country, state or region and approximate pin. We store the postal code and lookup coordinates privately.</td></tr>
+<tr><td>Country, postal code (or town, where there's no postal code) and lookup coordinates</td><td>To look up your region and place your pin</td><td>Only country, state or region and approximate pin. We store the postal code or town and lookup coordinates privately.</td></tr>
 <tr><td>City</td><td>Looked up from your postal code</td><td>Only if you select “Show my city publicly”</td></tr>
 <tr><td>How you're doing the month (for example "Strict carnivore")</td><td>Shown on your pin card</td><td>Yes</td></tr>
 <tr><td>Social media handle (optional)</td><td>So people can follow you</td><td>Yes, as a link</td></tr>
@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <ul>
 <li><b>Cloudflare</b> hosts the site and stores the sign-up database. Like any web host, it processes your IP address and basic request details to deliver and protect the site.</li>
 <li><b>Cloudflare Turnstile</b> checks that sign-ups come from a person, not a bot. When you open the sign-up form, it looks at technical signals from your browser and device (not your name, email or location), under <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Cloudflare's Turnstile privacy terms</a>.</li>
-<li><b>Zippopotam.us</b> and <b>OpenStreetMap Nominatim</b> receive your ZIP or postal code and country, to look up where your pin goes. For Canadian signups, we use only the first three postal code characters for lookup and storage. Your browser and our server both send these lookups. They don't receive your name or email.</li>
+<li><b>Zippopotam.us</b> and <b>OpenStreetMap Nominatim</b> receive your ZIP or postal code (or the town you entered) and country, to look up where your pin goes. For Canadian signups, we use only the first three postal code characters for lookup and storage. Your browser and our server both send these lookups. They don't receive your name or email.</li>
 <li><b>Photon (Komoot)</b> receives what you type into the map's place search.</li>
 <li><b>OpenFreeMap</b> (map images), <b>jsDelivr</b> (the map software and flag images) and <b>Google Fonts</b> (lettering) send files to your browser. Like any website, they see your IP address when your browser asks for those files.</li>
 <li>Links to Instagram, X, YouTube and other sites take you to those services, which have their own privacy policies.</li>
