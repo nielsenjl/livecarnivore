@@ -26,7 +26,7 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
 Never push untested changes straight to `main`. Never test sign-ups against the production database.
 
 ## Rules
-- The public API omits emails and postal codes. Round both pin coordinates to whole degrees. City requires explicit opt-in on every submission.
+- The public API omits emails and postal codes. Round both pin coordinates to the nearest half degree. City requires explicit opt-in on every submission.
 - Sponsors are added by hand in the D1 console after they pay (commands at the top of `src/api/sponsors.js`).
   The "This year's map is supported by" strip always shows, with a "Your business here" spot while there are fewer than 3 Featured sponsors.
 - Sponsorship pricing is not shown on the page for now: "coming soon", email for details.

@@ -39,7 +39,7 @@ test('legacy and updated pins share only the chosen location details', async t =
   function check(pin, city = '') {
     assert.equal(pin.city, city);
     assert.equal(pin.state, 'Utah');
-    assert.deepEqual([pin.lat, pin.lng], [41, -112]);
+    assert.deepEqual([pin.lat, pin.lng], [40.5, -112]);
     for (const field of ['zip','email','show_city']) assert.ok(!(field in pin));
     assert.doesNotMatch(JSON.stringify(pin), /84001|pin@example|40\.724|111\.893/);
   }
