@@ -509,7 +509,7 @@ Live Carnivore</a>
 <details><summary>How much should I eat?</summary><div class="ans"><p>Eat until you're full, and don't try to cut calories in the first month. Fattier cuts such as ribeye, 80/20 ground beef, chuck roast and pork belly keep you full longer. Most people settle into two or three meals a day without planning it.</p></div></details>
 <details><summary>What does a normal day look like?</summary><div class="ans"><p>Steak and eggs for breakfast, a pile of ground beef with butter for lunch, and a roast or salmon for dinner is a common day. Keep it simple: cook a big batch of ground beef or a roast so there's always something ready when you're hungry.</p></div></details>
 <details><summary>I feel tired or get headaches in the first week. Is that normal?</summary><div class="ans"><p>It's common in the first one to two weeks while your body gets used to running on fat instead of carbohydrates. People often call it "keto flu". Drink water and eat enough. Many people feel better when they salt their food to taste, but if you have high blood pressure, heart failure or kidney disease, or have been told to limit salt, ask your doctor first. If symptoms are severe or don't go away, stop and see a doctor. Chest pain, fainting or trouble breathing are an emergency: call your local emergency number right away.</p></div></details>
-<details><summary>My digestion changed. What's going on?</summary><div class="ans"><p>Loose stools and constipation both happen early on. Loose stools often settle down as you adapt, or when you eat a little less added fat for a few days. Less frequent bowel movements are expected because there's no fiber, but they shouldn't be painful. See a doctor if you have severe stomach pain, blood in your stool, or diarrhea that lasts more than a few days.</p></div></details>
+<details><summary>My digestion changed. What's going on?</summary><div class="ans"><p>Loose stools and constipation both happen early on. Loose stools often settle down as you adapt, or when you eat a little less added fat for a few days. Less frequent bowel movements are expected because there's no fiber, but they shouldn't be painful. See a doctor if you have severe stomach pain, blood in your stool, or diarrhea that lasts more than two days.</p></div></details>
 <details><summary>Don't I need fiber and vitamin C?</summary><div class="ans"><p>This is debated. Carnivore advocates argue fresh meat and organ meats cover what you need, and that fiber isn't required. Most nutrition experts disagree, especially over long periods. For a one-month challenge the main thing is to eat a variety of meats, include eggs and fish, and consider some liver.</p></div></details>
 <details><summary>What about my cholesterol?</summary><div class="ans"><p>LDL cholesterol goes up for some people on a high-fat, all-meat diet, sometimes a lot. High LDL is a well-established cause of heart disease and stroke. Some carnivore advocates argue it matters less on a low-carb diet, but long-term studies haven't shown that. Get blood work before and after the month and go through the results with your doctor, especially if you have heart disease, a family history of it, or high LDL already.</p></div></details>
 <details><summary>Is there research on the carnivore diet?</summary><div class="ans"><p>Not much yet. A 2021 survey of about 2,000 people eating a carnivore diet, published in <i>Current Developments in Nutrition</i>, found most reported feeling healthier and few reported side effects. Surveys like that rely on what people say about themselves, so they can't prove the diet caused the changes, and there are no long-term trials.</p></div></details>
@@ -594,7 +594,7 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var DEMO=/[?&]demo=1\b/.test(location.search);
 var GOALS={strict:'Strict carnivore',lion:'Lion diet',ketovore:'Ketovore',animal:'Animal-based',curious:'Just curious'};
 var ZIPPO='AD AR AS AT AU BD BE BG BR CA CH CZ DE DK DO ES FI FO FR GB GF GG GL GP GT GU GY HR HU IM IN IS IT JE JP LI LK LT LU MC MD MH MK MP MQ MX MY NL NO NZ PH PK PL PM PR PT RE RU SE SI SJ SK SM TH TR US VA VI YT ZA'.split(' ');
-var CODES='AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MP MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SJ SK SL SM SN SO SR SS ST SV SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WS XK YE YT ZA ZM ZW'.split(' ');
+var CODES='AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
 function cname(cc){var l=LOC();try{if(!names[l])names[l]=new Intl.DisplayNames([l],{type:'region'});return names[l].of(cc)||cc;}catch(e){return cc;}}
 var names={};
 // Translation helpers (public/i18n.js): T(text, values) returns text in the visitor's language; LOC() is its code.
@@ -667,7 +667,7 @@ function filtered(){
 function ledger(){
   var list=filtered(),tb=$('ledger');
   tb.innerHTML=list.slice(0,shown).map(function(p){
-    var d=p.joined?new Date(p.joined).toLocaleDateString(LOC(),{month:'short',day:'numeric'}):'';
+    var d=p.joined?new Date(String(p.joined).slice(0,10)+'T00:00:00Z').toLocaleDateString(LOC(),{month:'short',day:'numeric',timeZone:'UTC'}):'';
     return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+esc(place(p)||'')+'<div class="muted">'+esc(cname(p.cc))+'</div></td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
   }).join('');
   var e=$('ledger-empty');
@@ -876,25 +876,32 @@ function lookupCode(cc,zip){
   if(cc==='AR'){var m=zip.toUpperCase().match(/^[A-Z]?\s*(\d{4})\s*[A-Z]{0,3}$/);if(m)return m[1];}
   return zip;
 }
-// Keep TERRITORIES identical to src/api/carnivore.js (a test checks): OpenStreetMap files these under another country.
+// Keep TERRITORIES identical to src/api/carnivore.js (a test checks). OpenStreetMap files these under another country;
+// a match needs the territory's ISO 3166-2 code or its exact name in an administrative field, never a street name.
 var TERRITORIES = {
-  PR: ["us", "Puerto Rico"], GU: ["us", "Guam"], VI: ["us", "Virgin Islands"], AS: ["us", "American Samoa"], MP: ["us", "Northern Mariana"],
-  HK: ["cn", "Hong Kong"], MO: ["cn", "Maca[ou]"],
-  GF: ["fr", "French Guiana"], GP: ["fr", "Guadeloupe"], MQ: ["fr", "Martinique"], RE: ["fr", "R[ée]union"], YT: ["fr", "Mayotte"],
-  PM: ["fr", "Saint Pierre and Miquelon|Miquelon"], BL: ["fr", "Saint Barth"], MF: ["fr", "Saint Martin"], NC: ["fr", "New Caledonia"],
-  PF: ["fr", "French Polynesia"], WF: ["fr", "Wallis"],
-  AW: ["nl", "Aruba"], CW: ["nl", "Cura[cç]ao"], SX: ["nl", "Sint Maarten"], BQ: ["nl", "Bonaire|Saba|Sint Eustatius"],
+  PR: ["us", ["US-PR"], "Puerto Rico"], GU: ["us", ["US-GU"], "Guam"], VI: ["us", ["US-VI"], "United States Virgin Islands|U\\.?S\\.? Virgin Islands"],
+  AS: ["us", ["US-AS"], "American Samoa"], MP: ["us", ["US-MP"], "Northern Mariana Islands"],
+  HK: ["cn", ["CN-HK"], "Hong Kong"], MO: ["cn", ["CN-MO"], "Maca[ou]"],
+  GF: ["fr", ["FR-GF", "FR-973"], "French Guiana"], GP: ["fr", ["FR-GP", "FR-971"], "Guadeloupe"], MQ: ["fr", ["FR-MQ", "FR-972"], "Martinique"],
+  RE: ["fr", ["FR-RE", "FR-974"], "R[ée]union"], YT: ["fr", ["FR-YT", "FR-976"], "Mayotte"], PM: ["fr", ["FR-PM"], "Saint Pierre and Miquelon"],
+  BL: ["fr", ["FR-BL"], "Saint Barth[ée]lemy"], MF: ["fr", ["FR-MF"], "Saint Martin"], NC: ["fr", ["FR-NC"], "New Caledonia"],
+  PF: ["fr", ["FR-PF"], "French Polynesia"], WF: ["fr", ["FR-WF"], "Wallis and Futuna"],
+  AW: ["nl", ["NL-AW"], "Aruba"], CW: ["nl", ["NL-CW"], "Cura[cç]ao"], SX: ["nl", ["NL-SX"], "Sint Maarten"],
+  BQ: ["nl", ["NL-BQ1", "NL-BQ2", "NL-BQ3", "BQ-BO", "BQ-SA", "BQ-SE"], "Bonaire|Saba|Sint Eustatius|Caribbean Netherlands"],
 };
 function inCountry(g,cc){
   if(!g||!g.cc)return false;var code=String(g.cc).toLowerCase();if(code===cc.toLowerCase())return true;
-  var t=TERRITORIES[cc];return !!t&&code===t[0]&&new RegExp(t[1],'i').test(g.label||'');
+  var t=TERRITORIES[cc];if(!t||code!==t[0])return false;var name=new RegExp('^(?:'+t[2]+')$','i');
+  return (g.iso||[]).some(function(v){return t[1].indexOf(v)>-1;})||(g.admin||[]).some(function(v){return name.test(v);});
 }
+function where(a){return {iso:Object.keys(a).filter(function(k){return k.indexOf('ISO3166-2')===0;}).map(function(k){return a[k];}),
+  admin:[a.state,a.region,a.country,a.archipelago,a.territory,a.province].filter(Boolean)};}
 // English country names for lookups and the stored record, whatever language the page is in.
 var enNames;try{enNames=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){enNames=null;}
 function cnameEn(cc){try{return (enNames&&enNames.of(cc))||cc;}catch(e){return cc;}}
 function nomi(params){
   return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=en&'+params).then(function(r){return r.json();}).then(function(d){
-    if(!d[0])throw 0;var a=d[0].address||{};return {lat:+d[0].lat,lng:+d[0].lon,state:a.state||a.region||a.county||'',city:a.city||a.town||a.village||a.suburb||'',cc:a.country_code||'',label:d[0].display_name||''};});
+    if(!d[0])throw 0;var a=d[0].address||{};return {lat:+d[0].lat,lng:+d[0].lon,state:a.state||a.region||a.county||'',city:a.city||a.town||a.village||a.suburb||'',cc:a.country_code||'',iso:where(a).iso,admin:where(a).admin};});
 }
 function lookup(){
   var cc=$('f-cc').value,zip=$('f-zip').value.trim(),w=$('where'),my=++lookSeq;

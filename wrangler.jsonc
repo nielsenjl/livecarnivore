@@ -11,6 +11,8 @@
     { "binding": "DB", "database_name": "livecarnivore", "database_id": "d1d32220-d2ca-4109-8f31-4b40131bec39" }
   ],
   "observability": { "enabled": true },
+  // Every 15 minutes: delete scrambled IP addresses older than one hour (see purgeRateLimit).
+  "triggers": { "crons": ["*/15 * * * *"] },
   "env": {
     "staging": {
       "name": "livecarnivore-staging",
@@ -20,6 +22,7 @@
       ],
       // Cloudflare's public Turnstile test secret: every check passes. Never use on production.
       "vars": { "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA", "TURNSTILE_HOSTNAMES": "any" },
+      "triggers": { "crons": ["*/15 * * * *"] },
       "observability": { "enabled": true }
     }
   }

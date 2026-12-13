@@ -70,16 +70,16 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <tr><td>City</td><td>Looked up from your postal code, or from the town you entered where there's no postal code</td><td>Only if you select “Show my city publicly”</td></tr>
 <tr><td>How you're doing the month (for example "Strict carnivore")</td><td>Shown on your pin card</td><td>Yes</td></tr>
 <tr><td>Social media handle (optional)</td><td>So people can follow you</td><td>Yes, as a link</td></tr>
-<tr><td>Date you joined</td><td>To list newest sign-ups first</td><td>Yes (the date)</td></tr>
-<tr><td>Your IP address</td><td>To stop spam (no more than 5 sign-ups an hour from one connection). We store only a scrambled version of it, and delete it after one hour</td><td>No</td></tr>
+<tr><td>Date you joined</td><td>To list newest sign-ups first</td><td>Yes, the date only. The exact time stays private</td></tr>
+<tr><td>Your IP address</td><td>To stop spam (no more than 5 sign-ups an hour from one connection). We store only a scrambled version of it. It's kept for one hour, and an automatic cleanup that runs every 15 minutes deletes it, so it's never kept longer than 75 minutes</td><td>No</td></tr>
 </tbody>
 </table></div>
 <p>If you email us, for example about sponsoring, we keep that email and our reply to answer you.</p>
 
 <h3>Where each piece of information goes</h3>
 <ul>
-<li><b>Kept private, never shown:</b> your email address, the postal code or town you typed, the exact coordinates our lookup returns, and the scrambled IP address (deleted after one hour).</li>
-<li><b>Sent to location lookup services:</b> the postal code or town you typed and your country go to Zippopotam.us and OpenStreetMap Nominatim, from your browser and from our server, to find your region. For Canada, only the first three postal code characters are sent. Your name and email are never sent.</li>
+<li><b>Kept private, never shown:</b> your email address, the postal code or town you typed, the exact coordinates our lookup returns, and the scrambled IP address (deleted automatically, never kept longer than 75 minutes).</li>
+<li><b>Sent to location lookup services:</b> the postal code or town you typed and your country go to Zippopotam.us and OpenStreetMap Nominatim, from your browser and from our server, to find your region. For Canada, only the first three postal code characters are sent. If our server's own lookup fails, it sends the coordinates your browser found to OpenStreetMap Nominatim once, to confirm they're in the country you chose. Your name and email are never sent.</li>
 <li><b>Shown publicly on the map and list:</b> your approximate pin (rounded to the nearest whole degree), country, state or region, dietary goal, join date, and the display name and social handle if you give them.</li>
 <li><b>Shown only if you choose:</b> your city, when you tick “Show my city publicly”. Each time you sign up or update your pin, you choose again.</li>
 <li><b>Kept only on your own device:</b> your language choice, saved in your browser's local storage. It isn't sent to us.</li>
@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <ul>
 <li><b>Cloudflare</b> hosts the site and stores the sign-up database. Like any web host, it processes your IP address and basic request details to deliver and protect the site.</li>
 <li><b>Cloudflare Turnstile</b> checks that sign-ups come from a person, not a bot. When you open the sign-up form, it looks at technical signals from your browser and device (not your name, email or location), under <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Cloudflare's Turnstile privacy terms</a>.</li>
-<li><b>Zippopotam.us</b> and <b>OpenStreetMap Nominatim</b> receive your ZIP or postal code (or the town you entered) and country, to look up where your pin goes. For Canadian signups, we use only the first three postal code characters for lookup and storage. Your browser and our server both send these lookups. They don't receive your name or email.</li>
+<li><b>Zippopotam.us</b> and <b>OpenStreetMap Nominatim</b> receive your ZIP or postal code (or the town you entered) and country, to look up where your pin goes. For Canadian signups, we use only the first three postal code characters for lookup and storage. Your browser and our server both send these lookups. If our server's own lookup fails, it also sends Nominatim the coordinates your browser found, to confirm the country. They don't receive your name or email.</li>
 <li><b>Photon (Komoot)</b> receives what you type into the map's place search.</li>
 <li><b>OpenFreeMap</b> (map images), <b>jsDelivr</b> (the map software and flag images) and <b>Google Fonts</b> (lettering) send files to your browser. Like any website, they see your IP address when your browser asks for those files.</li>
 <li>Links to Instagram, X, YouTube and other sites take you to those services, which have their own privacy policies.</li>
@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <h2>How long we keep it</h2>
 <ul>
 <li>Your sign-up stays on the map until you ask us to remove it, or for no more than two years after the most recent World Carnivore Month you signed up for, whichever comes first.</li>
-<li>Scrambled IP addresses used to stop spam are deleted after one hour.</li>
+<li>Scrambled IP addresses used to stop spam are kept for one hour and deleted automatically within 15 minutes after that.</li>
 <li>Emails you send us are kept only as long as we need them to deal with your request.</li>
 </ul>
 
