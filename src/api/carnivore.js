@@ -183,11 +183,12 @@ async function ipHash(request) {
   return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Apply the same one-degree grid to legacy pins and new submissions.
+// Apply the same half-degree grid (about 35 mi / 55 km) to legacy pins and new submissions.
+const half = (v) => Math.round(v * 2) / 2;
 const publicRow = (r) => ({
   id: r.id, name: r.name, cc: r.cc, country: r.country, state: r.state, city: r.show_city === 1 ? r.city : "",
   // Only the date is public (YYYY-MM-DD, UTC); the full timestamp stays private.
-  lat: Math.round(r.lat), lng: Math.round(r.lng), goal: r.goal, joined: String(r.created || "").slice(0, 10),
+  lat: half(r.lat), lng: half(r.lng), goal: r.goal, joined: String(r.created || "").slice(0, 10),
   social: r.social_platform && r.social_handle ? { platform: r.social_platform, handle: r.social_handle } : null,
 });
 
