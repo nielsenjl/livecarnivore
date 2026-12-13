@@ -110,3 +110,8 @@ test('coordinates from the browser are checked against the chosen country when O
   assert.equal(await signUp(4), 200, 'when OpenStreetMap is unreachable, the browser check stands');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cm_participants').get().n, 2);
 });
+
+test('every territory the check knows can be picked in the sign-up form', () => {
+  const codes = page.match(/var CODES='([^']*)'/)[1].split(' ');
+  for (const cc of Object.keys(runInNewContext('(' + list(page) + ')'))) assert.ok(codes.includes(cc), cc + ' is missing from the country list');
+});
