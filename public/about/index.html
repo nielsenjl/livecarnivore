@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About me and the tools I use — Live Carnivore</title>
+<meta name="description" content="Jason (J the Carnivore, @jthecarnivore) on why he eats carnivore, what changed, a normal day of eating, and the thermometers, smokers and gear he cooks with.">
+<link rel="canonical" href="https://livecarnivore.org/about/">
+<meta property="og:title" content="About me and the tools I use — Live Carnivore">
+<meta property="og:description" content="Why I started carnivore, what a normal day looks like, and the gear I cook with.">
+<meta property="og:url" content="https://livecarnivore.org/about/">
+<meta property="og:image" content="https://livecarnivore.org/og.png">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@jthecarnivore">
+<meta name="theme-color" content="#E6D5BC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 34c0-14 12-24 26-22 10 2 14 10 12 18-3 12-16 22-28 20-6-1-10-7-10-16z' fill='%237A1F1A'/%3E%3Cpath d='M24 34c2-6 8-10 14-9' stroke='%23F3E9DC' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E6D5BC;--fat:#F3E9DC;--ink:#2A1D17;--soft:#5A4636;--blood:#7A1F1A;--rule:rgba(42,29,23,.18);--display:"Big Shoulders Display",Impact,sans-serif;--text:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.65}
+a{color:var(--blood)}
+:focus-visible{outline:3px solid var(--blood);outline-offset:3px;border-radius:4px}
+.bar{border-bottom:1px solid var(--rule);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.brand{font-family:var(--display);font-weight:900;font-size:24px;color:var(--ink);text-decoration:none}
+.back{font-size:16px}
+main{padding:56px 0 80px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,10vw,96px);line-height:.92;margin:0 0 16px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,42px);line-height:1.02;margin:64px 0 14px}
+h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;margin:0 0 4px}
+p,li{max-width:68ch}
+
+/* Intro: photo beside the name, the one big moment on the page */
+.intro{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:40px;align-items:end}
+.intro img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;filter:sepia(.18) contrast(1.04);box-shadow:14px 14px 0 var(--blood)}
+.who{font-size:20px;color:var(--soft);margin:0 0 20px}
+.who a{font-weight:600}
+.lede{font-size:21px;line-height:1.55;margin:0}
+.reach{display:flex;align-items:baseline;gap:14px;margin:36px 0 0;padding:18px 0 0;border-top:1px solid var(--rule)}
+.reach b{font-family:var(--display);font-weight:900;font-size:64px;line-height:.9;color:var(--blood)}
+.reach span{max-width:30ch;line-height:1.4}
+
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule)}
+.facts li{background:var(--fat);padding:18px 20px;max-width:none}
+.facts b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05;margin-bottom:4px}
+.care{background:var(--fat);border-left:6px solid var(--blood);padding:16px 22px;margin:20px 0 0;font-size:16px;line-height:1.55}
+
+.day{list-style:none;padding:0;margin:16px 0 0}
+.day li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.day li span:first-child{font-weight:600}
+
+blockquote{margin:16px 0 0;padding:0;font-size:clamp(24px,3.4vw,32px);line-height:1.3;font-style:italic;max-width:30em}
+
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin:24px 0 0}
+.tools section{border-top:3px solid var(--ink);padding-top:12px}
+.tools ul{margin:8px 0 0;padding-left:20px}
+.tools li{margin:6px 0}
+.note{color:var(--soft);font-size:16px;margin-top:28px}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.btn{display:inline-block;background:var(--blood);color:var(--fat);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+.btn.line{background:transparent;color:var(--blood);border:2px solid var(--blood);padding:10px 20px}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color:var(--soft)}
+
+@media (max-width:760px){
+  .intro{grid-template-columns:1fr;gap:28px}
+  .intro img{max-width:300px;box-shadow:10px 10px 0 var(--blood)}
+  .tools,.facts{grid-template-columns:1fr}
+  .day li{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:560px){body{font-size:17px}.wrap{padding:0 18px}.lede{font-size:19px}.reach b{font-size:52px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="/">Live Carnivore</a><a class="back" href="/">Back to the map</a></div></header>
+<main class="wrap">
+
+<div class="intro">
+<img src="/about/jason.jpg" width="600" height="600" alt="Jason, J the Carnivore, at his desk">
+<div>
+<h1>Hi, I'm Jason.</h1>
+<p class="who">J the Carnivore on X, <a href="https://x.com/jthecarnivore" target="_blank" rel="noopener">@jthecarnivore</a>. Utah.</p>
+<p class="lede">I've eaten carnivore since March 24, 2025. I built Live Carnivore so the next person has one good place to start.</p>
+</div>
+</div>
+<p class="reach"><b>13M</b><span>impressions on X in the past year, just from sharing what I eat and how it's going.</span></p>
+
+<h2>How I got here</h2>
+<p>I ended up in the hospital with kidney stones, complications from the way I was eating before. When I got out, I looked at my labs and thought: what am I doing? I know better.</p>
+<p>I'd tried a lot of diets over the years: vegan, pescatarian, keto. So I went back through old photos from different times in my life, including from when I was working with clients. The times I looked and felt my best, I was eating meat. The pictures showed the difference. So I decided to try carnivore again and see what it would do.</p>
+
+<h2>What changed</h2>
+<p>I started strict, almost like an elimination diet. For six weeks I ate mostly eggs, then slowly added meat until it was beef, eggs, butter and bacon.</p>
+<ul class="facts">
+<li><b>24 pounds</b>gone in the first six weeks.</li>
+<li><b>20 months</b>in the same size pants, within a couple of pounds of the same weight. I've likely added muscle, and the fat hasn't come back.</li>
+<li><b>Rarely sick</b>When most of the family gets sick, I usually just get a runny nose.</li>
+<li><b>No prescriptions</b>I don't take anything for my rheumatoid arthritis now, and my inflammation is gone.</li>
+</ul>
+<p class="care">This is my story, not medical advice, and everyone's body is different. If you take medicine for a condition like rheumatoid arthritis, diabetes or blood pressure, have had kidney stones or kidney problems, or are pregnant, talk to your doctor before you change how you eat, and never stop a medicine on your own.</p>
+
+<h2>A normal day</h2>
+<ul class="day">
+<li><span>Morning</span><span>Water and a cup of tea to get going. No food yet.</span></li>
+<li><span>11:30 to noon</span><span>First meal: meat and eggs, or just eggs.</span></li>
+<li><span>Later</span><span>Usually one more meal. Plenty of days it's just one meal (OMAD).</span></li>
+<li><span>Go-to foods</span><span>Meat cookies (that's what I call hamburger patties) and eggs. Scrambled, over easy, sunny side up with the yolks runny. Soft-boiled are my favorite, and carnivore deviled eggs when I'm in the mood.</span></li>
+<li><span>Leftovers</span><span>Bacon or meat cookies in the fridge for later. That's about the only meal prep I need.</span></li>
+</ul>
+
+<h2>Why I built Live Carnivore</h2>
+<p>There are a lot of great carnivore resources, but they're spread across Facebook groups, Instagram, X and everywhere else. There wasn't one good place to find them. Live Carnivore brings them together so they're easy to find, along with good ideas and good conversation.</p>
+<p>It's also my way of giving something back. I've been through some health problems and come out the other side, and if my story encourages someone else to try, that's worth it.</p>
+
+<h2>My advice if you're starting in January</h2>
+<blockquote>Find what works for you and what you can keep doing.</blockquote>
+<p>Strict carnivore, ketovore, or a more flexible version with some honey or fruit: people do this lots of different ways, and none of them is hard. What matters is that it's sustainable, and that you build good habits around single-ingredient foods.</p>
+
+<h2>Eating well without spending more</h2>
+<p>Here's the surprise: eating this way, I spend less. You're not throwing out food nobody wanted, because when you cook carnivore, you eat it. That leaves room in the budget for good meat.</p>
+<ul>
+<li><b>Watch for sales.</b> Costco runs meat deals every so often. Check the discount meat at your grocery store. I've picked up three-pound tomahawk steaks there for half off.</li>
+<li><b>Support a local butcher</b> if you have one nearby.</li>
+<li><b>Keep it simple.</b> I get my eggs at the regular grocery store. Meat is meat, just make sure it's good meat.</li>
+</ul>
+
+<h2 id="tools">The tools I use</h2>
+<p>Having the right tools at home makes it easier to stay on track. It's worth spending a little more on things you'll use often, because they make you want to cook this way.</p>
+<div class="tools">
+<section>
+<h3>Thermometers</h3>
+<ul>
+<li><b>ThermoWorks RFX Meat</b> wireless probe, so I know the temperature without opening the lid.</li>
+<li><b>ThermoWorks Thermapen</b> for quick instant-read checks.</li>
+</ul>
+</section>
+<section>
+<h3>Smokers and grills</h3>
+<ul>
+<li><b>Traeger</b> smoker.</li>
+<li><b>recteq</b> smoker.</li>
+<li><b>Weber kettle grill</b>. Mine cost $15 at a thrift store and it's been a game changer.</li>
+</ul>
+</section>
+<section>
+<h3>Fire</h3>
+<ul>
+<li><b>Wood instead of charcoal briquettes.</b> I switched from Kingsford-style briquettes and now prefer cooking over a wood fire.</li>
+</ul>
+</section>
+<section>
+<h3>Prep and handling</h3>
+<ul>
+<li><b>A good set of knives</b> for trimming and slicing brisket or any other cut.</li>
+<li><b>Gloves for handling meat</b> and the right gear for long cooks.</li>
+</ul>
+</section>
+<section>
+<h3>Seasoning</h3>
+<ul>
+<li><b>Start simple:</b> salt, pepper and garlic, or an SPG mix.</li>
+<li><b>Read the label.</b> A lot of seasonings have sugar in them. Clean ones are out there, you just have to look.</li>
+</ul>
+</section>
+</div>
+<p class="note">Nobody pays me to mention anything on this page, and none of these are affiliate links. If that ever changes, I'll say so here.</p>
+
+<div class="cta">
+<a class="btn" href="/#join">Put your pin on the map</a>
+<a class="btn line" href="https://x.com/jthecarnivore" target="_blank" rel="noopener">Follow @jthecarnivore</a>
+</div>
+
+</main>
+<footer><div class="wrap">Live Carnivore · <a href="/">Map</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></div></footer>
+</body>
+</html>
