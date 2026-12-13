@@ -311,6 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media (max-width:560px){.lang .full{display:none}.lang .code{display:inline}.lang{padding:4px 6px}}
 @media (max-width:370px){.lang .code{display:none}.lang{padding:4px 2px}.bar .wrap{gap:8px 8px}}
 </style>
+<script src="/i18n.js"></script>
 </head>
 <body>
 
@@ -327,8 +328,7 @@ Live Carnivore</a>
 <a href="#sponsors">Sponsors</a>
 </nav>
 <label class="lang" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="full" id="lang-full">English</span><span class="code" id="lang-code">EN</span><select id="language" aria-label="Language"></select></label>
-<script defer src="/languages.js"></script>
-<a class="btn" href="#join">Join the map</a>
+<a class="btn" href="#join" data-i18n="Join the map (header button)">Join the map</a>
 </div>
 </header>
 
@@ -593,14 +593,17 @@ var DEMO=/[?&]demo=1\b/.test(location.search);
 var GOALS={strict:'Strict carnivore',lion:'Lion diet',ketovore:'Ketovore',animal:'Animal-based',curious:'Just curious'};
 var ZIPPO='AD AR AS AT AU BD BE BG BR CA CH CZ DE DK DO ES FI FO FR GB GF GG GL GP GT GU GY HR HU IM IN IS IT JE JP LI LK LT LU MC MD MH MK MP MQ MX MY NL NO NZ PH PK PL PM PR PT RE RU SE SI SJ SK SM TH TR US VA VI YT ZA'.split(' ');
 var CODES='AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MP MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SJ SK SL SM SN SO SR SS ST SV SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WS XK YE YT ZA ZM ZW'.split(' ');
-var names;try{names=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){names={of:function(c){return c;}};}
-function cname(cc){try{return names.of(cc)||cc;}catch(e){return cc;}}
+function cname(cc){var l=LOC();try{if(!names[l])names[l]=new Intl.DisplayNames([l],{type:'region'});return names[l].of(cc)||cc;}catch(e){return cc;}}
+var names={};
+// Translation helpers (public/i18n.js): T(text, values) returns text in the visitor's language; LOC() is its code.
+function T(s,v){var r=typeof LC!=='undefined'?LC.t(s):s;return v?r.replace(/\{(\w+)\}/g,function(m,k){return k in v?v[k]:m;}):r;}
+function LOC(){return typeof LC!=='undefined'?LC.lang:'en';}
 function flag(cc){return /^[A-Z]{2}$/.test(cc||'')?'<img class="fl" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+cc.toLowerCase()+'.svg" alt="" loading="lazy">':'';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function place(p){return [p.city,p.state].filter(Boolean).join(', ');}
 var SOC={instagram:['Instagram','https://www.instagram.com/{h}/'],x:['X','https://x.com/{h}'],facebook:['Facebook','https://www.facebook.com/{h}'],tiktok:['TikTok','https://www.tiktok.com/@{h}'],youtube:['YouTube','https://www.youtube.com/@{h}'],threads:['Threads','https://www.threads.net/@{h}']};
 function social(p){var s=p.social;if(!s||!SOC[s.platform]||!/^[A-Za-z0-9._-]{1,50}$/.test(s.handle))return '';
-  return '<a class="social" href="'+SOC[s.platform][1].replace('{h}',encodeURIComponent(s.handle))+'" target="_blank" rel="nofollow ugc noopener">@'+esc(s.handle)+' on '+SOC[s.platform][0]+'</a>';}
+  return '<a class="social" href="'+SOC[s.platform][1].replace('{h}',encodeURIComponent(s.handle))+'" target="_blank" rel="nofollow ugc noopener">'+T('@{handle} on {platform}',{handle:esc(s.handle),platform:SOC[s.platform][0]})+'</a>';}
 function $(id){return document.getElementById(id);}
 
 /* ---------- countdown ---------- */
@@ -609,24 +612,25 @@ function clock(){
   if(now.getMonth()===0){start=new Date(y,0,1);end=new Date(y,1,1);}
   else{start=new Date(y+1,0,1);end=new Date(y+1,1,1);}
   var c=$('clock');
-  $('when').firstChild.textContent='January 1 – 31, '+start.getFullYear()+'. ';
+  $('when').firstChild.textContent=T('January 1 – 31, {year}.',{year:start.getFullYear()})+' ';
   if(now>=start&&now<end){
     var day=now.getDate();
-    c.innerHTML='<div class="clock-note">Day '+day+' of 31</div>';
+    c.innerHTML='<div class="clock-note">'+T('Day {day} of 31',{day:day})+'</div>';
     return;
   }
   var ms=start-now,d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
   function u(n,l){return '<div><b>'+(n<10?'0':'')+n+'</b><span>'+l+'</span></div>';}
-  c.className='clock';c.setAttribute('aria-label',d+' days until World Carnivore Month starts');
-  c.innerHTML=u(d,d===1?'day':'days')+u(h,'hours')+u(m,'minutes')+(reduce?'':u(s,'seconds'));
+  c.className='clock';c.setAttribute('aria-label',T('{days} days until World Carnivore Month starts',{days:d}));
+  c.innerHTML=u(d,d===1?T('day'):T('days'))+u(h,T('hours'))+u(m,T('minutes'))+(reduce?'':u(s,T('seconds')));
 }
-$('when').innerHTML='<span></span>Eat meat, eggs and other animal foods for one month, and put your pin on the map with everyone else doing it.';
-clock();setInterval(clock,reduce?60000:1000);
+function whenText(){$('when').innerHTML='<span></span>'+T('Eat meat, eggs and other animal foods for one month, and put your pin on the map with everyone else doing it.');clock();}
+whenText();setInterval(clock,reduce?60000:1000);
 
 /* ---------- country selects ---------- */
-var sorted=CODES.slice().sort(function(a,b){return cname(a).localeCompare(cname(b));});
 var guess=((navigator.language||'').split('-')[1]||'US').toUpperCase();
-$('f-cc').innerHTML=sorted.map(function(c){return '<option value="'+c+'"'+(c===guess?' selected':'')+'>'+esc(cname(c))+'</option>';}).join('');
+function countries(){var cur=$('f-cc').value||guess,sorted=CODES.slice().sort(function(a,b){return cname(a).localeCompare(cname(b),LOC());});
+  $('f-cc').innerHTML=sorted.map(function(c){return '<option value="'+c+'"'+(c===cur?' selected':'')+'>'+esc(cname(c))+'</option>';}).join('');}
+countries();
 
 /* ---------- data ---------- */
 var people=[];
@@ -644,10 +648,10 @@ function load(){
 function tally(){
   var cs={},rs={};
   people.forEach(function(p){cs[p.cc]=1;if(p.state)rs[p.cc+'|'+p.state]=1;});
-  $('t-people').textContent=people.length.toLocaleString();
+  $('t-people').textContent=people.length.toLocaleString(LOC());
   $('t-countries').textContent=Object.keys(cs).length;
   $('t-regions').textContent=Object.keys(rs).length;
-  $('map-note').textContent=DEMO?'Showing sample pins for this demo. Remove ?demo=1 from the address to see real sign-ups only.':(people.length?'':'No pins yet. Be the first one on the map.');
+  $('map-note').textContent=DEMO?T('Showing sample pins for this demo. Remove ?demo=1 from the address to see real sign-ups only.'):(people.length?'':T('No pins yet. Be the first one on the map.'));
 }
 var shown=60;
 function filtered(){
@@ -661,20 +665,20 @@ function filtered(){
 function ledger(){
   var list=filtered(),tb=$('ledger');
   tb.innerHTML=list.slice(0,shown).map(function(p){
-    var d=p.joined?new Date(p.joined).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+    var d=p.joined?new Date(p.joined).toLocaleDateString(LOC(),{month:'short',day:'numeric'}):'';
     return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+esc(place(p)||'')+'<div class="muted">'+esc(cname(p.cc))+'</div></td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
   }).join('');
   var e=$('ledger-empty');
   e.hidden=list.length>0;
-  e.innerHTML=people.length?'Nobody matches that filter. Try another country or clear the search.':'Nobody has signed up yet. <a href="#join">Be the first</a>.';
+  e.innerHTML=people.length?T('Nobody matches that filter. Try another country or clear the search.'):T('Nobody has signed up yet. <a href="#join">Be the first</a>.');
   $('more').hidden=list.length<=shown;
 }
 function bars(){
   var c={};people.forEach(function(p){c[p.cc]=(c[p.cc]||0)+1;});
   var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,8),max=top.length?c[top[0]]:1;
-  $('cbars').innerHTML=top.length?top.map(function(cc){return '<button class="cbar" type="button" data-cc="'+cc+'"><span>'+flag(cc)+' '+esc(cname(cc))+'</span><span>'+c[cc]+'</span><i style="width:'+Math.max(4,c[cc]/max*100)+'%"></i></button>';}).join(''):'<p class="muted">Countries appear here as people join.</p>';
+  $('cbars').innerHTML=top.length?top.map(function(cc){return '<button class="cbar" type="button" data-cc="'+cc+'"><span>'+flag(cc)+' '+esc(cname(cc))+'</span><span>'+c[cc]+'</span><i style="width:'+Math.max(4,c[cc]/max*100)+'%"></i></button>';}).join(''):'<p class="muted">'+T('Countries appear here as people join.')+'</p>';
   var sel=$('l-cc'),cur=sel.value;
-  sel.innerHTML='<option value="">All countries</option>'+Object.keys(c).sort(function(a,b){return cname(a).localeCompare(cname(b));}).map(function(cc){return '<option value="'+cc+'">'+esc(cname(cc))+' ('+c[cc]+')</option>';}).join('');
+  sel.innerHTML='<option value="">'+T('All countries')+'</option>'+Object.keys(c).sort(function(a,b){return cname(a).localeCompare(cname(b),LOC());}).map(function(cc){return '<option value="'+cc+'">'+esc(cname(cc))+' ('+c[cc]+')</option>';}).join('');
   sel.value=cur;
 }
 function refresh(){tally();ledger();bars();if(mapReady)setData();}
@@ -717,7 +721,7 @@ function geo(){
 function setData(){var s=map.getSource('people');if(s)s.setData(geo());}
 function byId(id){return people.find(function(p){return p.id===id;});}
 function card(p){
-  return '<div class="muted">Approximate location</div><div class="pop-name">'+flag(p.cc)+' '+esc(p.name)+'</div><div class="pop-where">'+esc(place(p))+'<br>'+esc(cname(p.cc))+'</div>'+(p.goal?'<div class="pop-goal">'+esc(GOALS[p.goal]||'')+(p.sample?' (sample)':'')+'</div>':'')+(social(p)?'<div style="margin-top:6px">'+social(p)+'</div>':'');
+  return '<div class="muted">'+T('Approximate location')+'</div><div class="pop-name">'+flag(p.cc)+' '+esc(p.name)+'</div><div class="pop-where">'+esc(place(p))+'<br>'+esc(cname(p.cc))+'</div>'+(p.goal?'<div class="pop-goal">'+esc(T(GOALS[p.goal]||''))+(p.sample?' ('+T('sample')+')':'')+'</div>':'')+(social(p)?'<div style="margin-top:6px">'+social(p)+'</div>':'');
 }
 function showPop(ll,html){if(popup)popup.remove();popup=new maplibregl.Popup({offset:14,maxWidth:'300px'}).setLngLat(ll).setHTML(html).addTo(map);}
 function goTo(p){
@@ -737,7 +741,7 @@ function mapUnavailable(why){
   if(map){try{map.remove();}catch(e){}}
   map=null;mapReady=false;spinning=false;
   $('globe').classList.add('no-map');
-  $('map').innerHTML='<div class="map-off" role="status"><div><b>The globe can\u2019t load here</b><p>'+(why==='offline'?'The map didn\u2019t download. Check your connection and refresh the page.':'This browser or device can\u2019t show the 3D map. Turning on hardware acceleration in your browser settings, or trying another browser, usually fixes it.')+'</p><p>You can still <a href="#join">join</a>, search by name and see <a href="#people">everyone who\u2019s in</a>.</p></div></div>';
+  $('map').innerHTML='<div class="map-off" role="status"><div><b>'+T('The globe can\u2019t load here')+'</b><p>'+(why==='offline'?T('The map didn\u2019t download. Check your connection and refresh the page.'):T('This browser or device can\u2019t show the 3D map. Turning on hardware acceleration in your browser settings, or trying another browser, usually fixes it.'))+'</p><p>'+T('You can still <a href="#join">join</a>, search by name and see <a href="#people">everyone who\u2019s in</a>.')+'</p></div></div>';
 }
 // Search results and list rows that would move the globe show the person in the list instead.
 function showInList(p){
@@ -770,7 +774,7 @@ function initMap(){
     if(map.getZoom()>=11){
       Promise.resolve(src.getClusterLeaves(id,100,0)).then(function(leaves){
         var ps=leaves.map(function(l){return byId(l.properties.id);}).filter(Boolean);
-        showPop(f.geometry.coordinates,'<div class="pop-name">'+ps.length+' people here</div><ul class="pop-list">'+ps.map(function(p){return '<li><b>'+esc(p.name)+'</b><br><span class="pop-where">'+esc(place(p))+'</span></li>';}).join('')+'</ul>');
+        showPop(f.geometry.coordinates,'<div class="pop-name">'+T('{n} people here',{n:ps.length})+'</div><ul class="pop-list">'+ps.map(function(p){return '<li><b>'+esc(p.name)+'</b><br><span class="pop-where">'+esc(place(p))+'</span></li>';}).join('')+'</ul>');
       });
       return;
     }
@@ -807,28 +811,28 @@ function search(text){
   var t=text.trim().toLowerCase(),my=++seq;
   if(t.length<2){items=[];render();return;}
   var local=people.filter(function(p){return [p.name,p.city,p.state,cname(p.cc),p.social&&p.social.handle].join(' ').toLowerCase().indexOf(t)>-1;}).slice(0,5).map(function(p){
-    return {person:p,html:'<span>'+flag(p.cc)+' <b>'+esc(p.name)+'</b> <small>'+esc(place(p))+'</small></span><span class="kind">Person</span>'};});
+    return {person:p,html:'<span>'+flag(p.cc)+' <b>'+esc(p.name)+'</b> <small>'+esc(place(p))+'</small></span><span class="kind">'+T('Person')+'</span>'};});
   items=local;sel=items.length?0:-1;render();
   fetch('https://photon.komoot.io/api/?limit=5&lang=en&q='+encodeURIComponent(text.trim())).then(function(r){return r.json();}).then(function(d){
     if(my!==seq)return;
     var places=(d.features||[]).map(function(f){var p=f.properties||{};
       var label=[p.name,p.postcode&&p.name!==p.postcode?p.postcode:'',p.state,p.country].filter(Boolean);
-      var kind={country:'Country',state:'State',city:'City',town:'Town',village:'Village',postcode:'ZIP code',district:'Area',county:'County'}[p.type]||'Place';
+      var kind=T({country:'Country',state:'State',city:'City',town:'Town',village:'Village',postcode:'ZIP code',district:'Area',county:'County'}[p.type]||'Place');
       return {bbox:p.extent?[p.extent[0],p.extent[3],p.extent[2],p.extent[1]]:null,ll:f.geometry.coordinates,zoom:p.type==='country'?4:p.type==='state'?6:11,
         html:'<span>'+esc(label[0]||'')+' <small>'+esc(label.slice(1).join(', '))+'</small></span><span class="kind">'+kind+'</span>'};});
     items=local.concat(places);if(sel<0&&items.length)sel=0;render();
   }).catch(function(){
     if(my!==seq)return;
-    items=local.concat([{enter:true,html:'<span>Search for places named <b>'+esc(text.trim())+'</b></span><span class="kind">Enter</span>'}]);if(sel<0)sel=local.length;render();
+    items=local.concat([{enter:true,html:'<span>'+T('Search for places named <b>{text}</b>',{text:esc(text.trim())})+'</span><span class="kind">'+T('Enter')+'</span>'}]);if(sel<0)sel=local.length;render();
   });
 }
 function placeSearch(text){
   var t=text.trim();if(!t)return;
   fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q='+encodeURIComponent(t)).then(function(r){return r.json();}).then(function(d){
-    if(!d[0]){$('map-note').textContent='No place called \u201c'+t+'\u201d found. Try adding the state or country.';return;}
+    if(!d[0]){$('map-note').textContent=T('No place called \u201c{place}\u201d found. Try adding the state or country.',{place:t});return;}
     var b=d[0].boundingbox.map(Number);items=[];sel=-1;render();q.blur();spinning=false;
     if(map)map.fitBounds([[b[2],b[0]],[b[3],b[1]]],{padding:40,maxZoom:12,duration:reduce?0:1600});
-  }).catch(function(){$('map-note').textContent='Place search isn\u2019t available right now. Try again in a moment.';});
+  }).catch(function(){$('map-note').textContent=T('Place search isn\u2019t available right now. Try again in a moment.');});
 }
 q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){search(q.value);},250);});
 q.addEventListener('keydown',function(e){
@@ -843,7 +847,7 @@ q.addEventListener('blur',function(){setTimeout(function(){items=[];render();},1
 /* ---------- staging copy: test keys, banner, no indexing ---------- */
 var LIVE=/(^|\.)livecarnivore\.org$/.test(location.hostname);
 if(!LIVE){
-  var b=document.createElement('div');b.textContent='Staging \u2014 test copy. Sign-ups here go to a test database, not the real map.';
+  var b=document.createElement('div');b.textContent=T('Staging \u2014 test copy. Sign-ups here go to a test database, not the real map.');
   b.style.cssText='position:sticky;top:0;z-index:30;background:#2A1D17;color:#F3E9DC;text-align:center;font:600 15px/1.4 sans-serif;padding:8px 12px';
   document.body.insertBefore(b,document.body.firstChild);
   var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);
@@ -878,9 +882,9 @@ function lookup(){
   if(!zip){w.textContent='';return;}
   if(cc==='CA'){
     zip=canadianArea(zip);
-    if(!zip){w.className='where err';w.textContent='Enter a Canadian postal code or its first three characters.';return;}
+    if(!zip){w.className='where err';w.textContent=T('Enter a Canadian postal code or its first three characters.');return;}
   }
-  w.textContent='Finding '+zip+'…';
+  w.textContent=T('Finding {code}…',{code:zip});
   var code=lookupCode(cc,zip),c=cc.toLowerCase();
   var p=ZIPPO.indexOf(cc)>-1?fetch('https://api.zippopotam.us/'+c+'/'+encodeURIComponent(cc==='GB'?code.toUpperCase().split(' ')[0]:code)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var x=d.places[0];return {lat:+x.latitude,lng:+x.longitude,state:x.state||'',city:x['place name']||''};}):Promise.reject();
   p.catch(function(){return nomi('postalcode='+encodeURIComponent(code)+'&countrycodes='+c);})
@@ -888,10 +892,10 @@ function lookup(){
   .catch(function(){if(cc==='CA'||!/\p{L}/u.test(zip))throw 0;return nomi('q='+encodeURIComponent(zip+', '+cname(cc)));})
   .then(function(g){
     if(my!==lookSeq)return;found=g;w.className='where ok';
-    w.textContent='Private lookup: '+[g.city,g.state].filter(Boolean).join(', ')+', '+cname(cc)+'.';
+    w.textContent=T('Private lookup: {place}.',{place:[g.city,g.state,cname(cc)].filter(Boolean).join(', ')});
   }).catch(function(){
     if(my!==lookSeq)return;w.className='where err';
-    w.textContent='We couldn’t find '+zip+' in '+cname(cc)+'. Check the code and the country, or enter your town instead.';
+    w.textContent=T('We couldn’t find {code} in {country}. Check the code and the country, or enter your town instead.',{code:zip,country:cname(cc)});
   });
 }
 $('f-zip').addEventListener('change',lookup);
@@ -902,32 +906,32 @@ $('form').addEventListener('submit',function(e){
   var f=e.target,msg=$('form-msg'),btn=$('f-submit');
   msg.className='form-msg';msg.textContent='';
   var email=$('f-email').value.trim(),zip=$('f-zip').value.trim(),cc=$('f-cc').value;
-  function err(t,el){msg.className='form-msg err';msg.textContent=t;if(el)el.focus();}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Enter a valid email, so you can update your pin later.',$('f-email'));
+  function err(t,el){msg.className='form-msg err';msg.textContent=T(t);if(el)el.focus();}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err(T('Enter a valid email, so you can update your pin later.'),$('f-email'));
   if(cc==='CA'){
     zip=canadianArea(zip);
-    if(!zip)return err('Enter a Canadian postal code or its first three characters.',$('f-zip'));
+    if(!zip)return err(T('Enter a Canadian postal code or its first three characters.'),$('f-zip'));
   }
-  if(!zip)return err('Enter your ZIP or postal code, or your town if you don\u2019t have one.',$('f-zip'));
-  if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
-  if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
-  if(window.turnstile&&!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
-  btn.disabled=true;btn.textContent='Adding your pin…';
+  if(!zip)return err(T('Enter your ZIP or postal code, or your town if you don\u2019t have one.'),$('f-zip'));
+  if($('f-sh').value.trim()&&!$('f-sp').value)return err(T('Pick which app your handle is on, or clear the handle.'),$('f-sp'));
+  if(!$('f-consent').checked)return err(T('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.'),$('f-consent'));
+  if(window.turnstile&&!tsToken)return err(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'));
+  btn.disabled=true;btn.textContent=T('Adding your pin…');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
     name:$('f-name').value.trim(),email:email,cc:cc,country:cname(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
     website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
-    if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||'Your sign-up didn’t go through. Try again.');}
+    if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||T('Your sign-up didn’t go through. Try again.'));}
     var p=x.d.participant;
     people=people.filter(function(o){return o.id!==p.id;});people.unshift(p);refresh();
-    msg.className='form-msg ok';msg.textContent='You’re on the map, '+p.name+'.';
+    msg.className='form-msg ok';msg.textContent=T('You’re on the map, {name}.',{name:p.name});
     var fs=sponsors.filter(function(s){return s.tier==='featured';}).map(function(s){return s.business;});
-    if(fs.length){var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';n.textContent='This year’s map is supported by '+(fs.length>1?fs.slice(0,-1).join(', ')+' and '+fs[fs.length-1]:fs[0])+'.';msg.appendChild(n);}
+    if(fs.length){var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';var list;try{list=new Intl.ListFormat(LOC(),{type:'conjunction'}).format(fs);}catch(e3){list=fs.join(', ');}n.textContent=T('This year’s map is supported by {sponsors}.',{sponsors:list});msg.appendChild(n);}
     setTimeout(function(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);},reduce?0:900);
   })
-  .catch(function(e2){err(e2.message||'Your sign-up didn’t go through. Check your connection and try again.');})
-  .then(function(){btn.disabled=false;btn.textContent='Put me on the map';tsReset();});
+  .catch(function(e2){err(e2.message||T('Your sign-up didn’t go through. Check your connection and try again.'));})
+  .then(function(){btn.disabled=false;btn.textContent=T('Put me on the map');tsReset();});
 });
 
 /* ---------- sponsors ---------- */
@@ -949,18 +953,19 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 function renderSponsors(){
   var feat=sponsors.filter(function(s){return s.tier==='featured';}),part=sponsors.filter(function(s){return s.tier==='partner';}),sup=sponsors.filter(function(s){return s.tier==='supporter';});
   $('feat-row').innerHTML=feat.map(function(s){return '<a class="feat" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<div><b>'+esc(s.business)+'</b><span>'+esc(s.blurb||'')+'</span></div></a>';}).join('')
-    +(feat.length<3?'<a class="feat add" href="'+MAIL+'"><div class="logo" aria-hidden="true">+</div><div><b>Your business here</b><span>Email us to put your business in this spot</span></div></a>':'');
+    +(feat.length<3?'<a class="feat add" href="'+MAIL+'"><div class="logo" aria-hidden="true">+</div><div><b>'+T('Your business here')+'</b><span>'+T('Email us to put your business in this spot')+'</span></div></a>':'');
   var big=feat.concat(part),html='';
-  if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<a class="sp-card'+(s.tier==='featured'?' featured':'')+'" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?'Featured sponsor':'Partner')+'</small></a>';}).join('')+'</div>';
-  if(sup.length)html+='<p class="sp-supporters"><b>Supporters:</b> '+sup.map(function(s){return '<a href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+esc(s.business)+'</a>';}).join(' ')+'</p>';
+  if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<a class="sp-card'+(s.tier==='featured'?' featured':'')+'" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?T('Featured sponsor'):T('Partner'))+'</small></a>';}).join('')+'</div>';
+  if(sup.length)html+='<p class="sp-supporters"><b>'+T('Supporters:')+'</b> '+sup.map(function(s){return '<a href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+esc(s.business)+'</a>';}).join(' ')+'</p>';
   
-  if(DEMO&&sponsors.length)html='<p style="color:var(--ink-soft);font-size:15px">These are sample sponsors for the demo.</p>'+html;
+  if(DEMO&&sponsors.length)html='<p style="color:var(--ink-soft);font-size:15px">'+T('These are sample sponsors for the demo.')+'</p>'+html;
   $('sp-now').innerHTML=html;
 }
 function loadSponsors(){
   fetch('/api/sponsors',{cache:'no-store'}).then(function(r){return r.ok?r.json():{sponsors:[]};}).catch(function(){return {sponsors:[]};})
   .then(function(d){sponsors=(d.sponsors||[]).concat(DEMO?SAMPLE_SP:[]);renderSponsors();});
 }
+if(window.LC)LC.onChange(function(){whenText();countries();refresh();renderSponsors();if(!map&&document.querySelector('.map-off'))mapUnavailable(window.maplibregl?'':'offline');});
 load();
 try{initMap();}catch(e){console.warn('Map unavailable:',e&&e.message);mapUnavailable();}
 loadSponsors();

@@ -44,6 +44,23 @@ Keep production credentials in Worker secrets. Use test Turnstile credentials on
 - The Worker adds the integer show_city column on first use with a default of zero. Existing rows keep their private data. Test both a fresh database and an upgrade before release.
 - Update signup copy, FAQ, privacy policy, terms and applicable dates alongside behavior changes. If a rollback is needed, preserve the public response filtering. Reverting to the previous API could republish private fields.
 
+## Translations
+
+The homepage is available in 12 languages: English plus es, pt, fr, de, it, nl, pl, sv, ja, ko and zh-Hans.
+
+- `public/i18n.js` finds the page text, picks the visitor's language (their saved choice, then the browser's language, then English) and swaps the text in. Traditional Chinese browsers (TW, HK, MO, Hant) get English for now.
+- `public/i18n/<code>.json` maps each English string to its translation. Only the visitor's language is downloaded.
+- Text built by the page script goes through `T('English {name}', {name: ...})`. API error messages are translated on the page.
+- Participant names, social handles, business names and sponsor blurbs are never translated. "Live Carnivore" and "World Carnivore Month" stay in English in every language.
+
+When you change any English text on the homepage:
+
+1. Run `npm install --no-save jsdom`, then `node tools/i18n-extract.mjs`. It rewrites `public/i18n/en.json` and lists what each language is missing.
+2. Add the new strings to every language file. Keep each tag, link and `{placeholder}` exactly as in English.
+3. Run `node --test tests/*.test.mjs`. `tests/i18n.test.mjs` fails if a language is missing a string or changed a tag, link or placeholder.
+
+Health and safety wording (the "Talk to your doctor first" box and the FAQ) should be reviewed by a native speaker before large changes. The Privacy Policy and Terms are English only for now.
+
 ## Checks before release
 
 Run the local regression tests with Node.js 24. They use in-memory SQLite and synthetic lookup data.
