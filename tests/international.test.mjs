@@ -31,7 +31,7 @@ function services(t, calls) {
       address: { city: 'Example Town', state: 'Example Emirate', country_code: 'ae' } },
     // OpenStreetMap files Hong Kong under China ("cn"); the territory's name is in the address.
     'q:Example Harbour, Hong Kong|': { lat: 22.3, lon: 114.2, display_name: 'Example Harbour, Example District, Hong Kong, China',
-      address: { city: 'Example Harbour', state: 'Example District', country_code: 'cn' } }
+      address: { city: 'Example Harbour', state: 'Example District', 'ISO3166-2-lvl3': 'CN-HK', country_code: 'cn' } }
   };
   t.mock.method(globalThis, 'fetch', async url => {
     const u = new URL(String(url));
