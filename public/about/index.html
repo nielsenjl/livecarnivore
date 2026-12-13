@@ -49,6 +49,13 @@ p,li{max-width:68ch}
 .facts{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule)}
 .facts li{background:var(--fat);padding:18px 20px;max-width:none}
 .facts b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05;margin-bottom:4px}
+.lab{margin:24px 0 0;border:2px solid var(--ink);background:var(--fat);padding:20px 24px}
+.lab h3{margin-bottom:12px}
+.lab dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.lab dt{font-size:15px;color:var(--soft)}
+.lab dd{margin:0;font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--blood)}
+.lab dd small{font-family:var(--text);font-weight:400;font-size:16px;color:var(--ink)}
+.lab p{font-size:16px;line-height:1.55;margin:14px 0 0}
 .care{background:var(--fat);border-left:6px solid var(--blood);padding:16px 22px;margin:20px 0 0;font-size:16px;line-height:1.55}
 
 .day{list-style:none;padding:0;margin:16px 0 0}
@@ -69,6 +76,7 @@ blockquote{margin:16px 0 0;padding:0;font-size:clamp(24px,3.4vw,32px);line-heigh
 footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color:var(--soft)}
 
 @media (max-width:760px){
+  .lab dl{grid-template-columns:1fr 1fr}
   .intro{grid-template-columns:1fr;gap:28px}
   .intro img{max-width:300px;box-shadow:10px 10px 0 var(--blood)}
   .tools,.facts{grid-template-columns:1fr}
@@ -97,6 +105,15 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 
 <h2>What changed</h2>
 <p>I started strict, almost like an elimination diet. For six weeks I ate mostly eggs, then slowly added meat until it was beef, eggs, butter and bacon.</p>
+<div class="lab">
+<h3>Where I started: my rheumatoid arthritis lab, November 2022</h3>
+<dl>
+<div><dt>Vectra score</dt><dd>56 <small>of 100</small></dd></div>
+<div><dt>Disease activity</dt><dd>High <small>(45 to 100)</small></dd></div>
+<div><dt>1-year risk of joint damage getting worse</dt><dd>11%</dd></div>
+</dl>
+<p>Vectra is a blood test that measures rheumatoid arthritis activity. This result is from about two and a half years before I started carnivore. I haven't had a new Vectra test since, so I can't show an "after" number yet. What I can tell you is how I feel today.</p>
+</div>
 <ul class="facts">
 <li><b>24 pounds</b>gone in the first six weeks.</li>
 <li><b>20 months</b>in the same size pants, within a couple of pounds of the same weight. I've likely added muscle, and the fat hasn't come back.</li>
