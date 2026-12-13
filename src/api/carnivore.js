@@ -56,15 +56,20 @@ function lookupCode(cc, zip) {
   return zip;
 }
 
-// OpenStreetMap files some territories under another country. A result for one of these must carry the
-// parent's country code AND name the territory in its address. Keep this list identical to TERRITORIES in public/index.html.
+// OpenStreetMap files some territories under another country (Hong Kong under China, Puerto Rico under the US...).
+// A result for one of these must carry the parent's country code AND the territory's ISO 3166-2 code, or the
+// territory's exact name in an administrative field (state, region, country). Street and place names never count,
+// so "Rue de la Réunion, Paris" is not Réunion. Keep this list identical to TERRITORIES in public/index.html.
 const TERRITORIES = {
-  PR: ["us", "Puerto Rico"], GU: ["us", "Guam"], VI: ["us", "Virgin Islands"], AS: ["us", "American Samoa"], MP: ["us", "Northern Mariana"],
-  HK: ["cn", "Hong Kong"], MO: ["cn", "Maca[ou]"],
-  GF: ["fr", "French Guiana"], GP: ["fr", "Guadeloupe"], MQ: ["fr", "Martinique"], RE: ["fr", "R[ée]union"], YT: ["fr", "Mayotte"],
-  PM: ["fr", "Saint Pierre and Miquelon|Miquelon"], BL: ["fr", "Saint Barth"], MF: ["fr", "Saint Martin"], NC: ["fr", "New Caledonia"],
-  PF: ["fr", "French Polynesia"], WF: ["fr", "Wallis"],
-  AW: ["nl", "Aruba"], CW: ["nl", "Cura[cç]ao"], SX: ["nl", "Sint Maarten"], BQ: ["nl", "Bonaire|Saba|Sint Eustatius"],
+  PR: ["us", ["US-PR"], "Puerto Rico"], GU: ["us", ["US-GU"], "Guam"], VI: ["us", ["US-VI"], "United States Virgin Islands|U\\.?S\\.? Virgin Islands"],
+  AS: ["us", ["US-AS"], "American Samoa"], MP: ["us", ["US-MP"], "Northern Mariana Islands"],
+  HK: ["cn", ["CN-HK"], "Hong Kong"], MO: ["cn", ["CN-MO"], "Maca[ou]"],
+  GF: ["fr", ["FR-GF", "FR-973"], "French Guiana"], GP: ["fr", ["FR-GP", "FR-971"], "Guadeloupe"], MQ: ["fr", ["FR-MQ", "FR-972"], "Martinique"],
+  RE: ["fr", ["FR-RE", "FR-974"], "R[ée]union"], YT: ["fr", ["FR-YT", "FR-976"], "Mayotte"], PM: ["fr", ["FR-PM"], "Saint Pierre and Miquelon"],
+  BL: ["fr", ["FR-BL"], "Saint Barth[ée]lemy"], MF: ["fr", ["FR-MF"], "Saint Martin"], NC: ["fr", ["FR-NC"], "New Caledonia"],
+  PF: ["fr", ["FR-PF"], "French Polynesia"], WF: ["fr", ["FR-WF"], "Wallis and Futuna"],
+  AW: ["nl", ["NL-AW"], "Aruba"], CW: ["nl", ["NL-CW"], "Cura[cç]ao"], SX: ["nl", ["NL-SX"], "Sint Maarten"],
+  BQ: ["nl", ["NL-BQ1", "NL-BQ2", "NL-BQ3", "BQ-BO", "BQ-SA", "BQ-SE"], "Bonaire|Saba|Sint Eustatius|Caribbean Netherlands"],
 };
 // True when a lookup result lies in the country the person picked.
 export function inCountry(g, cc) {
@@ -72,7 +77,22 @@ export function inCountry(g, cc) {
   const code = String(g.cc).toLowerCase();
   if (code === cc.toLowerCase()) return true;
   const t = TERRITORIES[cc];
-  return !!t && code === t[0] && new RegExp(t[1], "i").test(g.label || "");
+  if (!t || code !== t[0]) return false;
+  const name = new RegExp("^(?:" + t[2] + ")$", "i");
+  return (g.iso || []).some((v) => t[1].includes(v)) || (g.admin || []).some((v) => name.test(v));
+}
+// The parts of a Nominatim address the check above may use.
+function where(a) {
+  return {
+    iso: Object.keys(a).filter((k) => k.startsWith("ISO3166-2")).map((k) => a[k]),
+    admin: [a.state, a.region, a.country, a.archipelago, a.territory, a.province].filter(Boolean),
+  };
+}
+
+// Scrambled IPs used for the sign-up rate limit are kept for one hour. This runs on every sign-up and from the
+// scheduled job in src/worker.js (every 15 minutes), so none is kept longer than 75 minutes.
+export async function purgeRateLimit(db) {
+  try { await db.prepare("DELETE FROM cm_rate WHERE ts < ?").bind(Date.now() - 3600e3).run(); } catch (e) {} // table not created yet
 }
 
 async function nominatim(params) {
@@ -84,11 +104,26 @@ async function nominatim(params) {
       if (d[0]) {
         const a = d[0].address || {};
         return { lat: +d[0].lat, lng: +d[0].lon, state: a.state || a.region || a.county || "", city: a.city || a.town || a.village || a.suburb || "",
-          cc: a.country_code || "", label: d[0].display_name || "" };
+          cc: a.country_code || "", ...where(a) };
       }
     }
   } catch (e) {}
   return null;
+}
+
+// Which country a point is in, for coordinates the browser looked up. One request, only on the fallback path.
+// Returns null when OpenStreetMap can't be reached, so an outage doesn't block sign-ups.
+async function countryAt(lat, lng) {
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=5&addressdetails=1&lat=${lat}&lon=${lng}`,
+      { headers: { "user-agent": "livecarnivore.org sign-up", "accept-language": "en" } });
+    if (!r.ok) return null;
+    const d = await r.json();
+    if (!d || !d.address) return d && d.error ? { cc: "", iso: [], admin: [] } : null; // open sea: no country
+    return { cc: d.address.country_code || "", ...where(d.address) };
+  } catch (e) {
+    return null;
+  }
 }
 
 // Postal code first; then, for places without postal codes, the town typed in the same box.
@@ -151,7 +186,8 @@ async function ipHash(request) {
 // Apply the same one-degree grid to legacy pins and new submissions.
 const publicRow = (r) => ({
   id: r.id, name: r.name, cc: r.cc, country: r.country, state: r.state, city: r.show_city === 1 ? r.city : "",
-  lat: Math.round(r.lat), lng: Math.round(r.lng), goal: r.goal, joined: r.created,
+  // Only the date is public (YYYY-MM-DD, UTC); the full timestamp stays private.
+  lat: Math.round(r.lat), lng: Math.round(r.lng), goal: r.goal, joined: String(r.created || "").slice(0, 10),
   social: r.social_platform && r.social_handle ? { platform: r.social_platform, handle: r.social_handle } : null,
 });
 
@@ -198,14 +234,18 @@ export async function onRequest({ request, env }) {
   // Rate limit: 5 sign-ups per hour per connection
   const ip = await ipHash(request);
   const now = Date.now();
-  await db.prepare("DELETE FROM cm_rate WHERE ts < ?").bind(now - 3600e3).run();
+  await purgeRateLimit(db);
   const rc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(ip).first();
   if (rc && rc.n >= 5) return json({ error: "Too many sign-ups from this connection. Try again in an hour." }, 429);
 
   let geo = await geocode(cc, zip, clean(b.country, 60));
   if (!geo) {
     const lat = num(b.lat), lng = num(b.lng);
-    if (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) geo = { lat, lng, state: "", city: "" };
+    if (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+      // The browser's lookup applies the same country check; confirm it here when OpenStreetMap answers.
+      const at = await countryAt(lat, lng);
+      if (!at || inCountry(at, cc)) geo = { lat, lng, state: "", city: "" };
+    }
   }
   if (!geo) return json({ error: "We couldn't find that place. Check the postal code and country, or enter your town instead." }, 400);
 

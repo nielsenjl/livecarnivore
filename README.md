@@ -51,7 +51,13 @@ Keep production credentials in Worker secrets. Use test Turnstile credentials on
 - Every Nominatim answer must be in the chosen country: `inCountry()` in `src/api/carnivore.js`, with the same check in `public/index.html`.
 - OpenStreetMap files some territories under another country: Hong Kong and Macau under China, Puerto Rico and Guam under the US, Réunion and Guadeloupe under France, Aruba and Curaçao under the Netherlands. `TERRITORIES` accepts the parent country only when the address names the territory. Both files must keep the same list; `tests/location.test.mjs` checks this.
 - The sign-up sends and stores the country's English name whatever language the page is in. Lookups also use the English name.
-- Known gap: when the server's own lookup fails, it still accepts the coordinates the browser found. The browser applies the same country check, but the server doesn't re-check those coordinates.
+
+## Public data and retention
+
+- The participant API returns the join date only (`joined: "YYYY-MM-DD"`, UTC); the full timestamp stays in the database. The page shows it in UTC, so it reads the same in every time zone.
+- Scrambled IPs for the rate limit are kept for one hour. A cron trigger (every 15 minutes, `wrangler.jsonc`) and each sign-up delete older ones, so none is kept longer than 75 minutes. The Privacy Policy says the same.
+- Territories are matched by the ISO 3166-2 code in the address (`US-PR`, `CN-HK`, `FR-974`...) or by the territory's exact name in an administrative field (state, region, country, archipelago). Street and place names never count, so "Rue de la Réunion, Paris" is not Réunion.
+- When the server's own lookup fails, it uses the coordinates the browser found. It first asks Nominatim's reverse lookup which country they're in: a different country (or open sea) is refused. If Nominatim can't be reached, the browser's own country check stands, so an outage doesn't block sign-ups.
 
 ## Translations
 
