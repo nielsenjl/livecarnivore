@@ -907,22 +907,22 @@ $('form').addEventListener('submit',function(e){
   msg.className='form-msg';msg.textContent='';
   var email=$('f-email').value.trim(),zip=$('f-zip').value.trim(),cc=$('f-cc').value;
   function err(t,el){msg.className='form-msg err';msg.textContent=T(t);if(el)el.focus();}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Enter a valid email, so you can update your pin later.',$('f-email'));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err(T('Enter a valid email, so you can update your pin later.'),$('f-email'));
   if(cc==='CA'){
     zip=canadianArea(zip);
-    if(!zip)return err('Enter a Canadian postal code or its first three characters.',$('f-zip'));
+    if(!zip)return err(T('Enter a Canadian postal code or its first three characters.'),$('f-zip'));
   }
-  if(!zip)return err('Enter your ZIP or postal code, or your town if you don\u2019t have one.',$('f-zip'));
-  if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
-  if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
-  if(window.turnstile&&!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
+  if(!zip)return err(T('Enter your ZIP or postal code, or your town if you don\u2019t have one.'),$('f-zip'));
+  if($('f-sh').value.trim()&&!$('f-sp').value)return err(T('Pick which app your handle is on, or clear the handle.'),$('f-sp'));
+  if(!$('f-consent').checked)return err(T('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.'),$('f-consent'));
+  if(window.turnstile&&!tsToken)return err(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'));
   btn.disabled=true;btn.textContent=T('Adding your pin…');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
     name:$('f-name').value.trim(),email:email,cc:cc,country:cname(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
     website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
-    if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||'Your sign-up didn’t go through. Try again.');}
+    if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||T('Your sign-up didn’t go through. Try again.'));}
     var p=x.d.participant;
     people=people.filter(function(o){return o.id!==p.id;});people.unshift(p);refresh();
     msg.className='form-msg ok';msg.textContent=T('You’re on the map, {name}.',{name:p.name});
@@ -930,7 +930,7 @@ $('form').addEventListener('submit',function(e){
     if(fs.length){var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';var list;try{list=new Intl.ListFormat(LOC(),{type:'conjunction'}).format(fs);}catch(e3){list=fs.join(', ');}n.textContent=T('This year’s map is supported by {sponsors}.',{sponsors:list});msg.appendChild(n);}
     setTimeout(function(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);},reduce?0:900);
   })
-  .catch(function(e2){err(e2.message||'Your sign-up didn’t go through. Check your connection and try again.');})
+  .catch(function(e2){err(e2.message||T('Your sign-up didn’t go through. Check your connection and try again.'));})
   .then(function(){btn.disabled=false;btn.textContent=T('Put me on the map');tsReset();});
 });
 
