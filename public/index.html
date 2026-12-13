@@ -127,6 +127,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 input:focus,select:focus{outline:none;border-bottom-color:var(--blood);background:#E9DAC4}
 .social-row{display:grid;grid-template-columns:150px 1fr;gap:12px}
 .social{font-size:14px;font-weight:400;display:inline-block;margin-top:2px}
+.hint{display:block;font-size:14px;color:var(--ink-soft);margin-top:4px}
 .where{min-height:28px;font-size:16px;color:var(--ink-soft);margin:-6px 0 16px}
 .where.ok{color:var(--ink)}
 .where.err{color:var(--blood)}
@@ -353,7 +354,7 @@ Live Carnivore</a>
 <h2>Put your pin on the map</h2>
 <p class="lede">Sign up and your pin goes on the globe, so people near you and around the world can see they're not doing this alone.</p>
 <ul class="join-points">
-<li><b>Your pin shows a broad area</b>We round the location to the nearest degree. Your pin may appear in a neighboring area. Your postal code stays off the public map.</li>
+<li><b>Your pin shows a broad area</b>We round the location to the nearest degree. Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.</li>
 <li><b>Your email stays private</b>It's never shown on the page. It only lets you update your pin later: sign up again with the same email to change it.</li>
 <li><b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as "Anonymous carnivore".</li>
 <li><b>No ads, no tracking</b>We never sell or share your information. <a href="/privacy/">Read the Privacy Policy</a>.</li>
@@ -376,7 +377,8 @@ Live Carnivore</a>
 </div>
 <div class="field">
 <label for="f-zip">ZIP or postal code <small>(private, used for lookup)</small></label>
-<input id="f-zip" name="zip" required maxlength="12" autocomplete="postal-code">
+<input id="f-zip" name="zip" required maxlength="60" autocomplete="postal-code" aria-describedby="f-zip-hint">
+<small class="hint" id="f-zip-hint">No postal code where you live? Enter your town or city.</small>
 </div>
 </div>
 <div class="where" id="where" aria-live="polite"></div>
@@ -826,6 +828,14 @@ function canadianArea(value) {
   return /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z](?:[\s-]*\d[ABCEGHJ-NPRSTV-Z]\d)?$/.test(code)
     ? code.slice(0, 3) : '';
 }
+function lookupCode(cc,zip){
+  if(cc==='AR'){var m=zip.toUpperCase().match(/^[A-Z]?\s*(\d{4})\s*[A-Z]{0,3}$/);if(m)return m[1];}
+  return zip;
+}
+function nomi(params){
+  return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=en&'+params).then(function(r){return r.json();}).then(function(d){
+    if(!d[0])throw 0;var a=d[0].address||{};return {lat:+d[0].lat,lng:+d[0].lon,state:a.state||a.region||a.county||'',city:a.city||a.town||a.village||a.suburb||''};});
+}
 function lookup(){
   var cc=$('f-cc').value,zip=$('f-zip').value.trim(),w=$('where'),my=++lookSeq;
   found=null;w.className='where';
@@ -835,17 +845,17 @@ function lookup(){
     if(!zip){w.className='where err';w.textContent='Enter a Canadian postal code or its first three characters.';return;}
   }
   w.textContent='Finding '+zip+'…';
-  var code=cc==='GB'?zip.toUpperCase().split(' ')[0]:zip;
-  var p=ZIPPO.indexOf(cc)>-1?fetch('https://api.zippopotam.us/'+cc.toLowerCase()+'/'+encodeURIComponent(code)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var x=d.places[0];return {lat:+x.latitude,lng:+x.longitude,state:x.state||'',city:x['place name']||''};}):Promise.reject();
-  p.catch(function(){
-    return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=en&postalcode='+encodeURIComponent(zip)+'&countrycodes='+cc.toLowerCase()).then(function(r){return r.json();}).then(function(d){
-      if(!d[0])throw 0;var a=d[0].address||{};return {lat:+d[0].lat,lng:+d[0].lon,state:a.state||a.region||a.county||'',city:a.city||a.town||a.village||a.suburb||''};});
-  }).then(function(g){
+  var code=lookupCode(cc,zip),c=cc.toLowerCase();
+  var p=ZIPPO.indexOf(cc)>-1?fetch('https://api.zippopotam.us/'+c+'/'+encodeURIComponent(cc==='GB'?code.toUpperCase().split(' ')[0]:code)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var x=d.places[0];return {lat:+x.latitude,lng:+x.longitude,state:x.state||'',city:x['place name']||''};}):Promise.reject();
+  p.catch(function(){return nomi('postalcode='+encodeURIComponent(code)+'&countrycodes='+c);})
+  .catch(function(){if(cc==='CA'||!/\p{L}/u.test(zip))throw 0;return nomi('q='+encodeURIComponent(zip)+'&countrycodes='+c);})
+  .catch(function(){if(cc==='CA'||!/\p{L}/u.test(zip))throw 0;return nomi('q='+encodeURIComponent(zip+', '+cname(cc)));})
+  .then(function(g){
     if(my!==lookSeq)return;found=g;w.className='where ok';
     w.textContent='Private lookup: '+[g.city,g.state].filter(Boolean).join(', ')+', '+cname(cc)+'.';
   }).catch(function(){
     if(my!==lookSeq)return;w.className='where err';
-    w.textContent='We couldn’t find '+zip+' in '+cname(cc)+'. Check the code and the country.';
+    w.textContent='We couldn’t find '+zip+' in '+cname(cc)+'. Check the code and the country, or enter your town instead.';
   });
 }
 $('f-zip').addEventListener('change',lookup);
@@ -862,7 +872,7 @@ $('form').addEventListener('submit',function(e){
     zip=canadianArea(zip);
     if(!zip)return err('Enter a Canadian postal code or its first three characters.',$('f-zip'));
   }
-  if(!zip)return err('Enter your ZIP or postal code.',$('f-zip'));
+  if(!zip)return err('Enter your ZIP or postal code, or your town if you don\u2019t have one.',$('f-zip'));
   if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
   if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
   if(window.turnstile&&!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
