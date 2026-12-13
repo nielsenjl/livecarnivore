@@ -27,8 +27,11 @@ function d1() {
 function services(t, calls) {
   const places = {
     'zippo:ar/1001': { 'place name': 'Example Barrio', state: 'Example Province', latitude: -34.6, longitude: -58.4 },
-    'q:Example Town|ae': { lat: 25.1, lon: 55.2, address: { city: 'Example Town', state: 'Example Emirate' } },
-    'q:Example Harbour, Hong Kong|': { lat: 22.3, lon: 114.2, address: { city: 'Example Harbour', state: 'Example District' } }
+    'q:Example Town|ae': { lat: 25.1, lon: 55.2, display_name: 'Example Town, Example Emirate, United Arab Emirates',
+      address: { city: 'Example Town', state: 'Example Emirate', country_code: 'ae' } },
+    // OpenStreetMap files Hong Kong under China ("cn"); the territory's name is in the address.
+    'q:Example Harbour, Hong Kong|': { lat: 22.3, lon: 114.2, display_name: 'Example Harbour, Example District, Hong Kong, China',
+      address: { city: 'Example Harbour', state: 'Example District', country_code: 'cn' } }
   };
   t.mock.method(globalThis, 'fetch', async url => {
     const u = new URL(String(url));
