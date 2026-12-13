@@ -56,6 +56,25 @@ function lookupCode(cc, zip) {
   return zip;
 }
 
+// OpenStreetMap files some territories under another country. A result for one of these must carry the
+// parent's country code AND name the territory in its address. Keep this list identical to TERRITORIES in public/index.html.
+const TERRITORIES = {
+  PR: ["us", "Puerto Rico"], GU: ["us", "Guam"], VI: ["us", "Virgin Islands"], AS: ["us", "American Samoa"], MP: ["us", "Northern Mariana"],
+  HK: ["cn", "Hong Kong"], MO: ["cn", "Maca[ou]"],
+  GF: ["fr", "French Guiana"], GP: ["fr", "Guadeloupe"], MQ: ["fr", "Martinique"], RE: ["fr", "R[ée]union"], YT: ["fr", "Mayotte"],
+  PM: ["fr", "Saint Pierre and Miquelon|Miquelon"], BL: ["fr", "Saint Barth"], MF: ["fr", "Saint Martin"], NC: ["fr", "New Caledonia"],
+  PF: ["fr", "French Polynesia"], WF: ["fr", "Wallis"],
+  AW: ["nl", "Aruba"], CW: ["nl", "Cura[cç]ao"], SX: ["nl", "Sint Maarten"], BQ: ["nl", "Bonaire|Saba|Sint Eustatius"],
+};
+// True when a lookup result lies in the country the person picked.
+export function inCountry(g, cc) {
+  if (!g || !g.cc) return false;
+  const code = String(g.cc).toLowerCase();
+  if (code === cc.toLowerCase()) return true;
+  const t = TERRITORIES[cc];
+  return !!t && code === t[0] && new RegExp(t[1], "i").test(g.label || "");
+}
+
 async function nominatim(params) {
   try {
     const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&" + params,
@@ -64,7 +83,8 @@ async function nominatim(params) {
       const d = await r.json();
       if (d[0]) {
         const a = d[0].address || {};
-        return { lat: +d[0].lat, lng: +d[0].lon, state: a.state || a.region || a.county || "", city: a.city || a.town || a.village || a.suburb || "" };
+        return { lat: +d[0].lat, lng: +d[0].lon, state: a.state || a.region || a.county || "", city: a.city || a.town || a.village || a.suburb || "",
+          cc: a.country_code || "", label: d[0].display_name || "" };
       }
     }
   } catch (e) {}
@@ -86,10 +106,12 @@ async function geocode(cc, zip, countryName) {
     } catch (e) {}
   }
   const c = cc.toLowerCase();
-  return (await nominatim(`postalcode=${encodeURIComponent(code)}&countrycodes=${c}`))
-    || (cc !== "CA" && /\p{L}/u.test(zip) && (
-      (await nominatim(`q=${encodeURIComponent(zip)}&countrycodes=${c}`))
-      || (countryName && await nominatim(`q=${encodeURIComponent(zip + ", " + countryName)}`))))
+  // Every OpenStreetMap answer must lie in the chosen country (or be the chosen territory).
+  const pick = (g) => (inCountry(g, cc) ? g : null);
+  const town = cc !== "CA" && /\p{L}/u.test(zip);
+  return pick(await nominatim(`postalcode=${encodeURIComponent(code)}&countrycodes=${c}`))
+    || (town && pick(await nominatim(`q=${encodeURIComponent(zip)}&countrycodes=${c}`)))
+    || (town && countryName && pick(await nominatim(`q=${encodeURIComponent(zip + ", " + countryName)}`)))
     || null;
 }
 

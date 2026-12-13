@@ -22,6 +22,8 @@ const keys = new Set(dom.window.LC.collect(dom.window.document).map(u => u.key).
 // T('...') and T("...") in the page script; literals are evaluated so \u escapes become real characters.
 const script = html.slice(html.indexOf('<script>\n(function'));
 for (const m of script.matchAll(/\bT\(\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)) keys.add(Function('return ' + m[1])().replace(/\s+/g, ' ').trim());
+// err('...') takes English and translates it when drawn; fallback messages after || in the form code too.
+for (const m of script.matchAll(/(?:\berr\(\s*|\|\|\s*)('(?:[^'\\]|\\.)*')/g)) { const v = Function('return ' + m[1])(); if (/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(v)) keys.add(v.replace(/\s+/g, ' ').trim()); }
 const labels = (name) => [...script.match(new RegExp(name + "\\s*=\\s*\\{([^}]*)\\}"))[1].matchAll(/:'([^']*)'/g)].map(m => m[1]);
 labels('GOALS').forEach(k => keys.add(k));
 [...script.match(/T\(\{country:'Country'[^}]*\}/)[0].matchAll(/:'([^']*)'/g)].forEach(m => keys.add(m[1]));
