@@ -299,6 +299,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 }
 @media (max-width:370px){.brand{font-size:17px}.bar .btn{font-size:15px;padding:4px 10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
+/* language picker: the real <select> sits invisibly over a small label, so the list still shows full names */
+.lang{position:relative;display:flex;align-items:center;gap:6px;flex:none;font-size:16px;color:var(--ink);padding:4px 8px;border:2px solid transparent;border-radius:999px;cursor:pointer}
+.lang:hover{border-color:var(--rule)}
+.lang:focus-within{border-color:var(--ink)}
+.lang svg{width:18px;height:18px;flex:none}
+.lang .code{display:none}
+.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.bar .btn,.bar .brand{flex-shrink:0}
+@media (max-width:980px){.lang{margin-left:auto}.bar .btn{margin-left:0}}
+@media (max-width:560px){.lang .full{display:none}.lang .code{display:inline}.lang{padding:4px 6px}}
+@media (max-width:370px){.lang .code{display:none}.lang{padding:4px 2px}.bar .wrap{gap:8px 8px}}
 </style>
 </head>
 <body>
@@ -315,6 +326,8 @@ Live Carnivore</a>
 <a href="#resources">Resources</a>
 <a href="#sponsors">Sponsors</a>
 </nav>
+<label class="lang" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="full" id="lang-full">English</span><span class="code" id="lang-code">EN</span><select id="language" aria-label="Language"></select></label>
+<script defer src="/languages.js"></script>
 <a class="btn" href="#join">Join the map</a>
 </div>
 </header>
