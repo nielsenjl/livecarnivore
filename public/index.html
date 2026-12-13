@@ -82,6 +82,13 @@ p{margin:0 0 16px;max-width:66ch}
 
 .globe{position:relative;min-height:540px;background:var(--paper-deep)}
 #map{position:absolute;inset:0}
+.no-map .map-note,.no-map .reset{display:none}
+.map-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 24px 24px;text-align:center}
+.map-off div{max-width:420px;background:var(--fat);border:2px solid var(--ink);border-radius:14px;padding:20px 22px;font-size:17px}
+.map-off b{display:block;font-family:var(--display);font-weight:800;font-size:26px;margin-bottom:6px}
+.map-off p{margin:0 0 10px}
+.map-off p:last-child{margin:0}
+tr.found{background:var(--fat);outline:2px solid var(--blood)}
 .search{position:absolute;top:18px;left:18px;right:200px;max-width:440px;z-index:5}
 .search input{-webkit-appearance:none;appearance:none;width:100%;font:inherit;font-size:17px;padding:13px 18px 13px 46px;border-radius:999px;border:2px solid var(--ink);background:var(--fat);color:var(--ink);
   box-shadow:0 3px 0 var(--ink)}
@@ -663,7 +670,7 @@ $('l-q').addEventListener('input',function(){shown=60;ledger();});
 $('more').addEventListener('click',function(){shown+=60;ledger();});
 $('cbars').addEventListener('click',function(e){var b=e.target.closest('.cbar');if(!b)return;$('l-cc').value=b.dataset.cc;shown=60;ledger();
   var pts=people.filter(function(p){return p.cc===b.dataset.cc;});fitTo(pts);});
-function pick(e){if(e.target.closest('a'))return;var tr=e.target.closest('tr[data-id]');if(!tr)return;var p=people.find(function(x){return String(x.id)===tr.dataset.id;});if(p){goTo(p);$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}}
+function pick(e){if(e.target.closest('a'))return;var tr=e.target.closest('tr[data-id]');if(!tr)return;var p=people.find(function(x){return String(x.id)===tr.dataset.id;});if(p&&map){goTo(p);$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}}
 $('ledger').addEventListener('click',pick);
 $('ledger').addEventListener('keydown',function(e){if(e.key==='Enter')pick(e);});
 
@@ -712,10 +719,25 @@ function fitTo(pts){
   map.fitBounds(b,{padding:80,maxZoom:9,duration:reduce?0:1600});
   $('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 }
+// Without WebGL (old devices, some locked-down browsers) the globe can't run. Everything else on the page still works.
+function mapUnavailable(why){
+  if(map){try{map.remove();}catch(e){}}
+  map=null;mapReady=false;spinning=false;
+  $('globe').classList.add('no-map');
+  $('map').innerHTML='<div class="map-off" role="status"><div><b>The globe can\u2019t load here</b><p>'+(why==='offline'?'The map didn\u2019t download. Check your connection and refresh the page.':'This browser or device can\u2019t show the 3D map. Turning on hardware acceleration in your browser settings, or trying another browser, usually fixes it.')+'</p><p>You can still <a href="#join">join</a>, search by name and see <a href="#people">everyone who\u2019s in</a>.</p></div></div>';
+}
+// Search results and list rows that would move the globe show the person in the list instead.
+function showInList(p){
+  $('l-cc').value='';$('l-q').value='';shown=Math.max(shown,people.length);ledger();
+  var tr=document.querySelector('#ledger tr[data-id="'+p.id+'"]');
+  if(!tr)return;[].forEach.call(document.querySelectorAll('#ledger tr.found'),function(r){r.classList.remove('found');});
+  tr.classList.add('found');tr.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});tr.focus();
+}
 function initMap(){
-  if(!window.maplibregl){$('map-note').textContent='The map could not load. Check your connection and refresh.';return;}
+  if(!window.maplibregl)return mapUnavailable('offline');
   map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:HOME.center,zoom:HOME.zoom,attributionControl:{compact:true},maxPitch:0,dragRotate:false,touchPitch:false,cooperativeGestures:window.matchMedia('(pointer: coarse)').matches?true:false});
   if(!window.matchMedia('(pointer: coarse)').matches)map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  map.on('webglcontextlost',function(){mapUnavailable();});
   map.on('style.load',function(){
     try{map.setProjection({type:'globe'});}catch(e){}
     try{map.setSky({'sky-color':'#E6D5BC','horizon-color':'#D4BC98','fog-color':'#E6D5BC','atmosphere-blend':['interpolate',['linear'],['zoom'],0,0.8,5,0.4,7,0]});}catch(e){}
@@ -763,6 +785,7 @@ function render(){
 function choose(it){
   if(it.enter)return placeSearch(q.value);
   items=[];sel=-1;render();q.blur();
+  if(!map){if(it.person)showInList(it.person);return;}
   if(it.person)goTo(it.person);
   else if(it.bbox){spinning=false;map.fitBounds([[it.bbox[0],it.bbox[1]],[it.bbox[2],it.bbox[3]]],{padding:40,maxZoom:12,duration:reduce?0:1600});}
   else if(it.ll){spinning=false;map.flyTo({center:it.ll,zoom:it.zoom||10,speed:reduce?10:1.4});}
@@ -791,7 +814,7 @@ function placeSearch(text){
   fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q='+encodeURIComponent(t)).then(function(r){return r.json();}).then(function(d){
     if(!d[0]){$('map-note').textContent='No place called \u201c'+t+'\u201d found. Try adding the state or country.';return;}
     var b=d[0].boundingbox.map(Number);items=[];sel=-1;render();q.blur();spinning=false;
-    map.fitBounds([[b[2],b[0]],[b[3],b[1]]],{padding:40,maxZoom:12,duration:reduce?0:1600});
+    if(map)map.fitBounds([[b[2],b[0]],[b[3],b[1]]],{padding:40,maxZoom:12,duration:reduce?0:1600});
   }).catch(function(){$('map-note').textContent='Place search isn\u2019t available right now. Try again in a moment.';});
 }
 q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){search(q.value);},250);});
@@ -925,8 +948,8 @@ function loadSponsors(){
   fetch('/api/sponsors',{cache:'no-store'}).then(function(r){return r.ok?r.json():{sponsors:[]};}).catch(function(){return {sponsors:[]};})
   .then(function(d){sponsors=(d.sponsors||[]).concat(DEMO?SAMPLE_SP:[]);renderSponsors();});
 }
-initMap();
 load();
+try{initMap();}catch(e){console.warn('Map unavailable:',e&&e.message);mapUnavailable();}
 loadSponsors();
 })();
 </script>
