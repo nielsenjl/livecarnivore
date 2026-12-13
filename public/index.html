@@ -506,18 +506,18 @@ Live Carnivore</a>
 <div class="faq">
 <details><summary>How much should I eat?</summary><div class="ans"><p>Eat until you're full, and don't try to cut calories in the first month. Fattier cuts such as ribeye, 80/20 ground beef, chuck roast and pork belly keep you full longer. Most people settle into two or three meals a day without planning it.</p></div></details>
 <details><summary>What does a normal day look like?</summary><div class="ans"><p>Steak and eggs for breakfast, a pile of ground beef with butter for lunch, and a roast or salmon for dinner is a common day. Keep it simple: cook a big batch of ground beef or a roast so there's always something ready when you're hungry.</p></div></details>
-<details><summary>I feel tired or get headaches in the first week. Is that normal?</summary><div class="ans"><p>It's common in the first one to two weeks while your body gets used to running on fat instead of carbohydrates. People often call it "keto flu". Salt your food well, drink water, and eat enough. If symptoms are severe, don't go away, or include chest pain or fainting, stop and see a doctor.</p></div></details>
-<details><summary>My digestion changed. What's going on?</summary><div class="ans"><p>Loose stools and constipation both happen early on. Loose stools often settle down as you adapt, or when you eat a little less added fat for a few days. Less frequent bowel movements are expected because there's no fiber, but they shouldn't be painful.</p></div></details>
+<details><summary>I feel tired or get headaches in the first week. Is that normal?</summary><div class="ans"><p>It's common in the first one to two weeks while your body gets used to running on fat instead of carbohydrates. People often call it "keto flu". Drink water and eat enough. Many people feel better when they salt their food to taste, but if you have high blood pressure, heart failure or kidney disease, or have been told to limit salt, ask your doctor first. If symptoms are severe or don't go away, stop and see a doctor. Chest pain, fainting or trouble breathing are an emergency: call your local emergency number right away.</p></div></details>
+<details><summary>My digestion changed. What's going on?</summary><div class="ans"><p>Loose stools and constipation both happen early on. Loose stools often settle down as you adapt, or when you eat a little less added fat for a few days. Less frequent bowel movements are expected because there's no fiber, but they shouldn't be painful. See a doctor if you have severe stomach pain, blood in your stool, or diarrhea that lasts more than a few days.</p></div></details>
 <details><summary>Don't I need fiber and vitamin C?</summary><div class="ans"><p>This is debated. Carnivore advocates argue fresh meat and organ meats cover what you need, and that fiber isn't required. Most nutrition experts disagree, especially over long periods. For a one-month challenge the main thing is to eat a variety of meats, include eggs and fish, and consider some liver.</p></div></details>
-<details><summary>What about my cholesterol?</summary><div class="ans"><p>LDL cholesterol goes up for some people on a high-fat, all-meat diet, sometimes a lot. How much that matters is argued about, so the sensible move is to get blood work before and after the month and go through the results with your doctor.</p></div></details>
+<details><summary>What about my cholesterol?</summary><div class="ans"><p>LDL cholesterol goes up for some people on a high-fat, all-meat diet, sometimes a lot. High LDL is a well-established cause of heart disease and stroke. Some carnivore advocates argue it matters less on a low-carb diet, but long-term studies haven't shown that. Get blood work before and after the month and go through the results with your doctor, especially if you have heart disease, a family history of it, or high LDL already.</p></div></details>
 <details><summary>Is there research on the carnivore diet?</summary><div class="ans"><p>Not much yet. A 2021 survey of about 2,000 people eating a carnivore diet, published in <i>Current Developments in Nutrition</i>, found most reported feeling healthier and few reported side effects. Surveys like that rely on what people say about themselves, so they can't prove the diet caused the changes, and there are no long-term trials.</p></div></details>
 <details><summary>Isn't this expensive?</summary><div class="ans"><p>It doesn't have to be. Ground beef, eggs, chuck roast, chicken thighs, pork shoulder and canned sardines are cheap ways to do it. You'll also stop buying snacks, drinks and takeout, which offsets a lot of the meat.</p></div></details>
 <details><summary>What do I do on February 1?</summary><div class="ans"><p>Whatever you want. Some people keep going. Others bring foods back one at a time, a few days apart, to see which ones they react to. That's the most useful thing the month can teach you.</p></div></details>
 <details><summary>Who can see my sign-up?</summary><div class="ans"><p>Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email. To be removed, email <a href="mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href="/privacy/">Privacy Policy</a>.</p></div></details>
 </div>
 <div class="care">
-<p><b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and doses often need to change in the first days. You're pregnant or breastfeeding, have kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.</p>
-<p>This page shares general information, not medical advice.</p>
+<p><b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.</p>
+<p>This page shares general information, not medical advice. If you have chest pain, trouble breathing or you faint, call your local emergency number right away.</p>
 </div>
 </div>
 </section>
@@ -863,6 +863,8 @@ function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.res
 
 /* ---------- sign-up form ---------- */
 var found=null,lookSeq=0;
+// Messages are drawn by a function, so switching language redraws them in the new language.
+function say(el,cls,draw){el.className=cls;el.__lc=draw;draw(el);}
 function canadianArea(value) {
   const code = value.trim().toUpperCase();
   return /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z](?:[\s-]*\d[ABCEGHJ-NPRSTV-Z]\d)?$/.test(code)
@@ -872,30 +874,49 @@ function lookupCode(cc,zip){
   if(cc==='AR'){var m=zip.toUpperCase().match(/^[A-Z]?\s*(\d{4})\s*[A-Z]{0,3}$/);if(m)return m[1];}
   return zip;
 }
+// Keep TERRITORIES identical to src/api/carnivore.js (a test checks): OpenStreetMap files these under another country.
+var TERRITORIES = {
+  PR: ["us", "Puerto Rico"], GU: ["us", "Guam"], VI: ["us", "Virgin Islands"], AS: ["us", "American Samoa"], MP: ["us", "Northern Mariana"],
+  HK: ["cn", "Hong Kong"], MO: ["cn", "Maca[ou]"],
+  GF: ["fr", "French Guiana"], GP: ["fr", "Guadeloupe"], MQ: ["fr", "Martinique"], RE: ["fr", "R[ée]union"], YT: ["fr", "Mayotte"],
+  PM: ["fr", "Saint Pierre and Miquelon|Miquelon"], BL: ["fr", "Saint Barth"], MF: ["fr", "Saint Martin"], NC: ["fr", "New Caledonia"],
+  PF: ["fr", "French Polynesia"], WF: ["fr", "Wallis"],
+  AW: ["nl", "Aruba"], CW: ["nl", "Cura[cç]ao"], SX: ["nl", "Sint Maarten"], BQ: ["nl", "Bonaire|Saba|Sint Eustatius"],
+};
+function inCountry(g,cc){
+  if(!g||!g.cc)return false;var code=String(g.cc).toLowerCase();if(code===cc.toLowerCase())return true;
+  var t=TERRITORIES[cc];return !!t&&code===t[0]&&new RegExp(t[1],'i').test(g.label||'');
+}
+// English country names for lookups and the stored record, whatever language the page is in.
+var enNames;try{enNames=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){enNames=null;}
+function cnameEn(cc){try{return (enNames&&enNames.of(cc))||cc;}catch(e){return cc;}}
 function nomi(params){
   return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=en&'+params).then(function(r){return r.json();}).then(function(d){
-    if(!d[0])throw 0;var a=d[0].address||{};return {lat:+d[0].lat,lng:+d[0].lon,state:a.state||a.region||a.county||'',city:a.city||a.town||a.village||a.suburb||''};});
+    if(!d[0])throw 0;var a=d[0].address||{};return {lat:+d[0].lat,lng:+d[0].lon,state:a.state||a.region||a.county||'',city:a.city||a.town||a.village||a.suburb||'',cc:a.country_code||'',label:d[0].display_name||''};});
 }
 function lookup(){
   var cc=$('f-cc').value,zip=$('f-zip').value.trim(),w=$('where'),my=++lookSeq;
-  found=null;w.className='where';
+  found=null;w.className='where';w.__lc=null;
   if(!zip){w.textContent='';return;}
   if(cc==='CA'){
     zip=canadianArea(zip);
-    if(!zip){w.className='where err';w.textContent=T('Enter a Canadian postal code or its first three characters.');return;}
+    if(!zip){say(w,'where err',function(e){e.textContent=T('Enter a Canadian postal code or its first three characters.');});return;}
   }
-  w.textContent=T('Finding {code}…',{code:zip});
+  say(w,'where',function(e){e.textContent=T('Finding {code}…',{code:zip});});
   var code=lookupCode(cc,zip),c=cc.toLowerCase();
   var p=ZIPPO.indexOf(cc)>-1?fetch('https://api.zippopotam.us/'+c+'/'+encodeURIComponent(cc==='GB'?code.toUpperCase().split(' ')[0]:code)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var x=d.places[0];return {lat:+x.latitude,lng:+x.longitude,state:x.state||'',city:x['place name']||''};}):Promise.reject();
-  p.catch(function(){return nomi('postalcode='+encodeURIComponent(code)+'&countrycodes='+c);})
-  .catch(function(){if(cc==='CA'||!/\p{L}/u.test(zip))throw 0;return nomi('q='+encodeURIComponent(zip)+'&countrycodes='+c);})
-  .catch(function(){if(cc==='CA'||!/\p{L}/u.test(zip))throw 0;return nomi('q='+encodeURIComponent(zip+', '+cname(cc)));})
+  // Every OpenStreetMap answer must lie in the chosen country (or be the chosen territory), as on the server.
+  function pick(g){if(!inCountry(g,cc))throw 0;return g;}
+  var town=cc!=='CA'&&/\p{L}/u.test(zip);
+  p.catch(function(){return nomi('postalcode='+encodeURIComponent(code)+'&countrycodes='+c).then(pick);})
+  .catch(function(){if(!town)throw 0;return nomi('q='+encodeURIComponent(zip)+'&countrycodes='+c).then(pick);})
+  .catch(function(){if(!town)throw 0;return nomi('q='+encodeURIComponent(zip+', '+cnameEn(cc))).then(pick);})
   .then(function(g){
-    if(my!==lookSeq)return;found=g;w.className='where ok';
-    w.textContent=T('Private lookup: {place}.',{place:[g.city,g.state,cname(cc)].filter(Boolean).join(', ')});
+    if(my!==lookSeq)return;found=g;
+    say(w,'where ok',function(e){e.textContent=T('Private lookup: {place}.',{place:[g.city,g.state,cname(cc)].filter(Boolean).join(', ')});});
   }).catch(function(){
-    if(my!==lookSeq)return;w.className='where err';
-    w.textContent=T('We couldn’t find {code} in {country}. Check the code and the country, or enter your town instead.',{code:zip,country:cname(cc)});
+    if(my!==lookSeq)return;
+    say(w,'where err',function(e){e.textContent=T('We couldn’t find {code} in {country}. Check the code and the country, or enter your town instead.',{code:zip,country:cname(cc)});});
   });
 }
 $('f-zip').addEventListener('change',lookup);
@@ -904,33 +925,38 @@ $('f-cc').addEventListener('change',function(){if($('f-zip').value.trim())lookup
 $('form').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,msg=$('form-msg'),btn=$('f-submit');
-  msg.className='form-msg';msg.textContent='';
+  msg.className='form-msg';msg.textContent='';msg.__lc=null;
   var email=$('f-email').value.trim(),zip=$('f-zip').value.trim(),cc=$('f-cc').value;
-  function err(t,el){msg.className='form-msg err';msg.textContent=T(t);if(el)el.focus();}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err(T('Enter a valid email, so you can update your pin later.'),$('f-email'));
+  function err(t,el){say(msg,'form-msg err',function(e){e.textContent=T(t);});if(el)el.focus();}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Enter a valid email, so you can update your pin later.',$('f-email'));
   if(cc==='CA'){
     zip=canadianArea(zip);
-    if(!zip)return err(T('Enter a Canadian postal code or its first three characters.'),$('f-zip'));
+    if(!zip)return err('Enter a Canadian postal code or its first three characters.',$('f-zip'));
   }
-  if(!zip)return err(T('Enter your ZIP or postal code, or your town if you don\u2019t have one.'),$('f-zip'));
-  if($('f-sh').value.trim()&&!$('f-sp').value)return err(T('Pick which app your handle is on, or clear the handle.'),$('f-sp'));
-  if(!$('f-consent').checked)return err(T('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.'),$('f-consent'));
-  if(window.turnstile&&!tsToken)return err(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'));
+  if(!zip)return err('Enter your ZIP or postal code, or your town if you don\u2019t have one.',$('f-zip'));
+  if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
+  if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
+  if(window.turnstile&&!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
   btn.disabled=true;btn.textContent=T('Adding your pin…');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
-    name:$('f-name').value.trim(),email:email,cc:cc,country:cname(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
+    name:$('f-name').value.trim(),email:email,cc:cc,country:cnameEn(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
     website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
-    if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||T('Your sign-up didn’t go through. Try again.'));}
+    if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||'Your sign-up didn’t go through. Try again.');}
     var p=x.d.participant;
     people=people.filter(function(o){return o.id!==p.id;});people.unshift(p);refresh();
-    msg.className='form-msg ok';msg.textContent=T('You’re on the map, {name}.',{name:p.name});
     var fs=sponsors.filter(function(s){return s.tier==='featured';}).map(function(s){return s.business;});
-    if(fs.length){var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';var list;try{list=new Intl.ListFormat(LOC(),{type:'conjunction'}).format(fs);}catch(e3){list=fs.join(', ');}n.textContent=T('This year’s map is supported by {sponsors}.',{sponsors:list});msg.appendChild(n);}
+    say(msg,'form-msg ok',function(e){
+      e.textContent=T('You’re on the map, {name}.',{name:p.name});
+      if(!fs.length)return;
+      var list;try{list=new Intl.ListFormat(LOC(),{type:'conjunction'}).format(fs);}catch(e3){list=fs.join(', ');}
+      var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';
+      n.textContent=T('This year’s map is supported by {sponsors}.',{sponsors:list});e.appendChild(n);
+    });
     setTimeout(function(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);},reduce?0:900);
   })
-  .catch(function(e2){err(e2.message||T('Your sign-up didn’t go through. Check your connection and try again.'));})
+  .catch(function(e2){err(e2.message||'Your sign-up didn’t go through. Check your connection and try again.');})
   .then(function(){btn.disabled=false;btn.textContent=T('Put me on the map');tsReset();});
 });
 
@@ -965,7 +991,7 @@ function loadSponsors(){
   fetch('/api/sponsors',{cache:'no-store'}).then(function(r){return r.ok?r.json():{sponsors:[]};}).catch(function(){return {sponsors:[]};})
   .then(function(d){sponsors=(d.sponsors||[]).concat(DEMO?SAMPLE_SP:[]);renderSponsors();});
 }
-if(window.LC)LC.onChange(function(){whenText();countries();refresh();renderSponsors();if(!map&&document.querySelector('.map-off'))mapUnavailable(window.maplibregl?'':'offline');});
+if(window.LC)LC.onChange(function(){whenText();countries();refresh();renderSponsors();['form-msg','where'].forEach(function(id){var e=$(id);if(e.__lc)e.__lc(e);});if(!map&&document.querySelector('.map-off'))mapUnavailable(window.maplibregl?'':'offline');});
 load();
 try{initMap();}catch(e){console.warn('Map unavailable:',e&&e.message);mapUnavailable();}
 loadSponsors();

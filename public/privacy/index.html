@@ -26,6 +26,7 @@ a{color:var(--blood)}
 main{padding:56px 0 80px}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(48px,9vw,80px);line-height:.95;margin:0 0 12px}
 h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1.05;margin:48px 0 12px}
+h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;margin:28px 0 8px}
 .meta{color:var(--soft);margin:0 0 28px}
 .summary{background:var(--fat);border-left:6px solid var(--blood);padding:20px 24px;margin:0 0 12px}
 .summary ul{margin:8px 0 0;padding-left:20px}
@@ -66,7 +67,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <tr><td>Display name (optional; "Anonymous carnivore" if left blank)</td><td>To label your pin</td><td>Yes</td></tr>
 <tr><td>Email address</td><td>So you can update your pin by signing up again, so we can confirm removal requests, and to reply if you write to us</td><td>No, never</td></tr>
 <tr><td>Country, postal code (or town, where there's no postal code) and lookup coordinates</td><td>To look up your region and place your pin</td><td>Only country, state or region and approximate pin. We store the postal code or town and lookup coordinates privately.</td></tr>
-<tr><td>City</td><td>Looked up from your postal code</td><td>Only if you select “Show my city publicly”</td></tr>
+<tr><td>City</td><td>Looked up from your postal code, or from the town you entered where there's no postal code</td><td>Only if you select “Show my city publicly”</td></tr>
 <tr><td>How you're doing the month (for example "Strict carnivore")</td><td>Shown on your pin card</td><td>Yes</td></tr>
 <tr><td>Social media handle (optional)</td><td>So people can follow you</td><td>Yes, as a link</td></tr>
 <tr><td>Date you joined</td><td>To list newest sign-ups first</td><td>Yes (the date)</td></tr>
@@ -74,6 +75,15 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 </tbody>
 </table></div>
 <p>If you email us, for example about sponsoring, we keep that email and our reply to answer you.</p>
+
+<h3>Where each piece of information goes</h3>
+<ul>
+<li><b>Kept private, never shown:</b> your email address, the postal code or town you typed, the exact coordinates our lookup returns, and the scrambled IP address (deleted after one hour).</li>
+<li><b>Sent to location lookup services:</b> the postal code or town you typed and your country go to Zippopotam.us and OpenStreetMap Nominatim, from your browser and from our server, to find your region. For Canada, only the first three postal code characters are sent. Your name and email are never sent.</li>
+<li><b>Shown publicly on the map and list:</b> your approximate pin (rounded to the nearest whole degree), country, state or region, dietary goal, join date, and the display name and social handle if you give them.</li>
+<li><b>Shown only if you choose:</b> your city, when you tick “Show my city publicly”. Each time you sign up or update your pin, you choose again.</li>
+<li><b>Kept only on your own device:</b> your language choice, saved in your browser's local storage. It isn't sent to us.</li>
+</ul>
 <p>We don't use cookies, advertising, analytics or tracking pixels. Our hosting provider, Cloudflare, may set a strictly necessary security cookie to protect the site from attacks. If you pick a language, your browser remembers that choice on your device (in local storage). It isn't sent to us, and you can clear it in your browser settings.</p>
 
 <h2>Our legal basis (for people in the EU, UK and similar places)</h2>
