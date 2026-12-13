@@ -50,23 +50,16 @@ function canadianArea(value) {
     ? code.slice(0, 3) : '';
 }
 
-async function geocode(cc, zip) {
-  if (ZIPPO.has(cc)) {
-    const code = cc === "GB" ? zip.toUpperCase().split(" ")[0] : zip;
-    try {
-      const r = await fetch(`https://api.zippopotam.us/${cc.toLowerCase()}/${encodeURIComponent(code)}`);
-      if (r.ok) {
-        const d = await r.json();
-        const p = d.places && d.places[0];
-        if (p) return { lat: +p.latitude, lng: +p.longitude, state: p.state || "", city: p["place name"] || "" };
-      }
-    } catch (e) {}
-  }
+// Argentina's full codes (C1001AAA) aren't in the lookup services; the 4-digit part is.
+function lookupCode(cc, zip) {
+  if (cc === "AR") { const m = zip.toUpperCase().match(/^[A-Z]?\s*(\d{4})\s*[A-Z]{0,3}$/); if (m) return m[1]; }
+  return zip;
+}
+
+async function nominatim(params) {
   try {
-    const r = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&postalcode=${encodeURIComponent(zip)}&countrycodes=${cc.toLowerCase()}`,
-      { headers: { "user-agent": "livecarnivore.org sign-up", "accept-language": "en" } }
-    );
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&" + params,
+      { headers: { "user-agent": "livecarnivore.org sign-up", "accept-language": "en" } });
     if (r.ok) {
       const d = await r.json();
       if (d[0]) {
@@ -76,6 +69,28 @@ async function geocode(cc, zip) {
     }
   } catch (e) {}
   return null;
+}
+
+// Postal code first; then, for places without postal codes, the town typed in the same box.
+// Territories (Hong Kong, Puerto Rico...) sit under another country in OpenStreetMap, so the last try adds the country's name.
+async function geocode(cc, zip, countryName) {
+  const code = lookupCode(cc, zip);
+  if (ZIPPO.has(cc)) {
+    try {
+      const r = await fetch(`https://api.zippopotam.us/${cc.toLowerCase()}/${encodeURIComponent(cc === "GB" ? code.toUpperCase().split(" ")[0] : code)}`);
+      if (r.ok) {
+        const d = await r.json();
+        const p = d.places && d.places[0];
+        if (p) return { lat: +p.latitude, lng: +p.longitude, state: p.state || "", city: p["place name"] || "" };
+      }
+    } catch (e) {}
+  }
+  const c = cc.toLowerCase();
+  return (await nominatim(`postalcode=${encodeURIComponent(code)}&countrycodes=${c}`))
+    || (cc !== "CA" && /\p{L}/u.test(zip) && (
+      (await nominatim(`q=${encodeURIComponent(zip)}&countrycodes=${c}`))
+      || (countryName && await nominatim(`q=${encodeURIComponent(zip + ", " + countryName)}`))))
+    || null;
 }
 
 const HOSTS = ["livecarnivore.org", "www.livecarnivore.org"];
@@ -138,14 +153,14 @@ export async function onRequest({ request, env }) {
 
   const email = clean(b.email, 120).toLowerCase();
   const cc = clean(b.cc, 2).toUpperCase();
-  const zip = cc === "CA" ? canadianArea(String(b.zip ?? "")) : clean(b.zip, 12);
+  const zip = cc === "CA" ? canadianArea(String(b.zip ?? "")) : clean(b.zip, 60);
   if (cc === "CA" && !zip) return json({ error: "Enter a Canadian postal code or its first three characters." }, 400);
   let name = clean(b.name, 40);
   const goal = GOALS.includes(b.goal) ? b.goal : "strict";
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter a valid email." }, 400);
   if (!/^[A-Z]{2}$/.test(cc)) return json({ error: "Please choose your country." }, 400);
-  if (!zip) return json({ error: "Please enter your ZIP or postal code." }, 400);
+  if (!zip) return json({ error: "Please enter your ZIP or postal code, or your town if you don't have one." }, 400);
   if (b.consent !== true) return json({ error: "Please tick the box to show your pin on the map." }, 400);
   if (BLOCK.test(name)) return json({ error: "Please choose a different display name." }, 400);
   if (!name) name = "Anonymous carnivore";
@@ -165,12 +180,12 @@ export async function onRequest({ request, env }) {
   const rc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(ip).first();
   if (rc && rc.n >= 5) return json({ error: "Too many sign-ups from this connection. Try again in an hour." }, 429);
 
-  let geo = await geocode(cc, zip);
+  let geo = await geocode(cc, zip, clean(b.country, 60));
   if (!geo) {
     const lat = num(b.lat), lng = num(b.lng);
     if (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) geo = { lat, lng, state: "", city: "" };
   }
-  if (!geo) return json({ error: "We couldn't find that ZIP / postal code. Check it and the country." }, 400);
+  if (!geo) return json({ error: "We couldn't find that place. Check the postal code and country, or enter your town instead." }, 400);
 
   const state = clean(geo.state || b.state, 60);
   const city = clean(geo.city || b.city, 60);
