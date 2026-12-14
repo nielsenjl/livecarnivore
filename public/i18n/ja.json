@@ -209,5 +209,9 @@
  "states and regions": "州・地域",
  "{days} days until World Carnivore Month starts": "World Carnivore Month 開始まであと{days}日",
  "{n} people here": "ここに{n}人",
- "About": "概要"
+ "About": "概要",
+ "Live Carnivore shirts and gear. Every purchase helps pay for the site and keeps the map free.": "Live Carnivore のTシャツやグッズ。ご購入いただくとサイトの運営費になり、地図を無料で続けられます。",
+ "Sold out": "売り切れ",
+ "The shop runs on Fourthwall. Checkout, payment and shipping happen there, so this site never sees your card or address.": "ショップは Fourthwall で運営しています。支払いと配送はそちらで行われるため、このサイトがカード情報や住所を見ることはありません。",
+ "Visit the shop": "ショップを見る"
 }
