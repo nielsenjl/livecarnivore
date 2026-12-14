@@ -4,13 +4,27 @@ import { onRequest as participants, purgeRateLimit } from "./api/carnivore.js";
 import { onRequest as sponsors } from "./api/sponsors.js";
 import { onRequest as shop } from "./api/shop.js";
 
+// Same security headers as public/_headers (which only covers static files).
+const SECURITY = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "geolocation=(), microphone=(), camera=(), payment=()",
+  "Strict-Transport-Security": "max-age=300",
+};
+const secure = (res) => {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SECURITY)) if (!out.headers.has(k)) out.headers.set(k, v);
+  return out;
+};
+
 const routes = { "/api/carnivore": participants, "/api/sponsors": sponsors, "/api/shop": shop };
 
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const handler = routes[pathname.replace(/\/$/, "")] || (pathname.startsWith("/api/shop/img/") ? shop : null);
-    if (handler) return handler({ request, env, ctx });
+    if (handler) return secure(await handler({ request, env, ctx }));
     return env.ASSETS.fetch(request);
   },
   // Cron trigger (wrangler.jsonc): delete scrambled IPs older than one hour, even when nobody signs up.

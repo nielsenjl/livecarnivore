@@ -1,0 +1,10 @@
+# Security headers for every static page and file (see docs/site-review-2026-12-14.md, phase 3).
+# API responses get the same headers from src/worker.js, because _headers doesn't apply to Worker code.
+# HSTS starts short on purpose: raise it to a day, a month, then a year once nothing breaks.
+# The Content-Security-Policy comes later, after a report-only trial.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Strict-Transport-Security: max-age=300
