@@ -1,0 +1,14 @@
+# Live Carnivore
+
+> Live Carnivore (livecarnivore.org) is a free carnivore-diet resource hub and the home of the World Carnivore Month map, where people sign up for January and add an approximate pin. It is run by Jason (@jthecarnivore) through JNSoundWorx in Utah, USA. It is not the official World Carnivore Month organizer.
+
+## Pages
+
+- [Home: map, what to eat, common questions, resources, sponsors](https://livecarnivore.org/)
+- [About: Jason's story and the tools he uses](https://livecarnivore.org/about/)
+- [Privacy Policy](https://livecarnivore.org/privacy/)
+- [Terms of Use](https://livecarnivore.org/terms/)
+
+## Contact
+
+contact@livecarnivore.org
