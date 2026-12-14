@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop — Live Carnivore</title>
+<meta name="description" content="Live Carnivore shirts and gear. Every purchase helps pay for livecarnivore.org and keeps the World Carnivore Month map free.">
+<!-- Not linked from the menu yet: keep it out of search results until Jason approves. Remove this line when the Shop link goes live. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://livecarnivore.org/shop/">
+<meta property="og:title" content="Shop — Live Carnivore">
+<meta property="og:description" content="Live Carnivore shirts and gear. Every purchase helps keep the site and the map free.">
+<meta property="og:url" content="https://livecarnivore.org/shop/">
+<meta property="og:image" content="https://livecarnivore.org/og.png">
+<meta name="theme-color" content="#E6D5BC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 34c0-14 12-24 26-22 10 2 14 10 12 18-3 12-16 22-28 20-6-1-10-7-10-16z' fill='%237A1F1A'/%3E%3Cpath d='M24 34c2-6 8-10 14-9' stroke='%23F3E9DC' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E6D5BC;--fat:#F3E9DC;--ink:#2A1D17;--soft:#5A4636;--blood:#7A1F1A;--rule:rgba(42,29,23,.18);--display:"Big Shoulders Display",Impact,sans-serif;--text:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.65}
+a{color:var(--blood)}
+:focus-visible{outline:3px solid var(--blood);outline-offset:3px;border-radius:4px}
+.bar{border-bottom:1px solid var(--rule);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.brand{font-family:var(--display);font-weight:900;font-size:24px;color:var(--ink);text-decoration:none}
+.back{font-size:16px}
+main{padding:56px 0 80px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(56px,10vw,104px);line-height:.92;margin:0 0 14px}
+.lede{font-size:21px;line-height:1.55;margin:0;max-width:40ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;margin:44px 0 36px}
+.item{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.item img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--fat);border-radius:6px}
+.item b{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;margin-top:6px}
+.item:hover b{color:var(--blood)}
+.item span{font-size:17px;color:var(--soft)}
+.item s{margin-left:6px}
+.empty{margin:36px 0;font-size:19px}
+.btn{display:inline-block;background:var(--blood);color:var(--fat);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+.note{color:var(--soft);font-size:16px;margin:22px 0 0;max-width:62ch}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color:var(--soft)}
+@media (max-width:560px){body{font-size:17px}.wrap{padding:0 18px}.lede{font-size:19px}.grid{grid-template-columns:1fr 1fr;gap:18px}.item b{font-size:20px}.item span{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="/">Live Carnivore</a><a class="back" href="/">Back to the map</a></div></header>
+<main class="wrap">
+<h1>Shop</h1>
+<p class="lede">Live Carnivore shirts and gear. Every purchase helps pay for the site and keeps the map free.</p>
+
+<div class="grid" id="grid" hidden></div>
+<p class="empty" id="empty" hidden>The products didn't load here, but you can still see everything in the shop.</p>
+
+<a class="btn" href="https://jthecarnivore-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a>
+<p class="note">The shop runs on Fourthwall. Checkout, payment and shipping happen there, so this site never sees your card or address. Product photos and prices on this page are loaded by our own server, so your browser doesn't contact Fourthwall until you open a product.</p>
+</main>
+<footer><div class="wrap">Live Carnivore · <a href="/">Map</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></div></footer>
+<script>
+(function(){
+"use strict";
+var STORE=/^https:\/\/jthecarnivore-shop\.fourthwall\.com\//;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(v,c){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c||'USD'}).format(v);}catch(e){return '$'+v;}}
+fetch('/api/shop').then(function(r){return r.ok?r.json():{products:[]};}).catch(function(){return {products:[]};}).then(function(d){
+  var list=(d.products||[]).filter(function(p){return STORE.test(p.url);}),g=document.getElementById('grid');
+  g.innerHTML=list.map(function(p){
+    var price=p.soldOut?'Sold out':(p.price!=null?money(p.price,p.currency):'')+(p.compareAt?' <s>'+money(p.compareAt,p.currency)+'</s>':'');
+    return '<a class="item" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.image?'<img src="'+esc(p.image)+'" alt="" width="600" height="600" loading="lazy">':'')+'<b>'+esc(p.name)+'</b><span>'+price+'</span></a>';
+  }).join('');
+  g.hidden=!list.length;document.getElementById('empty').hidden=!!list.length;
+});
+})();
+</script>
+</body>
+</html>
