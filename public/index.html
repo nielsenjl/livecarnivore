@@ -224,6 +224,14 @@ a.voice.add:hover{background:rgba(243,233,220,.7)}
 .feat span{font-size:14px;color:var(--ink-soft);line-height:1.35;display:block}
 .logo{display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--paper);overflow:hidden;font-family:var(--display);font-weight:900;color:var(--blood);font-size:24px}
 .logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+/* shop: products come from /api/shop (Fourthwall, fetched by our server) */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin:32px 0}
+.shop-item{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.shop-item img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--fat);border-radius:6px}
+.shop-item b{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05}
+.shop-item:hover b{color:var(--blood)}
+.shop-item span{font-size:16px;color:var(--ink-soft)}
+.shop-note{font-size:16px;color:var(--ink-soft);margin-top:18px;max-width:62ch}
 .sp-now{margin:36px 0 64px}
 .sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-bottom:28px}
 .sp-card{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--fat);border-radius:6px;text-decoration:none;color:var(--ink);border-top:6px solid var(--ink)}
@@ -331,6 +339,7 @@ Live Carnivore</a>
 <a href="#about">What to eat</a>
 <a href="#faq">Questions</a>
 <a href="#resources">Resources</a>
+<a href="#shop">Shop</a>
 <a href="#sponsors">Sponsors</a>
 <a href="/about/">About</a>
 </nav>
@@ -564,6 +573,16 @@ Live Carnivore</a>
 <div class="voice"><h3>r/carnivore</h3><p>A large community forum for everyday questions, meal photos and progress stories.</p><div class="links"><a href="https://www.reddit.com/r/carnivore/" target="_blank" rel="noopener">Reddit</a></div></div>
 <a class="voice add" href="mailto:contact@livecarnivore.org?subject=Get%20listed%20on%20Live%20Carnivore%3A%20Community%2C%20books%20and%20research"><h3>Get listed here</h3><p>Groups, meetups, events, books and studies.</p><span class="go">Email contact@livecarnivore.org</span></a>
 </div>
+</div>
+</section>
+
+<section class="block" id="shop">
+<div class="wrap">
+<h2>Shop</h2>
+<p class="lede">Live Carnivore shirts and gear. Every purchase helps pay for the site and keeps the map free.</p>
+<div class="shop-grid" id="shop-grid" hidden></div>
+<a class="btn" href="https://jthecarnivore-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a>
+<p class="shop-note">The shop runs on Fourthwall. Checkout, payment and shipping happen there, so this site never sees your card or address.</p>
 </div>
 </section>
 
@@ -1003,14 +1022,29 @@ function renderSponsors(){
   if(DEMO&&sponsors.length)html='<p style="color:var(--ink-soft);font-size:15px">'+T('These are sample sponsors for the demo.')+'</p>'+html;
   $('sp-now').innerHTML=html;
 }
+var shopItems=[];
+function money(v,c){try{return new Intl.NumberFormat(LOC(),{style:'currency',currency:c||'USD'}).format(v);}catch(e){return '$'+v;}}
+function renderShop(){
+  var g=$('shop-grid');
+  g.innerHTML=shopItems.map(function(p){
+    var price=p.soldOut?T('Sold out'):(p.price!=null?money(p.price,p.currency):'')+(p.compareAt?' <s>'+money(p.compareAt,p.currency)+'</s>':'');
+    return '<a class="shop-item" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.image?'<img src="'+esc(p.image)+'" alt="" width="400" height="400" loading="lazy">':'')+'<b>'+esc(p.name)+'</b><span>'+price+'</span></a>';
+  }).join('');
+  g.hidden=!shopItems.length;
+}
+function loadShop(){
+  fetch('/api/shop').then(function(r){return r.ok?r.json():{products:[]};}).catch(function(){return {products:[]};})
+  .then(function(d){shopItems=(d.products||[]).filter(function(p){return /^https:\/\/jthecarnivore-shop\.fourthwall\.com\//.test(p.url);});renderShop();});
+}
 function loadSponsors(){
   fetch('/api/sponsors',{cache:'no-store'}).then(function(r){return r.ok?r.json():{sponsors:[]};}).catch(function(){return {sponsors:[]};})
   .then(function(d){sponsors=(d.sponsors||[]).concat(DEMO?SAMPLE_SP:[]);renderSponsors();});
 }
-if(window.LC)LC.onChange(function(){whenText();countries();refresh();renderSponsors();['form-msg','where'].forEach(function(id){var e=$(id);if(e.__lc)e.__lc(e);});if(!map&&document.querySelector('.map-off'))mapUnavailable(window.maplibregl?'':'offline');});
+if(window.LC)LC.onChange(function(){whenText();countries();refresh();renderSponsors();renderShop();['form-msg','where'].forEach(function(id){var e=$(id);if(e.__lc)e.__lc(e);});if(!map&&document.querySelector('.map-off'))mapUnavailable(window.maplibregl?'':'offline');});
 load();
 try{initMap();}catch(e){console.warn('Map unavailable:',e&&e.message);mapUnavailable();}
 loadSponsors();
+loadShop();
 })();
 </script>
 </body>
