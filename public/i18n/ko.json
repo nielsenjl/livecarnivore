@@ -217,7 +217,7 @@
  "Enter the email you signed up with above, then press Request a new code.": "위에 가입할 때 쓴 이메일을 입력한 다음 '새 코드 요청'을 누르세요.",
  "Lost your code, or signed up before December 15, 2026?": "코드를 잃어버렸거나 2026년 12월 15일 이전에 가입하셨나요?",
  "Request a new code": "새 코드 요청",
- "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "요청을 보냈습니다. 그 이메일이 지도에 있으면 보통 하루 안에 contact@livecarnivore.org에서 새 코드를 보내 드립니다.",
+ "Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.": "요청을 보냈습니다. 그 이메일이 지도에 있다면 contact@livecarnivore.org에서 새 코드가 발송됩니다. 보통 몇 분 안에 도착합니다. 스팸함도 확인해 주세요.",
  "Sending…": "보내는 중…",
  "That didn’t go through. Try again.": "전송하지 못했습니다. 다시 시도하세요.",
  "Too many requests from this connection. Try again in an hour.": "이 연결에서 요청이 너무 많습니다. 한 시간 뒤에 다시 시도하세요.",

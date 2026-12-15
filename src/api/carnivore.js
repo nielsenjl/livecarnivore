@@ -9,8 +9,8 @@
 //                       Same email again changes that pin only with the right editCode in the body:
 //                        -> {ok, participant, updated:true}, otherwise 403 {error, needCode:true}.
 // POST /api/carnivore  JSON {action:"requestCode", email, turnstile} -> {ok, requested:true, message} (same answer for any email)
-//                       Only a SHA-256 hash of the code is stored (column edit_hash). Pins from before
-//                       edit codes have none: those people email contact@livecarnivore.org for changes.
+//                       With RESEND_API_KEY set, a new code is emailed to that address (see requestCode below).
+//                       Only a SHA-256 hash of the code is stored (column edit_hash).
 //
 // In the Cloudflare dashboard, D1 > your database > Console:
 //   Find a pin:      SELECT id, name, social_handle, email FROM cm_participants WHERE name LIKE '%word%';
@@ -246,9 +246,40 @@ function notify(env, ctx, content) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(send);
 }
 
-// "Request a new code" button: alerts Jason (Discord) so he can email a new code to that address.
-// The answer is the same whether or not the email is on the map, so it can't be used to look people up.
-const REQUESTED = "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.";
+// "Request a new code" button. With the RESEND_API_KEY secret set, the Worker makes a new code and emails it
+// (via Resend, from contact@livecarnivore.org) to the address already on that pin, and only then replaces the
+// old code. Without the key, or if Resend fails, it falls back to the Discord alert so Jason can send one by hand.
+// The answer is the same whether or not the email is on the map, and the email is sent in the background,
+// so neither the reply nor its timing can be used to look people up. At most 3 code emails per address per hour.
+const REQUESTED = "Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.";
+const FROM = "Live Carnivore <contact@livecarnivore.org>";
+export function codeEmail(code) {
+  const text = `Here is your new Live Carnivore edit code:\n\n    ${code}\n\n` +
+    `To change your pin, go to https://livecarnivore.org/#join, sign up again with this email address, ` +
+    `and type the code in the Edit code box. Your old code no longer works.\n\n` +
+    `If you didn't ask for this, you can ignore this email. Your pin hasn't changed, and only someone with access ` +
+    `to this inbox can use the code.\n\nLive Carnivore\nhttps://livecarnivore.org`;
+  return { subject: "Your Live Carnivore edit code", text };
+}
+async function sendCode(db, env, ctx, id, email) {
+  const code = newEditCode();
+  const { subject, text } = codeEmail(code);
+  let ok = false;
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [email], reply_to: "contact@livecarnivore.org", subject, text }),
+    });
+    ok = r.ok;
+  } catch (e) {}
+  if (ok) {
+    await db.prepare("UPDATE cm_participants SET edit_hash = ? WHERE id = ?").bind(await editHash(email, code), id).run();
+    notify(env, ctx, `📧 **New edit code emailed** for pin #${id}.`);
+  } else {
+    notify(env, ctx, alertText("request", { id, reason: "asked for a new code; the automatic email failed" }, email));
+  }
+}
 async function requestCode(db, env, ctx, request, b) {
   const email = clean(b.email, 120).toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter a valid email." }, 400);
@@ -258,9 +289,23 @@ async function requestCode(db, env, ctx, request, b) {
   await purgeRateLimit(db);
   const rc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(ip).first();
   if (rc && rc.n >= 5) return json({ error: "Too many requests from this connection. Try again in an hour." }, 429);
-  await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, Date.now()).run();
+  const now = Date.now();
+  await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
   const row = await db.prepare("SELECT id, hidden FROM cm_participants WHERE email = ?").bind(email).first();
-  if (row && !row.hidden) notify(env, ctx, alertText("request", { id: row.id, reason: "asked for a new code" }, email));
+  if (row && !row.hidden) {
+    if (!env.RESEND_API_KEY) {
+      notify(env, ctx, alertText("request", { id: row.id, reason: "asked for a new code" }, email));
+    } else {
+      // Per-address limit, kept in the same one-hour table under a scrambled key (never the email itself).
+      const key = "mail:" + (await editHash(email, "")).slice(0, 24);
+      const mc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(key).first();
+      if (!mc || mc.n < 3) {
+        await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(key, now).run();
+        const job = sendCode(db, env, ctx, row.id, email).catch(() => {});
+        if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
+      }
+    }
+  }
   return json({ ok: true, requested: true, message: REQUESTED });
 }
 
