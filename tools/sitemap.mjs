@@ -1,7 +1,7 @@
 // Rebuilds public/sitemap.xml from git history.
 // Run from the repo root after a page's content changes:  node tools/sitemap.mjs
 // lastmod = the date of the last commit that touched that page's HTML.
-// Unlisted pages (such as /shop/ while it is noindex) stay out until they are linked.
+// Unlisted or noindex pages stay out until they are linked.
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
@@ -10,6 +10,7 @@ const PAGES = [
   ["/about/", "public/about/index.html"],
   ["/privacy/", "public/privacy/index.html"],
   ["/terms/", "public/terms/index.html"],
+  ["/shop/", "public/shop/index.html"],
 ];
 
 const date = (file) =>
