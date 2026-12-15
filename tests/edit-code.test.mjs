@@ -120,3 +120,34 @@ test('Discord alerts: public details for sign-ups, email only on code-needed ale
   await call({ email: 'quiet@example.org' }, '3.3.3.3', { DB });
   assert.equal(sent.length, 3);
 });
+
+test('Request a new code: alerts only for pins on the map, same answer for any email, rate limited', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  const sent = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url).startsWith('https://discord.test/')) { sent.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
+  });
+  const waits = [];
+  const env = { DB, DISCORD_WEBHOOK: 'https://discord.test/hook' };
+  const call = async (x, ip) => {
+    const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(x), headers: { 'cf-connecting-ip': ip } }), env, ctx: { waitUntil: (p) => waits.push(p) } });
+    await Promise.all(waits); return { status: r.status, data: await r.json() };
+  };
+  await call(body({ email: 'have@example.org' }), '9.9.9.9');
+  sent.length = 0;
+  const yes = await call({ action: 'requestCode', email: 'Have@Example.org' }, '1.1.1.1');
+  const no = await call({ action: 'requestCode', email: 'nobody@example.org' }, '1.1.1.1');
+  assert.equal(yes.status, 200);
+  assert.deepEqual(yes.data, no.data); // can't be used to check whether someone is on the map
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].content, /^🔁 \*\*New edit code requested\*\* for `have@example\.org` \(pin #\d+, asked for a new code\)/);
+  assert.match(sent[0].content, /Make a Live Carnivore edit code for have@example\.org/);
+  assert.equal((await call({ action: 'requestCode', email: 'nope' }, '1.1.1.1')).status, 400);
+  for (let i = 0; i < 3; i++) await call({ action: 'requestCode', email: 'have@example.org' }, '1.1.1.1');
+  assert.equal((await call({ action: 'requestCode', email: 'have@example.org' }, '1.1.1.1')).status, 429);
+  db.prepare('UPDATE cm_participants SET hidden = 1').run();
+  sent.length = 0;
+  await call({ action: 'requestCode', email: 'have@example.org' }, '4.4.4.4');
+  assert.equal(sent.length, 0); // hidden pins: no alert
+});

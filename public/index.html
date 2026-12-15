@@ -410,7 +410,9 @@ Live Carnivore</a>
 <div class="field" id="code-field" hidden>
 <label for="f-code">Edit code <small>(from when you first signed up)</small></label>
 <input id="f-code" name="editCode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="f-code-hint">
-<small class="hint" id="f-code-hint">Need an edit code? Email <a href="mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin">contact@livecarnivore.org</a> from the address you signed up with.</small>
+<small class="hint" id="f-code-hint">Lost your code, or signed up before December 15, 2026?</small>
+<button class="linkish" type="button" id="req-code">Request a new code</button>
+<small class="hint" id="req-msg" role="status" aria-live="polite"></small>
 </div>
 <div class="row2">
 <div class="field">
@@ -960,6 +962,19 @@ $('f-zip').addEventListener('change',lookup);
 $('f-zip').addEventListener('blur',lookup);
 $('f-cc').addEventListener('change',function(){if($('f-zip').value.trim())lookup();});
 $('show-code').addEventListener('click',function(){$('code-field').hidden=false;this.hidden=true;$('f-code').focus();});
+$('req-code').addEventListener('click',function(){
+  var b=this,m=$('req-msg'),email=$('f-email').value.trim();
+  function show(t,bad){m.textContent=t;m.style.color=bad?'var(--blood)':'';}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){show(T('Enter the email you signed up with above, then press Request a new code.'),1);$('f-email').focus();return;}
+  if(window.turnstile&&!tsToken)return show(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'),1);
+  b.disabled=true;show(T('Sending\u2026'));
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'requestCode',email:email,website:$('form').website.value,turnstile:tsToken})})
+  .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+  .then(function(x){if(!x.ok)throw new Error(x.d.error||'That didn\u2019t go through. Try again.');
+    show(T('Request sent. If that email is on the map, we\u2019ll email a new code to it from contact@livecarnivore.org, usually within a day.'));})
+  .catch(function(e){show(T(e.message||'That didn\u2019t go through. Try again.'),1);b.disabled=false;})
+  .then(function(){tsReset();});
+});
 $('form').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,msg=$('form-msg'),btn=$('f-submit');
