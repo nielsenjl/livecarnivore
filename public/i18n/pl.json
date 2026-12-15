@@ -222,5 +222,6 @@
  "Sending…": "Wysyłanie…",
  "That didn’t go through. Try again.": "Nie udało się. Spróbuj ponownie.",
  "Too many requests from this connection. Try again in an hour.": "Zbyt wiele próśb z tego połączenia. Spróbuj ponownie za godzinę.",
- "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Ten e-mail jest już na mapie. Aby zmienić pinezkę, wpisz kod edycji w polu Kod edycji i ponownie naciśnij przycisk. Nie masz kodu? Naciśnij „Poproś o nowy kod” pod tym polem."
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Ten e-mail jest już na mapie. Aby zmienić pinezkę, wpisz kod edycji w polu Kod edycji i ponownie naciśnij przycisk. Nie masz kodu? Naciśnij „Poproś o nowy kod” pod tym polem.",
+ "Update my pin": "Zaktualizuj moją pinezkę"
 }

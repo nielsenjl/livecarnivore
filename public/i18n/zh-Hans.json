@@ -222,5 +222,6 @@
  "Sending…": "正在发送…",
  "That didn’t go through. Try again.": "没有发送成功，请重试。",
  "Too many requests from this connection. Try again in an hour.": "来自此连接的申请太多，请一小时后再试。",
- "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "这个邮箱已经在地图上了。要修改定位标记，请在“修改码”框中输入你的修改码，然后再次点击按钮。没有修改码？点击该框下方的“申请新代码”。"
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "这个邮箱已经在地图上了。要修改定位标记，请在“修改码”框中输入你的修改码，然后再次点击按钮。没有修改码？点击该框下方的“申请新代码”。",
+ "Update my pin": "更新我的定位标记"
 }
