@@ -85,3 +85,12 @@ test('tools/edit-code.mjs makes a code that the sign-up API accepts', async (t) 
   assert.equal(ok.status, 200); assert.equal(ok.data.participant.name, 'Changed');
   assert.throws(() => execFileSync('node', ['tools/edit-code.mjs', "x'@y.z"], { stdio: 'pipe' }));
 });
+
+test('every edit-code character is about equally likely', () => {
+  const counts = {};
+  for (let i = 0; i < 4000; i++) for (const ch of newEditCode().replace('-', '')) counts[ch] = (counts[ch] || 0) + 1;
+  const n = Object.values(counts);
+  assert.equal(n.length, 31);
+  const mean = 32000 / 31;
+  for (const v of n) assert.ok(Math.abs(v - mean) < mean * 0.2, 'skewed: ' + v);
+});

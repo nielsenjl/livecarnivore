@@ -187,8 +187,14 @@ async function human(env, token, request) {
 // Edit codes: 8 characters from an alphabet without look-alikes (no 0/O, 1/I/L), shown as XXXX-XXXX.
 const CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export function newEditCode() {
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  const c = [...bytes].map((b) => CODE_ABC[b % CODE_ABC.length]).join("");
+  // Rejection sampling: only bytes below 248 (= 31 * 8) are used, so every letter is equally likely.
+  const limit = 256 - (256 % CODE_ABC.length);
+  let c = "";
+  while (c.length < 8) {
+    for (const b of crypto.getRandomValues(new Uint8Array(16))) {
+      if (b < limit && c.length < 8) c += CODE_ABC[b % CODE_ABC.length];
+    }
+  }
   return c.slice(0, 4) + "-" + c.slice(4);
 }
 const normCode = (v) => String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
