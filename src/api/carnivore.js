@@ -320,7 +320,7 @@ export async function onRequest({ request, env, ctx }) {
     if (!ok) {
       await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run(); // wrong guesses count toward the limit
       notify(env, ctx, alertText("code", { id: existing.id, reason: !existing.edit_hash ? "signed up before edit codes" : normCode(b.editCode) ? "wrong code entered" : "no code entered" }, email));
-      return json({ needCode: true, error: "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org." }, 403);
+      return json({ needCode: true, error: "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box." }, 403);
     }
   } else {
     editCode = newEditCode();
