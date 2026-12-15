@@ -69,3 +69,19 @@ test('edit codes are random and well formed', () => {
   assert.equal(seen.size, 500);
   for (const c of seen) assert.match(c, /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
 });
+
+test('tools/edit-code.mjs makes a code that the sign-up API accepts', async (t) => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync('node', ['tools/edit-code.mjs', 'Old@Example.org'], { encoding: 'utf8', cwd: new URL('..', import.meta.url).pathname });
+  const code = out.match(/Edit code for old@example\.org:\s+([A-Z2-9]{4}-[A-Z2-9]{4})/)[1];
+  const update = out.match(/UPDATE cm_participants SET edit_hash = '[0-9a-f]{64}' WHERE email = 'old@example\.org';/)[0];
+  const { db, DB } = d1(); t.after(() => db.close());
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
+  await post(DB, { email: 'other@example.org' }, '5.5.5.5'); // creates the table
+  db.exec("INSERT INTO cm_participants (email, name, cc, lat, lng, created) VALUES ('old@example.org', 'Before codes', 'US', 40.7, -111.9, '2026-12-12T00:00:00Z')");
+  assert.equal((await post(DB, { email: 'old@example.org', name: 'X' })).status, 403);
+  db.exec(update);
+  const ok = await post(DB, { email: 'old@example.org', name: 'Changed', editCode: code });
+  assert.equal(ok.status, 200); assert.equal(ok.data.participant.name, 'Changed');
+  assert.throws(() => execFileSync('node', ['tools/edit-code.mjs', "x'@y.z"], { stdio: 'pipe' }));
+});
