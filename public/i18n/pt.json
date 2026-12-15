@@ -1,7 +1,6 @@
 {
  "31 days.<span>Just meat.</span>": "31 dias.<span>Só carne.</span>",
  "90-day challenge": "Desafio de 90 dias",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">Política de Privacidade</a> · <a href=\"/terms/\">Termos de Uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>O nome é opcional</b>Use seu primeiro nome, um apelido ou deixe em branco para aparecer como \"Carnívoro anônimo\".",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Sem anúncios, sem rastreamento</b>Nunca vendemos nem compartilhamos suas informações. <a href=\"/privacy/\">Leia a Política de Privacidade</a>.",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>Fale com seu médico antes se algum destes casos se aplica a você.</b> Você toma remédio para diabetes ou pressão alta: cortar carboidratos pode baixar rapidamente o açúcar no sangue e a pressão, e talvez seu médico precise ajustar as doses nos primeiros dias. Não pare nem mude por conta própria um remédio receitado. Você está grávida ou amamentando, tem doença cardíaca, doença renal, gota ou problemas na vesícula, já teve um transtorno alimentar ou tem menos de 18 anos.",
@@ -227,5 +226,11 @@
  "Already carnivore": "Já carnívoro",
  "Already carnivore: here to support and encourage others": "Já carnívoro: para apoiar e incentivar os outros",
  "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "Já é carnívoro? Participe também e escolha “Já carnívoro” em “Como você vai fazer?”. Seu marcador mostra a quem está começando que há apoio por perto.",
- "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "Já é carnívoro? Coloque seu marcador no mapa também, para quem está começando ver alguém perto que já vive assim."
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "Já é carnívoro? Coloque seu marcador no mapa também, para quem está começando ver alguém perto que já vive assim.",
+ "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discord community</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Comunidade no Discord</a> · <a href=\"/privacy/\">Política de Privacidade</a> · <a href=\"/terms/\">Termos de Uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Discord account needed. 16 and older. Joining is separate from the map, and nothing you entered here is shared with it.": "É preciso ter conta no Discord. A partir de 16 anos. Entrar é separado do mapa, e nada do que você informou aqui é compartilhado.",
+ "Join on Discord": "Entrar no Discord",
+ "Join the Live Carnivore Community": "Participe da comunidade Live Carnivore",
+ "New": "Novo",
+ "We just opened a free Discord community, so it's brand new and still small. Come be one of the first: ask questions, share your wins and meals, and check in with others during January.": "Acabamos de abrir uma comunidade gratuita no Discord, então ela é nova e ainda pequena. Seja um dos primeiros: tire dúvidas, compartilhe suas conquistas e refeições e acompanhe os outros em janeiro."
 }
