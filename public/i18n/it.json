@@ -215,5 +215,6 @@
  "Your edit code": "Il tuo codice di modifica",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Conservalo in un posto sicuro. Ti servirà insieme alla tua email per cambiare il segnaposto in seguito, e non possiamo mostrarlo di nuovo.",
  "Your pin is updated, {name}.": "Il tuo segnaposto è aggiornato, {name}.",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Questa email è già sulla mappa. Per cambiare il segnaposto, inserisci il codice di modifica ricevuto all’iscrizione. Iscritto prima del 15 dicembre 2026 o hai perso il codice? Scrivi a contact@livecarnivore.org."
+ "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Questa email è già sulla mappa. Per cambiare il segnaposto, inserisci il codice di modifica ricevuto all’iscrizione. Iscritto prima del 15 dicembre 2026 o hai perso il codice? Scrivi a contact@livecarnivore.org.",
+ "Need an edit code? Email <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> from the address you signed up with.": "Ti serve un codice di modifica? Scrivi a <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> dall’indirizzo con cui ti sei iscritto."
 }

@@ -215,5 +215,6 @@
  "Your edit code": "Din ändringskod",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Spara den på ett säkert ställe. Du behöver den tillsammans med din e-post för att ändra din nål senare, och vi kan inte visa den igen.",
  "Your pin is updated, {name}.": "Din nål är uppdaterad, {name}.",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Den här e-posten finns redan på kartan. Skriv in ändringskoden du fick när du anmälde dig för att ändra din nål. Anmälde du dig före 15 december 2026 eller har du tappat koden? Mejla contact@livecarnivore.org."
+ "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Den här e-posten finns redan på kartan. Skriv in ändringskoden du fick när du anmälde dig för att ändra din nål. Anmälde du dig före 15 december 2026 eller har du tappat koden? Mejla contact@livecarnivore.org.",
+ "Need an edit code? Email <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> from the address you signed up with.": "Behöver du en ändringskod? Mejla <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> från adressen du anmälde dig med."
 }
