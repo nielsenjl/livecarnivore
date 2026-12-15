@@ -1,7 +1,6 @@
 {
  "31 days.<span>Just meat.</span>": "31 dagen.<span>Alleen vlees.</span>",
  "90-day challenge": "90-dagenchallenge",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">Privacybeleid</a> · <a href=\"/terms/\">Gebruiksvoorwaarden</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>Een naam is optioneel</b>Gebruik een voornaam, een bijnaam of laat het leeg, dan verschijn je als ‘Anonieme carnivoor’.",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Geen advertenties, geen tracking</b>We verkopen of delen je gegevens nooit. <a href=\"/privacy/\">Lees het privacybeleid</a>.",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>Overleg eerst met je arts als een van deze punten voor jou geldt.</b> Je gebruikt medicijnen voor diabetes of bloeddruk: minder koolhydraten kan je bloedsuiker en bloeddruk snel verlagen, en je arts moet de dosering misschien al in de eerste dagen aanpassen. Stop nooit op eigen houtje met een voorgeschreven medicijn en verander de dosis niet zelf. Je bent zwanger of geeft borstvoeding, hebt een hartziekte, een nierziekte, jicht of galblaasproblemen, hebt een eetstoornis gehad of bent jonger dan 18.",
@@ -227,5 +226,11 @@
  "Already carnivore": "Al carnivoor",
  "Already carnivore: here to support and encourage others": "Al carnivoor: om anderen te steunen en aan te moedigen",
  "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "Al carnivoor? Doe ook mee en kies ‘Al carnivoor’ bij ‘Hoe ga je het doen?’. Je speld laat beginners zien dat er steun dichtbij is.",
- "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "Al carnivoor? Zet je speld ook op de kaart, zodat beginners iemand in de buurt zien die het al leeft."
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "Al carnivoor? Zet je speld ook op de kaart, zodat beginners iemand in de buurt zien die het al leeft.",
+ "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discord community</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discord-community</a> · <a href=\"/privacy/\">Privacybeleid</a> · <a href=\"/terms/\">Gebruiksvoorwaarden</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Discord account needed. 16 and older. Joining is separate from the map, and nothing you entered here is shared with it.": "Discord-account nodig. Vanaf 16 jaar. Meedoen staat los van de kaart, en niets wat je hier hebt ingevuld wordt gedeeld.",
+ "Join on Discord": "Doe mee op Discord",
+ "Join the Live Carnivore Community": "Word lid van de Live Carnivore Community",
+ "New": "Nieuw",
+ "We just opened a free Discord community, so it's brand new and still small. Come be one of the first: ask questions, share your wins and meals, and check in with others during January.": "We hebben net een gratis Discord-community geopend, dus hij is gloednieuw en nog klein. Wees een van de eersten: stel vragen, deel je successen en maaltijden en check in januari in met anderen."
 }
