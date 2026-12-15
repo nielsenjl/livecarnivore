@@ -217,7 +217,7 @@
  "Enter the email you signed up with above, then press Request a new code.": "上に登録したメールアドレスを入力してから、「新しいコードを申請」を押してください。",
  "Lost your code, or signed up before December 15, 2026?": "コードをなくした、または2026年12月15日より前に登録しましたか?",
  "Request a new code": "新しいコードを申請",
- "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "申請を送信しました。そのメールアドレスが地図に登録されていれば、通常1日以内に contact@livecarnivore.org から新しいコードをお送りします。",
+ "Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.": "リクエストを送信しました。そのメールアドレスが地図に登録されていれば、contact@livecarnivore.org から新しいコードが届きます。通常は数分以内に届きます。迷惑メールフォルダもご確認ください。",
  "Sending…": "送信中…",
  "That didn’t go through. Try again.": "送信できませんでした。もう一度お試しください。",
  "Too many requests from this connection. Try again in an hour.": "この接続からの申請が多すぎます。1時間後にもう一度お試しください。",

@@ -217,7 +217,7 @@
  "Enter the email you signed up with above, then press Request a new code.": "请在上方输入你报名时用的邮箱，然后点击“申请新代码”。",
  "Lost your code, or signed up before December 15, 2026?": "代码丢了，或在 2026 年 12 月 15 日之前报名？",
  "Request a new code": "申请新代码",
- "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "申请已发送。如果该邮箱在地图上，我们通常会在一天内从 contact@livecarnivore.org 向它发送新代码。",
+ "Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.": "请求已发送。如果该邮箱在地图上，新的代码将从 contact@livecarnivore.org 发出，通常几分钟内送达。也请查看垃圾邮件文件夹。",
  "Sending…": "正在发送…",
  "That didn’t go through. Try again.": "没有发送成功，请重试。",
  "Too many requests from this connection. Try again in an hour.": "来自此连接的申请太多，请一小时后再试。",
