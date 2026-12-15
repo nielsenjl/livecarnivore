@@ -961,7 +961,7 @@ function lookup(){
 $('f-zip').addEventListener('change',lookup);
 $('f-zip').addEventListener('blur',lookup);
 $('f-cc').addEventListener('change',function(){if($('f-zip').value.trim())lookup();});
-function btnLabel(){return $('code-field').hidden?T('Put me on the map'):T('Update my pin');}
+function btnLabel(){return $('code-field').hidden?T('Put me on the map'):T('Save my changes');}
 $('show-code').addEventListener('click',function(){$('code-field').hidden=false;this.hidden=true;$('f-submit').textContent=btnLabel();$('f-code').focus();});
 $('req-code').addEventListener('click',function(){
   var b=this,m=$('req-msg'),email=$('f-email').value.trim();
