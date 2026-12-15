@@ -147,6 +147,9 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--blood);backgroun
 .human{margin:0 0 16px;min-height:0}
 .form-msg{margin-top:14px;font-size:17px}
 .form-msg.err{color:var(--blood)}
+.linkish{background:none;border:0;padding:0;margin-top:2px;align-self:flex-start;font:inherit;font-size:15px;color:var(--blood);text-decoration:underline;cursor:pointer}
+.code-box{margin-top:12px;padding:12px 16px;background:var(--paper);border:2px dashed var(--blood);border-radius:8px;font-family:var(--text);font-size:16px;font-weight:400;line-height:1.45;color:var(--ink)}
+.code-box strong{display:block;margin:2px 0 4px;font-family:var(--display);font-weight:800;font-size:36px;letter-spacing:.08em;color:var(--blood);-webkit-user-select:all;user-select:all}
 .form-msg.ok{font-family:var(--display);font-weight:800;font-size:28px;color:var(--blood);line-height:1.05}
 .join-points{list-style:none;padding:0;margin:28px 0 0}
 .join-points li{padding:14px 0;border-top:1px solid var(--rule)}
@@ -385,7 +388,7 @@ Live Carnivore</a>
 <p class="lede">Sign up and your pin goes on the globe, so people near you and around the world can see they're not doing this alone.</p>
 <ul class="join-points">
 <li><b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.</li>
-<li><b>Your email stays private</b>It's never shown on the page. It only lets you update your pin later: sign up again with the same email to change it.</li>
+<li><b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.</li>
 <li><b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as "Anonymous carnivore".</li>
 <li><b>No ads, no tracking</b>We never sell or share your information. <a href="/privacy/">Read the Privacy Policy</a>.</li>
 </ul>
@@ -399,6 +402,11 @@ Live Carnivore</a>
 <div class="field">
 <label for="f-email">Email <small>(private, never shown)</small></label>
 <input id="f-email" name="email" type="email" required autocomplete="email">
+<button class="linkish" type="button" id="show-code">Already on the map? Change your pin</button>
+</div>
+<div class="field" id="code-field" hidden>
+<label for="f-code">Edit code <small>(from when you first signed up)</small></label>
+<input id="f-code" name="editCode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
 </div>
 <div class="row2">
 <div class="field">
@@ -525,7 +533,7 @@ Live Carnivore</a>
 <details><summary>Is there research on the carnivore diet?</summary><div class="ans"><p>Not much yet. A 2021 survey of about 2,000 people eating a carnivore diet, published in <i>Current Developments in Nutrition</i>, found most reported feeling healthier and few reported side effects. Surveys like that rely on what people say about themselves, so they can't prove the diet caused the changes, and there are no long-term trials.</p></div></details>
 <details><summary>Isn't this expensive?</summary><div class="ans"><p>It doesn't have to be. Ground beef, eggs, chuck roast, chicken thighs, pork shoulder and canned sardines are cheap ways to do it. You'll also stop buying snacks, drinks and takeout, which offsets a lot of the meat.</p></div></details>
 <details><summary>What do I do on February 1?</summary><div class="ans"><p>Whatever you want. Some people keep going. Others bring foods back one at a time, a few days apart, to see which ones they react to. That's the most useful thing the month can teach you.</p></div></details>
-<details><summary>Who can see my sign-up?</summary><div class="ans"><p>Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email. To be removed, email <a href="mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href="/privacy/">Privacy Policy</a>.</p></div></details>
+<details><summary>Who can see my sign-up?</summary><div class="ans"><p>Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email and the edit code you got when you joined. To be removed, email <a href="mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href="/privacy/">Privacy Policy</a>.</p></div></details>
 </div>
 <div class="care">
 <p><b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.</p>
@@ -941,6 +949,7 @@ function lookup(){
 $('f-zip').addEventListener('change',lookup);
 $('f-zip').addEventListener('blur',lookup);
 $('f-cc').addEventListener('change',function(){if($('f-zip').value.trim())lookup();});
+$('show-code').addEventListener('click',function(){$('code-field').hidden=false;this.hidden=true;$('f-code').focus();});
 $('form').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,msg=$('form-msg'),btn=$('f-submit');
@@ -959,15 +968,21 @@ $('form').addEventListener('submit',function(e){
   btn.disabled=true;btn.textContent=T('Adding your pin…');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
     name:$('f-name').value.trim(),email:email,cc:cc,country:cnameEn(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
-    website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
+    editCode:$('f-code').value.trim(),website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
+    if(!x.ok&&x.d.needCode){$('code-field').hidden=false;$('show-code').hidden=true;}
     if(!x.ok||!x.d.participant){if(x.ok&&x.d.ok)return;throw new Error(x.d.error||'Your sign-up didn’t go through. Try again.');}
+    var code=x.d.editCode||'';if(x.d.updated)$('f-code').value='';
     var p=x.d.participant;
     people=people.filter(function(o){return o.id!==p.id;});people.unshift(p);refresh();
     var fs=sponsors.filter(function(s){return s.tier==='featured';}).map(function(s){return s.business;});
     say(msg,'form-msg ok',function(e){
-      e.textContent=T('You’re on the map, {name}.',{name:p.name});
+      e.textContent=x.d.updated?T('Your pin is updated, {name}.',{name:p.name}):T('You’re on the map, {name}.',{name:p.name});
+      if(code){var box=document.createElement('div');box.className='code-box';
+        var a=document.createElement('span');a.textContent=T('Your edit code');var k=document.createElement('strong');k.textContent=code;
+        var z=document.createElement('span');z.textContent=T('Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.');
+        box.appendChild(a);box.appendChild(k);box.appendChild(z);e.appendChild(box);}
       if(!fs.length)return;
       var list;try{list=new Intl.ListFormat(LOC(),{type:'conjunction'}).format(fs);}catch(e3){list=fs.join(', ');}
       var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';

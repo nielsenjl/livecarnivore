@@ -5,7 +5,6 @@
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>이름은 선택 사항이에요</b>이름이나 별명을 쓰거나, 비워 두면 '익명의 카니보어'로 표시돼요.",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>광고도 추적도 없어요</b>여러분의 정보를 팔거나 공유하지 않아요. <a href=\"/privacy/\">개인정보 처리방침 보기</a>.",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>다음 중 하나라도 해당되면 먼저 의사와 상담하세요.</b> 당뇨병이나 혈압약을 먹고 있다: 탄수화물을 줄이면 혈당과 혈압이 빠르게 떨어질 수 있어 처음 며칠 안에 의사가 약 용량을 조정해야 할 수도 있어요. 처방받은 약을 임의로 끊거나 바꾸지 마세요. 임신 중이거나 모유 수유 중이다, 심장 질환·신장 질환·통풍·담낭 질환이 있다, 섭식 장애를 겪은 적이 있다, 만 18세 미만이다.",
- "<b>Your email stays private</b>It's never shown on the page. It only lets you update your pin later: sign up again with the same email to change it.": "<b>이메일은 공개되지 않아요</b>페이지에 절대 표시되지 않아요. 나중에 핀을 수정할 때만 쓰여요. 같은 이메일로 다시 참여하면 바꿀 수 있어요.",
  "<b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>핀은 넓은 지역을 보여 줘요</b>위치를 0.5도 단위(약 55km)로 반올림해요. 핀이 이웃 지역에 표시될 수도 있어요. 우편번호(또는 입력한 지역명)는 공개 지도에 나오지 않아요.",
  "@{handle} on {platform}": "{platform}의 @{handle}",
  "A large community forum for everyday questions, meal photos and progress stories.": "일상적인 질문, 식사 사진, 변화 이야기가 모이는 큰 커뮤니티 포럼이에요.",
@@ -13,7 +12,6 @@
  "All countries": "모든 국가",
  "Animal-based": "애니멀 베이스",
  "Animal-based: meat plus fruit and honey": "애니멀 베이스: 고기에 과일과 꿀 추가",
- "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "대략적인 핀, 국가, 주 또는 지역, 식단 목표, 참여 날짜는 누구나 볼 수 있어요. 표시 이름과 SNS 아이디는 선택 사항이에요. 도시는 직접 선택한 경우에만 보여 줘요. 이메일과 우편번호는 공개되지 않아요. 핀을 수정하려면 같은 이메일로 다시 참여하세요. 삭제를 원하면 참여할 때 쓴 주소로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>에 메일을 보내 주세요. 자세한 내용은 <a href=\"/privacy/\">개인정보 처리방침</a>에 있어요.",
  "Approximate location": "대략적인 위치",
  "Area": "지역",
  "Bad request.": "잘못된 요청이에요.",
@@ -209,5 +207,13 @@
  "states and regions": "주·지역",
  "{days} days until World Carnivore Month starts": "World Carnivore Month 시작까지 {days}일",
  "{n} people here": "이곳에 {n}명",
- "About": "소개"
+ "About": "소개",
+ "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email and the edit code you got when you joined. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "대략적인 핀, 국가, 주 또는 지역, 식단 목표, 참여 날짜는 누구나 볼 수 있어요. 표시 이름과 SNS 아이디는 선택 사항이에요. 도시는 직접 선택한 경우에만 보여 줘요. 이메일과 우편번호는 공개되지 않아요. 핀을 수정하려면 같은 이메일과 참여할 때 받은 수정 코드로 다시 참여하세요. 삭제를 원하면 참여할 때 쓴 주소로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>에 메일을 보내 주세요. 자세한 내용은 <a href=\"/privacy/\">개인정보 처리방침</a>에 있어요.",
+ "<b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>이메일은 공개되지 않아요</b>페이지에 절대 표시되지 않아요. 참여하면 수정 코드를 받아요. 나중에 핀을 바꾸려면 같은 이메일과 그 코드로 다시 참여하세요.",
+ "Already on the map? Change your pin": "이미 지도에 있나요? 핀 바꾸기",
+ "Edit code <small>(from when you first signed up)</small>": "수정 코드 <small>(처음 참여할 때 받은 코드)</small>",
+ "Your edit code": "내 수정 코드",
+ "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "안전한 곳에 저장해 두세요. 나중에 핀을 바꿀 때 이메일과 함께 필요하고, 다시 보여 드릴 수 없어요.",
+ "Your pin is updated, {name}.": "{name} 님, 핀이 수정됐어요.",
+ "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "이 이메일은 이미 지도에 있어요. 핀을 바꾸려면 참여할 때 받은 수정 코드를 입력하세요. 2026년 12월 15일 전에 참여했거나 코드를 잃어버렸다면 contact@livecarnivore.org로 메일을 보내 주세요."
 }

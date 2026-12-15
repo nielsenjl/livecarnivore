@@ -5,10 +5,17 @@
 //                        (email is never returned)
 // POST /api/carnivore  JSON {name,email,cc,zip,showCity,state,city,lat,lng,goal,social_platform,social_handle,consent,website,turnstile}
 //                       turnstile = Cloudflare Turnstile token, checked when the TURNSTILE_SECRET secret is set on the Worker
-//                        -> {ok, participant} ; same email again updates that person's entry
+//                        -> {ok, participant, editCode}  (new sign-up: editCode is shown to the person once)
+//                       Same email again changes that pin only with the right editCode in the body:
+//                        -> {ok, participant, updated:true}, otherwise 403 {error, needCode:true}.
+//                       Only a SHA-256 hash of the code is stored (column edit_hash). Pins from before
+//                       edit codes have none: those people email contact@livecarnivore.org for changes.
 //
-// To remove someone: in the Cloudflare dashboard, D1 > your database > Console:
-//   DELETE FROM cm_participants WHERE email = 'person@example.com';
+// In the Cloudflare dashboard, D1 > your database > Console:
+//   Find a pin:      SELECT id, name, social_handle, email FROM cm_participants WHERE name LIKE '%word%';
+//   Hide a pin:      UPDATE cm_participants SET hidden = 1 WHERE id = 123;   (off the map and list, not deleted)
+//   Show it again:   UPDATE cm_participants SET hidden = 0 WHERE id = 123;
+//   Remove someone:  DELETE FROM cm_participants WHERE email = 'person@example.com';
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -39,7 +46,7 @@ async function schema(db) {
       state TEXT, city TEXT, zip TEXT, lat REAL, lng REAL, goal TEXT, created TEXT, updated TEXT)`),
     db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)"),
   ]);
-  for (const col of ["social_platform TEXT", "social_handle TEXT", "show_city INTEGER NOT NULL DEFAULT 0"]) {
+  for (const col of ["social_platform TEXT", "social_handle TEXT", "show_city INTEGER NOT NULL DEFAULT 0", "edit_hash TEXT", "hidden INTEGER NOT NULL DEFAULT 0"]) {
     try { await db.prepare("ALTER TABLE cm_participants ADD COLUMN " + col).run(); } catch (e) {} // already there
   }
 }
@@ -177,6 +184,19 @@ async function human(env, token, request) {
   }
 }
 
+// Edit codes: 8 characters from an alphabet without look-alikes (no 0/O, 1/I/L), shown as XXXX-XXXX.
+const CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export function newEditCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const c = [...bytes].map((b) => CODE_ABC[b % CODE_ABC.length]).join("");
+  return c.slice(0, 4) + "-" + c.slice(4);
+}
+const normCode = (v) => String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+export async function editHash(email, code) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("cm-edit:" + email + ":" + normCode(code)));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function ipHash(request) {
   const ip = request.headers.get("cf-connecting-ip") || "0";
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("cm-salt-" + ip));
@@ -199,7 +219,7 @@ export async function onRequest({ request, env }) {
 
   if (request.method === "GET") {
     const { results } = await db.prepare(
-      "SELECT id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle FROM cm_participants ORDER BY id DESC LIMIT 20000"
+      "SELECT id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle FROM cm_participants WHERE hidden = 0 ORDER BY id DESC LIMIT 20000"
     ).all();
     return json({ count: results.length, participants: results.map(publicRow) });
   }
@@ -239,6 +259,19 @@ export async function onRequest({ request, env }) {
   const rc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(ip).first();
   if (rc && rc.n >= 5) return json({ error: "Too many sign-ups from this connection. Try again in an hour." }, 429);
 
+  // An email that's already on the map can only be changed with its edit code.
+  const existing = await db.prepare("SELECT id, edit_hash, hidden FROM cm_participants WHERE email = ?").bind(email).first();
+  let editCode = "";
+  if (existing) {
+    const ok = existing.edit_hash && normCode(b.editCode) && (await editHash(email, b.editCode)) === existing.edit_hash;
+    if (!ok) {
+      await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run(); // wrong guesses count toward the limit
+      return json({ needCode: true, error: "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org." }, 403);
+    }
+  } else {
+    editCode = newEditCode();
+  }
+
   let geo = await geocode(cc, zip, clean(b.country, 60));
   if (!geo) {
     const lat = num(b.lat), lng = num(b.lng);
@@ -257,14 +290,17 @@ export async function onRequest({ request, env }) {
   const ts = new Date().toISOString();
 
   const row = await db.prepare(
-    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,show_city,created,updated)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,show_city,created,updated,edit_hash)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(email) DO UPDATE SET name=excluded.name, cc=excluded.cc, country=excluded.country, state=excluded.state,
        city=excluded.city, zip=excluded.zip, lat=excluded.lat, lng=excluded.lng, goal=excluded.goal,
        social_platform=excluded.social_platform, social_handle=excluded.social_handle, show_city=excluded.show_city, updated=excluded.updated
-     RETURNING id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle`
-  ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, sp || null, sh || null, b.showCity === true ? 1 : 0, ts, ts).first();
+     RETURNING id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle,hidden`
+  ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, sp || null, sh || null, b.showCity === true ? 1 : 0, ts, ts,
+    editCode ? await editHash(email, editCode) : null).first();
   await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
 
-  return json({ ok: true, participant: publicRow(row) });
+  if (row.hidden) return json({ ok: true }); // hidden pins stay off the page
+  return existing ? json({ ok: true, participant: publicRow(row), updated: true })
+                  : json({ ok: true, participant: publicRow(row), editCode });
 }
