@@ -1,5 +1,6 @@
 // Live Carnivore shop: products from the Fourthwall store, shown on the page.
 //
+// Changes made in Fourthwall show here within 5 minutes (TTL). Bump CACHE_KEY to force a refresh on the next deploy.
 // GET /api/shop               -> {shop, products:[{id,name,url,price,compareAt,currency,soldOut,image}]}
 // GET /api/shop/img/<id>      -> that product's first photo, fetched and served by this Worker
 //
@@ -10,8 +11,9 @@
 
 export const SHOP_URL = "https://jthecarnivore-shop.fourthwall.com";
 const API = "https://storefront-api.fourthwall.com/v1/collections/all/products";
-const TTL = 30 * 60; // seconds to reuse the product list
+const TTL = 5 * 60; // seconds to reuse the product list (new products and prices show within 5 minutes)
 const MAX = 12;
+const CACHE_KEY = "https://livecarnivore.org/__cache/shop-products-v2";
 
 let memo = { at: 0, list: null }; // per-isolate copy; the Cache API below covers the rest
 
@@ -46,7 +48,7 @@ export function toItem(p) {
 
 async function load(env, ctx) {
   if (memo.list && Date.now() - memo.at < TTL * 1000) return memo.list;
-  const key = new Request("https://livecarnivore.org/__cache/shop-products-v1");
+  const key = new Request(CACHE_KEY);
   const cache = typeof caches !== "undefined" ? caches.default : null;
   if (cache) {
     const hit = await cache.match(key);
