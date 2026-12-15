@@ -222,5 +222,6 @@
  "Sending…": "보내는 중…",
  "That didn’t go through. Try again.": "전송하지 못했습니다. 다시 시도하세요.",
  "Too many requests from this connection. Try again in an hour.": "이 연결에서 요청이 너무 많습니다. 한 시간 뒤에 다시 시도하세요.",
- "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "이 이메일은 이미 지도에 있습니다. 핀을 바꾸려면 '수정 코드' 칸에 수정 코드를 입력하고 버튼을 다시 누르세요. 코드가 없나요? 그 칸 아래의 '새 코드 요청'을 누르세요."
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "이 이메일은 이미 지도에 있습니다. 핀을 바꾸려면 '수정 코드' 칸에 수정 코드를 입력하고 버튼을 다시 누르세요. 코드가 없나요? 그 칸 아래의 '새 코드 요청'을 누르세요.",
+ "Update my pin": "내 핀 업데이트"
 }

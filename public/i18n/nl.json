@@ -222,5 +222,6 @@
  "Sending…": "Versturen…",
  "That didn’t go through. Try again.": "Dat is niet gelukt. Probeer het opnieuw.",
  "Too many requests from this connection. Try again in an hour.": "Te veel aanvragen vanaf deze verbinding. Probeer het over een uur opnieuw.",
- "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Dit e-mailadres staat al op de kaart. Om je speld aan te passen, typ je je wijzigcode in het vak Wijzigcode en tik je opnieuw op de knop. Geen code? Tik onder dat vak op ‘Nieuwe code aanvragen’."
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Dit e-mailadres staat al op de kaart. Om je speld aan te passen, typ je je wijzigcode in het vak Wijzigcode en tik je opnieuw op de knop. Geen code? Tik onder dat vak op ‘Nieuwe code aanvragen’.",
+ "Update my pin": "Mijn speld bijwerken"
 }

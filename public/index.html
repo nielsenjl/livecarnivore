@@ -961,7 +961,8 @@ function lookup(){
 $('f-zip').addEventListener('change',lookup);
 $('f-zip').addEventListener('blur',lookup);
 $('f-cc').addEventListener('change',function(){if($('f-zip').value.trim())lookup();});
-$('show-code').addEventListener('click',function(){$('code-field').hidden=false;this.hidden=true;$('f-code').focus();});
+function btnLabel(){return $('code-field').hidden?T('Put me on the map'):T('Update my pin');}
+$('show-code').addEventListener('click',function(){$('code-field').hidden=false;this.hidden=true;$('f-submit').textContent=btnLabel();$('f-code').focus();});
 $('req-code').addEventListener('click',function(){
   var b=this,m=$('req-msg'),email=$('f-email').value.trim();
   function show(t,bad){m.textContent=t;m.style.color=bad?'var(--blood)':'';}
@@ -1016,7 +1017,7 @@ $('form').addEventListener('submit',function(e){
     setTimeout(function(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);},reduce?0:900);
   })
   .catch(function(e2){err(e2.message||'Your sign-up didn’t go through. Check your connection and try again.');})
-  .then(function(){btn.disabled=false;btn.textContent=T('Put me on the map');tsReset();});
+  .then(function(){btn.disabled=false;btn.textContent=btnLabel();tsReset();});
 });
 
 /* ---------- sponsors ---------- */
