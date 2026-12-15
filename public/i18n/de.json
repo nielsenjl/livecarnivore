@@ -216,5 +216,11 @@
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Bewahre ihn gut auf. Du brauchst ihn zusammen mit deiner E-Mail, um deine Markierung später zu ändern, und wir können ihn nicht noch einmal anzeigen.",
  "Your pin is updated, {name}.": "Deine Markierung ist aktualisiert, {name}.",
  "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Diese E-Mail ist schon auf der Karte. Um deine Markierung zu ändern, gib den Änderungscode von deiner Anmeldung ein. Vor dem 15. Dezember 2026 angemeldet oder Code verloren? Schreib an contact@livecarnivore.org.",
- "Need an edit code? Email <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> from the address you signed up with.": "Du brauchst einen Änderungscode? Schreib an <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> von der Adresse, mit der du dich angemeldet hast."
+ "Enter the email you signed up with above, then press Request a new code.": "Gib oben die E-Mail ein, mit der du dich angemeldet hast, und tippe dann auf Neuen Code anfordern.",
+ "Lost your code, or signed up before December 15, 2026?": "Code verloren oder vor dem 15. Dezember 2026 angemeldet?",
+ "Request a new code": "Neuen Code anfordern",
+ "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Anfrage gesendet. Wenn diese E-Mail auf der Karte ist, schicken wir dir meist innerhalb eines Tages einen neuen Code von contact@livecarnivore.org.",
+ "Sending…": "Wird gesendet…",
+ "That didn’t go through. Try again.": "Das hat nicht geklappt. Versuch es noch einmal.",
+ "Too many requests from this connection. Try again in an hour.": "Zu viele Anfragen von dieser Verbindung. Versuch es in einer Stunde noch einmal."
 }

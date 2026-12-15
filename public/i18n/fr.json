@@ -216,5 +216,11 @@
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Gardez-le en lieu sûr. Il vous faudra, avec votre e-mail, pour modifier votre épingle plus tard, et nous ne pouvons pas l’afficher à nouveau.",
  "Your pin is updated, {name}.": "Votre épingle est à jour, {name}.",
  "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Cet e-mail est déjà sur la carte. Pour modifier votre épingle, saisissez le code de modification reçu à votre inscription. Inscrit avant le 15 décembre 2026, ou code perdu ? Écrivez à contact@livecarnivore.org.",
- "Need an edit code? Email <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> from the address you signed up with.": "Besoin d’un code de modification ? Écrivez à <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> depuis l’adresse utilisée pour votre inscription."
+ "Enter the email you signed up with above, then press Request a new code.": "Saisissez ci-dessus l’e-mail utilisé à l’inscription, puis appuyez sur Demander un nouveau code.",
+ "Lost your code, or signed up before December 15, 2026?": "Code perdu, ou inscrit avant le 15 décembre 2026 ?",
+ "Request a new code": "Demander un nouveau code",
+ "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Demande envoyée. Si cet e-mail figure sur la carte, nous y enverrons un nouveau code depuis contact@livecarnivore.org, en général sous un jour.",
+ "Sending…": "Envoi…",
+ "That didn’t go through. Try again.": "L’envoi a échoué. Réessayez.",
+ "Too many requests from this connection. Try again in an hour.": "Trop de demandes depuis cette connexion. Réessayez dans une heure."
 }
