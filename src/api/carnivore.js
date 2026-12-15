@@ -264,20 +264,21 @@ export function codeEmail(code) {
 async function sendCode(db, env, ctx, id, email) {
   const code = newEditCode();
   const { subject, text } = codeEmail(code);
-  let ok = false;
+  let ok = false, why = "no answer";
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      // Resend refuses requests without a User-Agent (403), and Workers fetch sends none by default.
+      headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json", "user-agent": "livecarnivore.org/1.0" },
       body: JSON.stringify({ from: FROM, to: [email], reply_to: "contact@livecarnivore.org", subject, text }),
     });
-    ok = r.ok;
+    ok = r.ok; why = "HTTP " + r.status;
   } catch (e) {}
   if (ok) {
     await db.prepare("UPDATE cm_participants SET edit_hash = ? WHERE id = ?").bind(await editHash(email, code), id).run();
     notify(env, ctx, `📧 **New edit code emailed** for pin #${id}.`);
   } else {
-    notify(env, ctx, alertText("request", { id, reason: "asked for a new code; the automatic email failed" }, email));
+    notify(env, ctx, alertText("request", { id, reason: `asked for a new code; the automatic email failed, ${why}` }, email));
   }
 }
 async function requestCode(db, env, ctx, request, b) {
