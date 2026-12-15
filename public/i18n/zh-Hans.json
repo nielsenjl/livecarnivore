@@ -215,12 +215,12 @@
  "Your edit code": "你的修改码",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "请妥善保存。以后修改定位标记时需要它和你的邮箱，我们无法再次显示。",
  "Your pin is updated, {name}.": "{name}，你的定位标记已更新。",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "这个邮箱已经在地图上了。要修改定位标记，请输入报名时获得的修改码。在 2026 年 12 月 15 日前报名或丢失了修改码？请发邮件至 contact@livecarnivore.org。",
  "Enter the email you signed up with above, then press Request a new code.": "请在上方输入你报名时用的邮箱，然后点击“申请新代码”。",
  "Lost your code, or signed up before December 15, 2026?": "代码丢了，或在 2026 年 12 月 15 日之前报名？",
  "Request a new code": "申请新代码",
  "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "申请已发送。如果该邮箱在地图上，我们通常会在一天内从 contact@livecarnivore.org 向它发送新代码。",
  "Sending…": "正在发送…",
  "That didn’t go through. Try again.": "没有发送成功，请重试。",
- "Too many requests from this connection. Try again in an hour.": "来自此连接的申请太多，请一小时后再试。"
+ "Too many requests from this connection. Try again in an hour.": "来自此连接的申请太多，请一小时后再试。",
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "这个邮箱已经在地图上了。要修改定位标记，请在“修改码”框中输入你的修改码，然后再次点击按钮。没有修改码？点击该框下方的“申请新代码”。"
 }

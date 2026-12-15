@@ -215,12 +215,12 @@
  "Your edit code": "Il tuo codice di modifica",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Conservalo in un posto sicuro. Ti servirà insieme alla tua email per cambiare il segnaposto in seguito, e non possiamo mostrarlo di nuovo.",
  "Your pin is updated, {name}.": "Il tuo segnaposto è aggiornato, {name}.",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Questa email è già sulla mappa. Per cambiare il segnaposto, inserisci il codice di modifica ricevuto all’iscrizione. Iscritto prima del 15 dicembre 2026 o hai perso il codice? Scrivi a contact@livecarnivore.org.",
  "Enter the email you signed up with above, then press Request a new code.": "Inserisci sopra l’email con cui ti sei iscritto, poi premi Richiedi un nuovo codice.",
  "Lost your code, or signed up before December 15, 2026?": "Hai perso il codice o ti sei iscritto prima del 15 dicembre 2026?",
  "Request a new code": "Richiedi un nuovo codice",
  "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Richiesta inviata. Se quell’email è sulla mappa, ti invieremo un nuovo codice da contact@livecarnivore.org, di solito entro un giorno.",
  "Sending…": "Invio…",
  "That didn’t go through. Try again.": "Non è andato a buon fine. Riprova.",
- "Too many requests from this connection. Try again in an hour.": "Troppe richieste da questa connessione. Riprova tra un’ora."
+ "Too many requests from this connection. Try again in an hour.": "Troppe richieste da questa connessione. Riprova tra un’ora.",
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Questa email è già sulla mappa. Per modificare il tuo segnaposto, scrivi il codice di modifica nella casella Codice di modifica e premi di nuovo il pulsante. Niente codice? Premi «Richiedi un nuovo codice» sotto quella casella."
 }

@@ -215,12 +215,12 @@
  "Your edit code": "Twój kod edycji",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Zachowaj go w bezpiecznym miejscu. Będzie potrzebny razem z e-mailem, aby później zmienić pinezkę, i nie możemy pokazać go ponownie.",
  "Your pin is updated, {name}.": "Twoja pinezka jest zaktualizowana, {name}.",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Ten e-mail jest już na mapie. Aby zmienić pinezkę, wpisz kod edycji otrzymany przy zapisie. Zapisałeś się przed 15 grudnia 2026 r. lub zgubiłeś kod? Napisz na contact@livecarnivore.org.",
  "Enter the email you signed up with above, then press Request a new code.": "Wpisz powyżej e-mail, którym się zapisałeś, a potem naciśnij Poproś o nowy kod.",
  "Lost your code, or signed up before December 15, 2026?": "Zgubiłeś kod albo zapisałeś się przed 15 grudnia 2026?",
  "Request a new code": "Poproś o nowy kod",
  "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Prośba wysłana. Jeśli ten e-mail jest na mapie, wyślemy na niego nowy kod z contact@livecarnivore.org, zwykle w ciągu dnia.",
  "Sending…": "Wysyłanie…",
  "That didn’t go through. Try again.": "Nie udało się. Spróbuj ponownie.",
- "Too many requests from this connection. Try again in an hour.": "Zbyt wiele próśb z tego połączenia. Spróbuj ponownie za godzinę."
+ "Too many requests from this connection. Try again in an hour.": "Zbyt wiele próśb z tego połączenia. Spróbuj ponownie za godzinę.",
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Ten e-mail jest już na mapie. Aby zmienić pinezkę, wpisz kod edycji w polu Kod edycji i ponownie naciśnij przycisk. Nie masz kodu? Naciśnij „Poproś o nowy kod” pod tym polem."
 }
