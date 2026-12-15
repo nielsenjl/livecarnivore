@@ -227,7 +227,8 @@ const md = (v) => String(v == null ? "" : v).replace(/[\\*_~`|>#\[\]()@<:]/g, "\
 export function alertText(kind, p, email) {
   if (kind === "code") {
     return `🔑 **Edit code needed** for \`${email}\` (pin #${p.id}, ${p.reason}).\n` +
-      `Only send the code TO that address. Make it with: \`node tools/edit-code.mjs ${email}\``;
+      `📋 Paste to Claude:\n\`\`\`\nMake a Live Carnivore edit code for ${email} (pin #${p.id}) and give me the steps and the reply to send.\n\`\`\`\n` +
+      `Only send the code TO that address.`;
   }
   const r = publicRow(p);
   const where = [r.city, r.state].filter(Boolean).join(", ");
