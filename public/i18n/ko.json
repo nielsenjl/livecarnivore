@@ -223,5 +223,9 @@
  "That didn’t go through. Try again.": "전송하지 못했습니다. 다시 시도하세요.",
  "Too many requests from this connection. Try again in an hour.": "이 연결에서 요청이 너무 많습니다. 한 시간 뒤에 다시 시도하세요.",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "이 이메일은 이미 지도에 있습니다. 핀을 바꾸려면 '수정 코드' 칸에 수정 코드를 입력하고 버튼을 다시 누르세요. 코드가 없나요? 그 칸 아래의 '새 코드 요청'을 누르세요.",
- "Save my changes": "변경 사항 저장"
+ "Save my changes": "변경 사항 저장",
+ "Already carnivore": "이미 카니보어",
+ "Already carnivore: here to support and encourage others": "이미 카니보어: 다른 사람을 응원하고 격려하려고",
+ "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "이미 카니보어인가요? 함께 참여해서 '어떻게 할 건가요?'에서 '이미 카니보어'를 고르세요. 여러분의 핀이 막 시작한 사람들에게 가까이에 응원이 있다는 걸 보여 줍니다.",
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "이미 카니보어인가요? 지도에 핀을 꽂아 주세요. 막 시작한 사람들이 가까이에서 이미 실천하는 사람을 볼 수 있어요."
 }

@@ -24,7 +24,7 @@ const json = (body, status = 200) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
-const GOALS = ["strict", "lion", "ketovore", "animal", "curious"];
+const GOALS = ["strict", "lion", "ketovore", "animal", "already", "curious"];
 const SOCIAL = ["instagram", "x", "facebook", "tiktok", "youtube", "threads"];
 // Accepts "@name", "name" or a pasted profile link; keeps only the handle.
 function handle(v) {
@@ -223,7 +223,7 @@ const publicRow = (r) => ({
 // outage never slows or breaks a sign-up. Sign-up alerts carry only what the public map shows; the
 // "code needed" alert also carries the email so Jason knows where to send the code (Privacy Policy says so).
 const PLATFORM_LABEL = { instagram: "Instagram", x: "X", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads" };
-const GOAL_LABEL = { strict: "Strict carnivore", lion: "Lion diet", ketovore: "Ketovore", animal: "Animal-based", curious: "Just curious" };
+const GOAL_LABEL = { strict: "Strict carnivore", lion: "Lion diet", ketovore: "Ketovore", animal: "Animal-based", already: "Already carnivore", curious: "Just curious" };
 const md = (v) => String(v == null ? "" : v).replace(/[\\*_~`|>#\[\]()@<:]/g, "\\$&").slice(0, 80);
 export function alertText(kind, p, email) {
   if (kind === "code" || kind === "request") {
