@@ -223,5 +223,5 @@
  "That didn’t go through. Try again.": "Das hat nicht geklappt. Versuch es noch einmal.",
  "Too many requests from this connection. Try again in an hour.": "Zu viele Anfragen von dieser Verbindung. Versuch es in einer Stunde noch einmal.",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Diese E-Mail ist schon auf der Karte. Um deine Markierung zu ändern, gib deinen Änderungscode in das Feld Änderungscode ein und tippe noch einmal auf den Button. Kein Code? Tippe unter dem Feld auf „Neuen Code anfordern“.",
- "Update my pin": "Meine Markierung aktualisieren"
+ "Save my changes": "Meine Änderungen speichern"
 }

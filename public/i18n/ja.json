@@ -223,5 +223,5 @@
  "That didn’t go through. Try again.": "送信できませんでした。もう一度お試しください。",
  "Too many requests from this connection. Try again in an hour.": "この接続からの申請が多すぎます。1時間後にもう一度お試しください。",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "このメールアドレスはすでに地図に登録されています。ピンを変更するには、「編集コード」欄に編集コードを入力して、もう一度ボタンを押してください。コードがない場合は、その欄の下の「新しいコードを申請」を押してください。",
- "Update my pin": "ピンを更新"
+ "Save my changes": "変更を保存"
 }
