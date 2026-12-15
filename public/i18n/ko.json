@@ -1,7 +1,6 @@
 {
  "31 days.<span>Just meat.</span>": "31일.<span>고기만.</span>",
  "90-day challenge": "90일 챌린지",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">개인정보 처리방침</a> · <a href=\"/terms/\">이용약관</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>이름은 선택 사항이에요</b>이름이나 별명을 쓰거나, 비워 두면 '익명의 카니보어'로 표시돼요.",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>광고도 추적도 없어요</b>여러분의 정보를 팔거나 공유하지 않아요. <a href=\"/privacy/\">개인정보 처리방침 보기</a>.",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>다음 중 하나라도 해당되면 먼저 의사와 상담하세요.</b> 당뇨병이나 혈압약을 먹고 있다: 탄수화물을 줄이면 혈당과 혈압이 빠르게 떨어질 수 있어 처음 며칠 안에 의사가 약 용량을 조정해야 할 수도 있어요. 처방받은 약을 임의로 끊거나 바꾸지 마세요. 임신 중이거나 모유 수유 중이다, 심장 질환·신장 질환·통풍·담낭 질환이 있다, 섭식 장애를 겪은 적이 있다, 만 18세 미만이다.",
@@ -228,6 +227,12 @@
  "Already carnivore: here to support and encourage others": "이미 카니보어: 다른 사람을 응원하고 격려하려고",
  "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "이미 카니보어인가요? 함께 참여해서 '어떻게 할 건가요?'에서 '이미 카니보어'를 고르세요. 여러분의 핀이 막 시작한 사람들에게 가까이에 응원이 있다는 걸 보여 줍니다.",
  "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "이미 카니보어인가요? 지도에 핀을 꽂아 주세요. 막 시작한 사람들이 가까이에서 이미 실천하는 사람을 볼 수 있어요.",
+ "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discord community</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discord 커뮤니티</a> · <a href=\"/privacy/\">개인정보 처리방침</a> · <a href=\"/terms/\">이용약관</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Discord account needed. 16 and older. Joining is separate from the map, and nothing you entered here is shared with it.": "Discord 계정이 필요합니다. 16세 이상. 참여는 지도와 별개이며, 여기서 입력한 내용은 공유되지 않습니다.",
+ "Join on Discord": "Discord에서 참여하기",
+ "Join the Live Carnivore Community": "Live Carnivore 커뮤니티에 함께하세요",
+ "New": "새로운",
+ "We just opened a free Discord community, so it's brand new and still small. Come be one of the first: ask questions, share your wins and meals, and check in with others during January.": "무료 Discord 커뮤니티를 막 열어서 아직 새롭고 작습니다. 첫 멤버가 되어 주세요. 질문하고, 성과와 식사를 나누고, 1월에는 서로 근황을 나눠요.",
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "X의 BBQ 커뮤니티가 1년 동안 훈연하고 구운 요리를 모은 것으로, 각 요리는 만든 사람의 게시물로 연결됩니다. Brisket Bowl, Rib Off, Chili Bowl 쿡오프도 있어요. 모든 요리가 카니보어는 아니니 고기 요리만 골라 보세요. Erinn이 공유했습니다.",
  "Erinn on X": "X의 Erinn",
  "View the recap": "요약 보기"

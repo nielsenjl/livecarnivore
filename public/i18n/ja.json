@@ -1,7 +1,6 @@
 {
  "31 days.<span>Just meat.</span>": "31日間。<span>肉だけ。</span>",
  "90-day challenge": "90日チャレンジ",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名前は任意です</b>名前やニックネームを入力するか、空欄のままにすると「匿名のカーニボア」と表示されます。",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告も追跡もなし</b>あなたの情報を販売したり共有したりすることは一切ありません。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>次のどれかに当てはまる場合は、先に医師に相談してください。</b> 糖尿病や血圧の薬を飲んでいる：炭水化物を減らすと血糖値や血圧が急に下がることがあり、最初の数日で医師が薬の量を調整する必要があるかもしれません。処方された薬を自己判断でやめたり変えたりしないでください。妊娠中・授乳中である、心臓病・腎臓病・痛風・胆のうの病気がある、摂食障害の経験がある、18歳未満である。",
@@ -228,6 +227,12 @@
  "Already carnivore: here to support and encourage others": "すでにカーニボア：ほかの人を応援して励ますため",
  "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "すでにカーニボアの方もぜひ参加して、「どのスタイルで取り組みますか？」で「すでにカーニボア」を選んでください。あなたのピンが、近くに仲間がいることを始めたばかりの人に伝えます。",
  "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "すでにカーニボアの方も、地図にピンを立ててください。始めたばかりの人が、近くで実践している人を見つけられます。",
+ "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discord community</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"https://discord.gg/5UFcYSJFAr\" target=\"_blank\" rel=\"noopener\">Discordコミュニティ</a> · <a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Discord account needed. 16 and older. Joining is separate from the map, and nothing you entered here is shared with it.": "Discordアカウントが必要です。16歳以上が対象です。参加は地図とは別で、ここで入力した内容は共有されません。",
+ "Join on Discord": "Discordで参加",
+ "Join the Live Carnivore Community": "Live Carnivoreコミュニティに参加しよう",
+ "New": "新着",
+ "We just opened a free Discord community, so it's brand new and still small. Come be one of the first: ask questions, share your wins and meals, and check in with others during January.": "無料のDiscordコミュニティを始めたばかりで、まだ小さなコミュニティです。最初のメンバーになりませんか。質問したり、成果や食事をシェアしたり、1月はみんなで報告し合いましょう。",
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "XのBBQコミュニティによる1年分の燻製・グリル料理を、それぞれ作った人の投稿へのリンク付きでまとめたもの。Brisket Bowl、Rib Off、Chili Bowlの料理大会も載っています。すべてがカーニボア向けではないので、肉料理を選んでください。Erinnさんが共有。",
  "Erinn on X": "XのErinnさん",
  "View the recap": "まとめを見る"
