@@ -713,6 +713,9 @@ $('ledger').addEventListener('click',pick);
 $('ledger').addEventListener('keydown',function(e){if(e.key==='Enter')pick(e);});
 
 /* ---------- map ---------- */
+// Pins are rounded to half a degree, so people in one area share a spot: zoom stops at city level and
+// clusters stay on at every zoom, so a shared spot is a numbered circle that opens a list, never stacked pins.
+var MAXZ=12;
 var map,mapReady=false,popup,spinning=!reduce,HOME={center:[-40,28],zoom:window.innerWidth>980?1.9:window.innerWidth<600?0.9:1.4};
 var C={paper:'#E6D5BC',deep:'#D4BC98',water:'#B9A58A',ink:'#2A1D17',soft:'#5A4636',blood:'#7A1F1A',fat:'#F3E9DC',road:'#CBB18D'};
 function tint(){
@@ -773,14 +776,14 @@ function showInList(p){
 }
 function initMap(){
   if(!window.maplibregl)return mapUnavailable('offline');
-  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:HOME.center,zoom:HOME.zoom,attributionControl:{compact:true},maxPitch:0,dragRotate:false,touchPitch:false,cooperativeGestures:window.matchMedia('(pointer: coarse)').matches?true:false});
+  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:HOME.center,zoom:HOME.zoom,maxZoom:MAXZ,attributionControl:{compact:true},maxPitch:0,dragRotate:false,touchPitch:false,cooperativeGestures:window.matchMedia('(pointer: coarse)').matches?true:false});
   if(!window.matchMedia('(pointer: coarse)').matches)map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
   map.on('webglcontextlost',function(){mapUnavailable();});
   map.on('style.load',function(){
     try{map.setProjection({type:'globe'});}catch(e){}
     try{map.setSky({'sky-color':'#E6D5BC','horizon-color':'#D4BC98','fog-color':'#E6D5BC','atmosphere-blend':['interpolate',['linear'],['zoom'],0,0.8,5,0.4,7,0]});}catch(e){}
     tint();
-    map.addSource('people',{type:'geojson',data:geo(),cluster:true,clusterMaxZoom:12,clusterRadius:42});
+    map.addSource('people',{type:'geojson',data:geo(),cluster:true,clusterMaxZoom:MAXZ,clusterRadius:42});
     map.addLayer({id:'clusters',type:'circle',source:'people',filter:['has','point_count'],paint:{
       'circle-color':C.blood,'circle-opacity':.92,'circle-stroke-color':C.fat,'circle-stroke-width':2.5,
       'circle-radius':['step',['get','point_count'],15,10,20,50,27,200,34]}});
@@ -792,14 +795,17 @@ function initMap(){
   });
   map.on('click','clusters',function(e){
     var f=e.features[0],src=map.getSource('people'),id=f.properties.cluster_id;spinning=false;
-    if(map.getZoom()>=11){
-      Promise.resolve(src.getClusterLeaves(id,100,0)).then(function(leaves){
+    function list(){
+      Promise.resolve(src.getClusterLeaves(id,1000,0)).then(function(leaves){
         var ps=leaves.map(function(l){return byId(l.properties.id);}).filter(Boolean);
-        showPop(f.geometry.coordinates,'<div class="pop-name">'+T('{n} people here',{n:ps.length})+'</div><ul class="pop-list">'+ps.map(function(p){return '<li><b>'+esc(p.name)+'</b><br><span class="pop-where">'+esc(place(p))+'</span></li>';}).join('')+'</ul>');
+        showPop(f.geometry.coordinates,'<div class="pop-name">'+T('{n} people here',{n:ps.length})+'</div><ul class="pop-list">'+ps.map(function(p){return '<li><b>'+esc(p.name)+'</b>'+(social(p)?' '+social(p):'')+'<br><span class="pop-where">'+esc(place(p))+'</span></li>';}).join('')+'</ul>');
       });
-      return;
     }
-    Promise.resolve(src.getClusterExpansionZoom(id)).then(function(z){map.easeTo({center:f.geometry.coordinates,zoom:Math.min(z,13),duration:reduce?0:700});});
+    // Everyone at one spot (or already zoomed all the way in): show the list instead of zooming.
+    Promise.resolve(src.getClusterExpansionZoom(id)).then(function(z){
+      if(z>MAXZ||map.getZoom()>=MAXZ-0.5)return list();
+      map.easeTo({center:f.geometry.coordinates,zoom:z,duration:reduce?0:700});
+    });
   });
   map.on('click','pins',function(e){var p=byId(e.features[0].properties.id);if(p)showPop(e.features[0].geometry.coordinates,card(p));});
   ['clusters','pins'].forEach(function(l){map.on('mouseenter',l,function(){map.getCanvas().style.cursor='pointer';});map.on('mouseleave',l,function(){map.getCanvas().style.cursor='';});});
