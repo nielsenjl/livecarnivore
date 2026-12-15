@@ -218,7 +218,33 @@ const publicRow = (r) => ({
   social: r.social_platform && r.social_handle ? { platform: r.social_platform, handle: r.social_handle } : null,
 });
 
-export async function onRequest({ request, env }) {
+// Discord alerts (Worker secret DISCORD_WEBHOOK; unset = no alerts). Sent in the background, so a Discord
+// outage never slows or breaks a sign-up. Sign-up alerts carry only what the public map shows; the
+// "code needed" alert also carries the email so Jason knows where to send the code (Privacy Policy says so).
+const PLATFORM_LABEL = { instagram: "Instagram", x: "X", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads" };
+const GOAL_LABEL = { strict: "Strict carnivore", lion: "Lion diet", ketovore: "Ketovore", animal: "Animal-based", curious: "Just curious" };
+const md = (v) => String(v == null ? "" : v).replace(/[\\*_~`|>#\[\]()@<:]/g, "\\$&").slice(0, 80);
+export function alertText(kind, p, email) {
+  if (kind === "code") {
+    return `🔑 **Edit code needed** for \`${email}\` (pin #${p.id}, ${p.reason}).\n` +
+      `Only send the code TO that address. Make it with: \`node tools/edit-code.mjs ${email}\``;
+  }
+  const r = publicRow(p);
+  const where = [r.city, r.state].filter(Boolean).join(", ");
+  const social = r.social ? ` · @${md(r.social.handle)} on ${PLATFORM_LABEL[r.social.platform] || md(r.social.platform)}` : "";
+  return `${kind === "update" ? "✏️ **Pin updated:**" : "🥩 **New pin:**"} ${md(r.name)} · ${md([where, r.country].filter(Boolean).join(", "))}` +
+    ` · ${GOAL_LABEL[r.goal] || r.goal}${social}`;
+}
+function notify(env, ctx, content) {
+  if (!env.DISCORD_WEBHOOK) return;
+  const send = fetch(env.DISCORD_WEBHOOK, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
+  }).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(send);
+}
+
+export async function onRequest({ request, env, ctx }) {
   if (!env.DB) return json({ error: "not configured" }, 503);
   const db = env.DB;
   await schema(db);
@@ -272,6 +298,7 @@ export async function onRequest({ request, env }) {
     const ok = existing.edit_hash && normCode(b.editCode) && (await editHash(email, b.editCode)) === existing.edit_hash;
     if (!ok) {
       await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run(); // wrong guesses count toward the limit
+      notify(env, ctx, alertText("code", { id: existing.id, reason: !existing.edit_hash ? "signed up before edit codes" : normCode(b.editCode) ? "wrong code entered" : "no code entered" }, email));
       return json({ needCode: true, error: "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org." }, 403);
     }
   } else {
@@ -306,7 +333,8 @@ export async function onRequest({ request, env }) {
     editCode ? await editHash(email, editCode) : null).first();
   await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
 
-  if (row.hidden) return json({ ok: true }); // hidden pins stay off the page
+  if (row.hidden) return json({ ok: true }); // hidden pins stay off the page (and out of alerts)
+  notify(env, ctx, alertText(existing ? "update" : "new", row));
   return existing ? json({ ok: true, participant: publicRow(row), updated: true })
                   : json({ ok: true, participant: publicRow(row), editCode });
 }
