@@ -8,6 +8,7 @@
 //                        -> {ok, participant, editCode}  (new sign-up: editCode is shown to the person once)
 //                       Same email again changes that pin only with the right editCode in the body:
 //                        -> {ok, participant, updated:true}, otherwise 403 {error, needCode:true}.
+// POST /api/carnivore  JSON {action:"requestCode", email, turnstile} -> {ok, requested:true, message} (same answer for any email)
 //                       Only a SHA-256 hash of the code is stored (column edit_hash). Pins from before
 //                       edit codes have none: those people email contact@livecarnivore.org for changes.
 //
@@ -225,8 +226,8 @@ const PLATFORM_LABEL = { instagram: "Instagram", x: "X", facebook: "Facebook", t
 const GOAL_LABEL = { strict: "Strict carnivore", lion: "Lion diet", ketovore: "Ketovore", animal: "Animal-based", curious: "Just curious" };
 const md = (v) => String(v == null ? "" : v).replace(/[\\*_~`|>#\[\]()@<:]/g, "\\$&").slice(0, 80);
 export function alertText(kind, p, email) {
-  if (kind === "code") {
-    return `🔑 **Edit code needed** for \`${email}\` (pin #${p.id}, ${p.reason}).\n` +
+  if (kind === "code" || kind === "request") {
+    return `${kind === "request" ? "🔁 **New edit code requested**" : "🔑 **Edit code needed**"} for \`${email}\` (pin #${p.id}, ${p.reason}).\n` +
       `📋 Paste to Claude:\n\`\`\`\nMake a Live Carnivore edit code for ${email} (pin #${p.id}) and give me the steps and the reply to send.\n\`\`\`\n` +
       `Only send the code TO that address.`;
   }
@@ -243,6 +244,24 @@ function notify(env, ctx, content) {
     body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
   }).catch(() => {});
   if (ctx && ctx.waitUntil) ctx.waitUntil(send);
+}
+
+// "Request a new code" button: alerts Jason (Discord) so he can email a new code to that address.
+// The answer is the same whether or not the email is on the map, so it can't be used to look people up.
+const REQUESTED = "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.";
+async function requestCode(db, env, ctx, request, b) {
+  const email = clean(b.email, 120).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter a valid email." }, 400);
+  if (!(await human(env, b.turnstile, request)))
+    return json({ error: "We couldn't confirm you're human. Wait for the check above the button to finish, then try again." }, 403);
+  const ip = await ipHash(request);
+  await purgeRateLimit(db);
+  const rc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(ip).first();
+  if (rc && rc.n >= 5) return json({ error: "Too many requests from this connection. Try again in an hour." }, 429);
+  await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, Date.now()).run();
+  const row = await db.prepare("SELECT id, hidden FROM cm_participants WHERE email = ?").bind(email).first();
+  if (row && !row.hidden) notify(env, ctx, alertText("request", { id: row.id, reason: "asked for a new code" }, email));
+  return json({ ok: true, requested: true, message: REQUESTED });
 }
 
 export async function onRequest({ request, env, ctx }) {
@@ -262,6 +281,7 @@ export async function onRequest({ request, env, ctx }) {
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "Bad request." }, 400); }
   if (b.website) return json({ ok: true }); // honeypot: bots fill hidden fields
+  if (b.action === "requestCode") return requestCode(db, env, ctx, request, b);
 
   const email = clean(b.email, 120).toLowerCase();
   const cc = clean(b.cc, 2).toUpperCase();
@@ -300,7 +320,7 @@ export async function onRequest({ request, env, ctx }) {
     if (!ok) {
       await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run(); // wrong guesses count toward the limit
       notify(env, ctx, alertText("code", { id: existing.id, reason: !existing.edit_hash ? "signed up before edit codes" : normCode(b.editCode) ? "wrong code entered" : "no code entered" }, email));
-      return json({ needCode: true, error: "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org." }, 403);
+      return json({ needCode: true, error: "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box." }, 403);
     }
   } else {
     editCode = newEditCode();

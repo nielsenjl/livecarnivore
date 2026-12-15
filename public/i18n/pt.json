@@ -215,6 +215,13 @@
  "Your edit code": "Seu código de edição",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Guarde-o em um lugar seguro. Você vai precisar dele com seu e-mail para alterar seu marcador depois, e não podemos mostrá-lo de novo.",
  "Your pin is updated, {name}.": "Seu marcador foi atualizado, {name}.",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Este e-mail já está no mapa. Para alterar seu marcador, digite o código de edição que você recebeu ao se inscrever. Inscreveu-se antes de 15 de dezembro de 2026 ou perdeu o código? Escreva para contact@livecarnivore.org.",
- "Need an edit code? Email <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> from the address you signed up with.": "Precisa de um código de edição? Escreva para <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> a partir do endereço com que você se inscreveu."
+ "Enter the email you signed up with above, then press Request a new code.": "Digite acima o e-mail com que se inscreveu e toque em Pedir um novo código.",
+ "Lost your code, or signed up before December 15, 2026?": "Perdeu o código ou se inscreveu antes de 15 de dezembro de 2026?",
+ "Request a new code": "Pedir um novo código",
+ "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Pedido enviado. Se esse e-mail estiver no mapa, enviaremos um novo código a partir de contact@livecarnivore.org, normalmente em até um dia.",
+ "Sending…": "Enviando…",
+ "That didn’t go through. Try again.": "Não deu certo. Tente de novo.",
+ "Too many requests from this connection. Try again in an hour.": "Pedidos demais desta conexão. Tente de novo em uma hora.",
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Este e-mail já está no mapa. Para alterar seu marcador, digite seu código de edição na caixa Código de edição e toque no botão de novo. Sem código? Toque em “Pedir um novo código” abaixo dessa caixa.",
+ "Save my changes": "Salvar minhas alterações"
 }

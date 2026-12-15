@@ -215,6 +215,13 @@
  "Your edit code": "Je wijzigcode",
  "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "Bewaar hem goed. Je hebt hem samen met je e-mailadres nodig om je speld later aan te passen, en we kunnen hem niet opnieuw tonen.",
  "Your pin is updated, {name}.": "Je speld is bijgewerkt, {name}.",
- "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "Dit e-mailadres staat al op de kaart. Vul de wijzigcode van je aanmelding in om je speld aan te passen. Aangemeld vóór 15 december 2026 of code kwijt? Mail naar contact@livecarnivore.org.",
- "Need an edit code? Email <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> from the address you signed up with.": "Een wijzigcode nodig? Mail naar <a href=\"mailto:contact@livecarnivore.org?subject=Edit%20code%20for%20my%20pin\">contact@livecarnivore.org</a> vanaf het adres waarmee je je hebt aangemeld."
+ "Enter the email you signed up with above, then press Request a new code.": "Vul hierboven het e-mailadres in waarmee je je hebt aangemeld en tik op Nieuwe code aanvragen.",
+ "Lost your code, or signed up before December 15, 2026?": "Code kwijt, of aangemeld vóór 15 december 2026?",
+ "Request a new code": "Nieuwe code aanvragen",
+ "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Aanvraag verstuurd. Als dat e-mailadres op de kaart staat, mailen we er meestal binnen een dag een nieuwe code naartoe vanaf contact@livecarnivore.org.",
+ "Sending…": "Versturen…",
+ "That didn’t go through. Try again.": "Dat is niet gelukt. Probeer het opnieuw.",
+ "Too many requests from this connection. Try again in an hour.": "Te veel aanvragen vanaf deze verbinding. Probeer het over een uur opnieuw.",
+ "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Dit e-mailadres staat al op de kaart. Om je speld aan te passen, typ je je wijzigcode in het vak Wijzigcode en tik je opnieuw op de knop. Geen code? Tik onder dat vak op ‘Nieuwe code aanvragen’.",
+ "Save my changes": "Mijn wijzigingen opslaan"
 }
