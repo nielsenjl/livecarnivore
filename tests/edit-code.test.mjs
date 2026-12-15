@@ -164,7 +164,7 @@ test('Request a new code with Resend: emails a new code only to the address on t
   const mails = [], alerts = [];
   let resendOk = true;
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    if (String(url) === 'https://api.resend.com/emails') { mails.push({ auth: init.headers.authorization, ...JSON.parse(init.body) }); return new Response('{}', { status: resendOk ? 200 : 500 }); }
+    if (String(url) === 'https://api.resend.com/emails') { mails.push({ auth: init.headers.authorization, ua: init.headers['user-agent'], ...JSON.parse(init.body) }); return new Response('{}', { status: resendOk ? 200 : 500 }); }
     if (String(url).startsWith('https://discord.test/')) { alerts.push(JSON.parse(init.body).content); return new Response(null, { status: 204 }); }
     return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
   });
@@ -184,6 +184,7 @@ test('Request a new code with Resend: emails a new code only to the address on t
   assert.equal(mails.length, 1);
   assert.deepEqual(mails[0].to, ['have@example.org']);
   assert.equal(mails[0].auth, 'Bearer re_test');
+  assert.ok(mails[0].ua); // Resend rejects requests without a User-Agent
   assert.match(mails[0].from, /<contact@livecarnivore\.org>$/);
   const code = mails[0].text.match(/([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})/)[1];
   assert.notEqual(db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash, oldHash);
@@ -207,5 +208,5 @@ test('Request a new code with Resend: emails a new code only to the address on t
   resendOk = false; alerts.length = 0;
   await call({ action: 'requestCode', email: 'have@example.org' }, '7.7.7.7');
   assert.equal(db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash, before);
-  assert.equal(alerts.length, 1); assert.match(alerts[0], /have@example\.org.*automatic email failed/);
+  assert.equal(alerts.length, 1); assert.match(alerts[0], /have@example\.org.*automatic email failed, HTTP 500/);
 });
