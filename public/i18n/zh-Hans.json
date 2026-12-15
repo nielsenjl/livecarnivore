@@ -223,5 +223,9 @@
  "That didn’t go through. Try again.": "没有发送成功，请重试。",
  "Too many requests from this connection. Try again in an hour.": "来自此连接的申请太多，请一小时后再试。",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "这个邮箱已经在地图上了。要修改定位标记，请在“修改码”框中输入你的修改码，然后再次点击按钮。没有修改码？点击该框下方的“申请新代码”。",
- "Save my changes": "保存我的修改"
+ "Save my changes": "保存我的修改",
+ "Already carnivore": "已经是食肉者",
+ "Already carnivore: here to support and encourage others": "已经是食肉者：来支持和鼓励别人",
+ "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "已经是食肉者？也来加入吧，在“你打算怎么做？”中选择“已经是食肉者”。你的标记会让刚开始的人知道身边就有支持。",
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "已经是食肉者？也把你的标记放到地图上，让刚开始的人看到身边就有人在这样生活。"
 }
