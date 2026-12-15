@@ -94,3 +94,29 @@ test('every edit-code character is about equally likely', () => {
   const mean = 32000 / 31;
   for (const v of n) assert.ok(Math.abs(v - mean) < mean * 0.2, 'skewed: ' + v);
 });
+
+test('Discord alerts: public details for sign-ups, email only on code-needed alerts, none without a webhook', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  const sent = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url).startsWith('https://discord.test/')) { sent.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
+  });
+  const waits = [];
+  const call = async (x, ip, env) => {
+    const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(body(x)), headers: { 'cf-connecting-ip': ip } }), env, ctx: { waitUntil: (p) => waits.push(p) } });
+    await Promise.all(waits); return { status: r.status, data: await r.json() };
+  };
+  const env = { DB, DISCORD_WEBHOOK: 'https://discord.test/hook' };
+  const a = await call({ name: 'Pat @everyone', social_platform: 'x', social_handle: 'pat' }, '1.1.1.1', env);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].content, /^🥩 \*\*New pin:\*\* Pat \\@everyone · Utah, US · Strict carnivore · @pat on X$/);
+  assert.deepEqual(sent[0].allowed_mentions, { parse: [] });
+  assert.doesNotMatch(sent[0].content, /a@example\.org|84001/);
+  await call({ name: 'X' }, '2.2.2.2', env);
+  assert.match(sent[1].content, /Edit code needed\*\* for `a@example\.org` \(pin #\d+, no code entered\)/);
+  await call({ name: 'Pat 2', editCode: a.data.editCode }, '1.1.1.1', env);
+  assert.match(sent[2].content, /^✏️ \*\*Pin updated:\*\* Pat 2 /);
+  await call({ email: 'quiet@example.org' }, '3.3.3.3', { DB });
+  assert.equal(sent.length, 3);
+});
