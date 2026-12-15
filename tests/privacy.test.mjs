@@ -44,8 +44,18 @@ test('legacy and updated pins share only the chosen location details', async t =
     assert.doesNotMatch(JSON.stringify(pin), /84001|pin@example|40\.724|111\.893/);
   }
   check((await call()).participants[0]);
+  // Pins from before edit codes can't be changed by email alone.
+  const legacy = await onRequest({request:new Request('https://example.org/api/carnivore',
+    {method:'POST', body: JSON.stringify({email:'pin@example.org', zip:'84001', cc:'US', consent:true})}), env:{DB}});
+  assert.equal(legacy.status, 403);
+  const first = await call({email:'mine@example.org', zip:'84001', cc:'US', consent:true});
+  assert.match(first.editCode, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  db.exec("DELETE FROM cm_participants WHERE email = 'pin@example.org'; DELETE FROM cm_rate");
   for (const showCity of [true, false, 'true', undefined]) {
-    const data = await call({email:'pin@example.org', zip:'84001', cc:'US', consent:true, showCity});
+    const data = await call({email:'mine@example.org', editCode:first.editCode.toLowerCase(), zip:'84001', cc:'US', consent:true, showCity});
+    assert.equal(data.updated, true);
+    db.exec("DELETE FROM cm_rate"); // one connection here; the hourly limit isn't what this test checks
+    assert.ok(!('editCode' in data));
     const city = showCity === true ? 'Example City' : '';
     check(data.participant, city);
     const list = await call();

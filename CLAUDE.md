@@ -40,5 +40,14 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 ## Contact
 Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
 
-## Removing a participant
-D1 > database > Console: `DELETE FROM cm_participants WHERE email = 'person@example.com';`
+## Removing or hiding a participant
+D1 > database > Console:
+- Remove: `DELETE FROM cm_participants WHERE email = 'person@example.com';`
+- Hide (off the map and list, not deleted): `UPDATE cm_participants SET hidden = 1 WHERE id = 123;` and `SET hidden = 0` to show it again.
+  Find the id with `SELECT id, name, social_handle, email FROM cm_participants WHERE name LIKE '%word%';`
+
+## Edit codes
+A new sign-up gets an edit code (shown once). Changing a pin needs the same email plus that code; only a SHA-256 hash is stored.
+Pins from before December 15, 2026 have no code: those people email contact@livecarnivore.org to change their pin.
+To send someone a code (only when they wrote FROM the email on the pin): `node tools/edit-code.mjs person@example.com`,
+paste its UPDATE line into D1 > livecarnivore > Console, and reply with the code it prints. A new code replaces the old one.
