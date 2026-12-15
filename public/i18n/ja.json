@@ -223,5 +223,9 @@
  "That didn’t go through. Try again.": "送信できませんでした。もう一度お試しください。",
  "Too many requests from this connection. Try again in an hour.": "この接続からの申請が多すぎます。1時間後にもう一度お試しください。",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "このメールアドレスはすでに地図に登録されています。ピンを変更するには、「編集コード」欄に編集コードを入力して、もう一度ボタンを押してください。コードがない場合は、その欄の下の「新しいコードを申請」を押してください。",
- "Save my changes": "変更を保存"
+ "Save my changes": "変更を保存",
+ "Already carnivore": "すでにカーニボア",
+ "Already carnivore: here to support and encourage others": "すでにカーニボア：ほかの人を応援して励ますため",
+ "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "すでにカーニボアの方もぜひ参加して、「どのスタイルで取り組みますか？」で「すでにカーニボア」を選んでください。あなたのピンが、近くに仲間がいることを始めたばかりの人に伝えます。",
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "すでにカーニボアの方も、地図にピンを立ててください。始めたばかりの人が、近くで実践している人を見つけられます。"
 }

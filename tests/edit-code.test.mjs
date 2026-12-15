@@ -151,3 +151,10 @@ test('Request a new code: alerts only for pins on the map, same answer for any e
   await call({ action: 'requestCode', email: 'have@example.org' }, '4.4.4.4');
   assert.equal(sent.length, 0); // hidden pins: no alert
 });
+
+test('"Already carnivore" is a goal the sign-up API keeps', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] }));
+  const r = await post(DB, { email: 'vet@example.org', goal: 'already' });
+  assert.equal(r.data.participant.goal, 'already');
+});

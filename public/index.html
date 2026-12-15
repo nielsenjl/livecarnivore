@@ -74,6 +74,7 @@ p{margin:0 0 16px;max-width:66ch}
 .hero h1{font-size:clamp(68px,9.5vw,148px);line-height:.86;color:var(--ink)}
 .hero h1 span{display:block;color:var(--blood)}
 .when{font-size:20px;color:var(--ink-soft);margin:0}
+.already-note{font-size:17px;color:var(--ink);margin:10px 0 0;font-weight:600}
 .clock{display:flex;gap:22px;align-items:flex-end;margin:4px 0 6px}
 .clock div{display:flex;flex-direction:column}
 .clock b{font-family:var(--display);font-weight:800;font-size:54px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -354,6 +355,7 @@ Live Carnivore</a>
 <p class="kicker">World Carnivore Month</p>
 <h1>31 days.<span>Just meat.</span></h1>
 <p class="when" id="when">January 1 – 31, 2027. Eat meat, eggs and other animal foods for one month, and put your pin on the map with everyone else doing it.</p>
+<p class="already-note">Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.</p>
 <div id="clock" aria-live="polite"></div>
 <div class="hero-actions">
 <a class="btn" href="#join">Join the map</a>
@@ -389,6 +391,7 @@ Live Carnivore</a>
 <div>
 <h2>Put your pin on the map</h2>
 <p class="lede">Sign up and your pin goes on the globe, so people near you and around the world can see they're not doing this alone.</p>
+<p class="lede">Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.</p>
 <ul class="join-points">
 <li><b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.</li>
 <li><b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.</li>
@@ -441,6 +444,7 @@ Live Carnivore</a>
 <option value="lion">Lion diet: beef, salt and water only</option>
 <option value="ketovore">Ketovore: mostly meat, a few low-carb plants</option>
 <option value="animal">Animal-based: meat plus fruit and honey</option>
+<option value="already">Already carnivore: here to support and encourage others</option>
 <option value="curious">Just curious for now</option>
 </select>
 </div>
@@ -616,7 +620,7 @@ Live Carnivore</a>
 var API='/api/carnivore';
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var DEMO=/[?&]demo=1\b/.test(location.search);
-var GOALS={strict:'Strict carnivore',lion:'Lion diet',ketovore:'Ketovore',animal:'Animal-based',curious:'Just curious'};
+var GOALS={strict:'Strict carnivore',lion:'Lion diet',ketovore:'Ketovore',animal:'Animal-based',already:'Already carnivore',curious:'Just curious'};
 var ZIPPO='AD AR AS AT AU BD BE BG BR CA CH CZ DE DK DO ES FI FO FR GB GF GG GL GP GT GU GY HR HU IM IN IS IT JE JP LI LK LT LU MC MD MH MK MP MQ MX MY NL NO NZ PH PK PL PM PR PT RE RU SE SI SJ SK SM TH TR US VA VI YT ZA'.split(' ');
 var CODES='AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
 function cname(cc){var l=LOC();try{if(!names[l])names[l]=new Intl.DisplayNames([l],{type:'region'});return names[l].of(cc)||cc;}catch(e){return cc;}}

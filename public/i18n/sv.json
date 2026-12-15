@@ -223,5 +223,9 @@
  "That didn’t go through. Try again.": "Det gick inte. Försök igen.",
  "Too many requests from this connection. Try again in an hour.": "För många förfrågningar från den här anslutningen. Försök igen om en timme.",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Den här e-posten finns redan på kartan. För att ändra din nål skriver du din ändringskod i rutan Ändringskod och trycker på knappen igen. Ingen kod? Tryck på ”Begär en ny kod” under rutan.",
- "Save my changes": "Spara mina ändringar"
+ "Save my changes": "Spara mina ändringar",
+ "Already carnivore": "Redan köttätare",
+ "Already carnivore: here to support and encourage others": "Redan köttätare: för att stötta och peppa andra",
+ "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "Redan köttätare? Var med du också och välj ”Redan köttätare” under ”Hur ska du göra?”. Din nål visar nybörjare att det finns stöd nära dem.",
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "Redan köttätare? Sätt också din nål på kartan, så att nybörjare ser någon nära dem som redan lever så."
 }

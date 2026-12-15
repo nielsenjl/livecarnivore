@@ -223,5 +223,9 @@
  "That didn’t go through. Try again.": "Non è andato a buon fine. Riprova.",
  "Too many requests from this connection. Try again in an hour.": "Troppe richieste da questa connessione. Riprova tra un’ora.",
  "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box.": "Questa email è già sulla mappa. Per modificare il tuo segnaposto, scrivi il codice di modifica nella casella Codice di modifica e premi di nuovo il pulsante. Niente codice? Premi «Richiedi un nuovo codice» sotto quella casella.",
- "Save my changes": "Salva le mie modifiche"
+ "Save my changes": "Salva le mie modifiche",
+ "Already carnivore": "Già carnivoro",
+ "Already carnivore: here to support and encourage others": "Già carnivoro: per sostenere e incoraggiare gli altri",
+ "Already carnivore? Join too, and choose “Already carnivore” under “How are you doing it?”. Your pin shows newcomers that support is close by.": "Sei già carnivoro? Iscriviti anche tu e scegli «Già carnivoro» in «Come lo farai?». Il tuo segnaposto mostra a chi inizia che c’è sostegno vicino.",
+ "Already carnivore? Put your pin on the map too, so people starting out can see someone near them who’s already living it.": "Sei già carnivoro? Metti anche tu il segnaposto sulla mappa, così chi inizia vede qualcuno vicino che lo vive già."
 }
