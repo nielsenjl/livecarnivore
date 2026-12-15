@@ -5,7 +5,6 @@
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名前は任意です</b>名前やニックネームを入力するか、空欄のままにすると「匿名のカーニボア」と表示されます。",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告も追跡もなし</b>あなたの情報を販売したり共有したりすることは一切ありません。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>次のどれかに当てはまる場合は、先に医師に相談してください。</b> 糖尿病や血圧の薬を飲んでいる：炭水化物を減らすと血糖値や血圧が急に下がることがあり、最初の数日で医師が薬の量を調整する必要があるかもしれません。処方された薬を自己判断でやめたり変えたりしないでください。妊娠中・授乳中である、心臓病・腎臓病・痛風・胆のうの病気がある、摂食障害の経験がある、18歳未満である。",
- "<b>Your email stays private</b>It's never shown on the page. It only lets you update your pin later: sign up again with the same email to change it.": "<b>メールアドレスは非公開です</b>ページに表示されることはありません。あとでピンを更新するためだけに使います。同じメールアドレスでもう一度登録すると変更できます。",
  "<b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>ピンはおおまかな地域を示します</b>位置は0.5度単位（約55km）に丸めて表示します。ピンが近くの別の地域に表示されることがあります。郵便番号（または入力した町名）は公開地図には表示されません。",
  "@{handle} on {platform}": "{platform}の@{handle}",
  "A large community forum for everyday questions, meal photos and progress stories.": "日々の質問、食事の写真、経過報告が集まる大きなコミュニティ掲示板です。",
@@ -13,7 +12,6 @@
  "All countries": "すべての国",
  "Animal-based": "アニマルベース",
  "Animal-based: meat plus fruit and honey": "アニマルベース：肉に加えて果物とはちみつ",
- "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "おおよそのピン、国、州または地域、食事の目標、参加日は誰でも見られます。表示名とSNSのユーザー名は任意です。市区町村は、あなたが選んだ場合にだけ表示します。メールアドレスと郵便番号は非公開です。ピンを更新するには、同じメールアドレスでもう一度登録してください。削除を希望する場合は、登録したアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> へメールしてください。詳しくは<a href=\"/privacy/\">プライバシーポリシー</a>をご覧ください。",
  "Approximate location": "おおよその位置",
  "Area": "地区",
  "Bad request.": "リクエストが正しくありません。",
@@ -209,5 +207,13 @@
  "states and regions": "州・地域",
  "{days} days until World Carnivore Month starts": "World Carnivore Month 開始まであと{days}日",
  "{n} people here": "ここに{n}人",
- "About": "概要"
+ "About": "概要",
+ "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email and the edit code you got when you joined. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "おおよそのピン、国、州または地域、食事の目標、参加日は誰でも見られます。表示名とSNSのユーザー名は任意です。市区町村は、あなたが選んだ場合にだけ表示します。メールアドレスと郵便番号は非公開です。ピンを更新するには、同じメールアドレスと、参加時に受け取った編集コードでもう一度登録してください。削除を希望する場合は、登録したアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> へメールしてください。詳しくは<a href=\"/privacy/\">プライバシーポリシー</a>をご覧ください。",
+ "<b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>メールアドレスは非公開です</b>ページに表示されることはありません。登録すると編集コードが発行されます。あとでピンを変更するには、同じメールアドレスとそのコードでもう一度登録してください。",
+ "Already on the map? Change your pin": "すでに地図に載っていますか？ピンを変更する",
+ "Edit code <small>(from when you first signed up)</small>": "編集コード <small>（最初に登録したときのもの）</small>",
+ "Your edit code": "あなたの編集コード",
+ "Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.": "安全な場所に保存してください。あとでピンを変更するときにメールアドレスと一緒に必要で、再表示はできません。",
+ "Your pin is updated, {name}.": "ピンを更新しました、{name}さん。",
+ "This email is already on the map. To change your pin, enter the edit code you got when you signed up. Signed up before December 15, 2026, or lost your code? Email contact@livecarnivore.org.": "このメールアドレスはすでに地図に載っています。ピンを変更するには、登録時に受け取った編集コードを入力してください。2026年12月15日より前に登録した方やコードをなくした方は contact@livecarnivore.org までご連絡ください。"
 }
