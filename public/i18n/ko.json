@@ -235,5 +235,9 @@
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>비밀번호도 결제도 없어요</b>이 사이트에는 해킹당할 계정도, 카드 정보도 없어요. 모든 페이지는 Cloudflare를 통한 안전한 암호화 연결(HTTPS)을 쓰고, 봇 확인으로 가짜 참여를 막아요.",
  "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down.": "<b>언제든 나갈 수 있어요</b>참여할 때 쓴 이메일로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>에 메일을 보내 주시면 핀을 내려 드려요.",
  "How we keep your information safe": "정보를 안전하게 지키는 방법",
- "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>이메일은 공개되지 않아요</b>페이지에 절대 표시되지 않고 스폰서에게도 넘기지 않아요. 참여하면 수정 코드를 받아요. 나중에 핀을 바꾸려면 같은 이메일과 그 코드로 다시 참여하세요."
+ "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>이메일은 공개되지 않아요</b>페이지에 절대 표시되지 않고 스폰서에게도 넘기지 않아요. 참여하면 수정 코드를 받아요. 나중에 핀을 바꾸려면 같은 이메일과 그 코드로 다시 참여하세요.",
+ "Coming soon": "곧 공개",
+ "Live Carnivore Community on Discord": "Discord의 Live Carnivore 커뮤니티",
+ "We're setting up a free Discord server where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the invite.": "질문하고, 식단과 성과를 나누고, 1월은 물론 일 년 내내 다른 사람들과 소식을 주고받을 수 있는 무료 Discord 서버를 준비하고 있습니다. 아직 열리지 않았습니다. 초대 링크는 여기서 확인하세요.",
+ "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "무료이며 16세 이상만 참여할 수 있습니다. 참여는 선택 사항이며 지도와 별개입니다. 이 사이트에 입력한 정보는 서버와 공유되지 않습니다."
 }
