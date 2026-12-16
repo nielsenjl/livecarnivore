@@ -177,7 +177,7 @@
  "What do I do on February 1?": "Co zrobić 1 lutego?",
  "What does a normal day look like?": "Jak wygląda zwykły dzień?",
  "What is World Carnivore Month?": "Czym jest World Carnivore Month?",
- "What to eat": "Co jeść",
+ "What is it?": "Co to jest?",
  "Whatever you want. Some people keep going. Others bring foods back one at a time, a few days apart, to see which ones they react to. That's the most useful thing the month can teach you.": "Co tylko chcesz. Niektórzy kontynuują. Inni wprowadzają produkty z powrotem pojedynczo, co kilka dni, żeby sprawdzić, na które reagują. To najcenniejsza lekcja, jaką może dać ten miesiąc.",
  "Where": "Gdzie",
  "Where to buy meat": "Gdzie kupić mięso",
@@ -229,7 +229,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "Rok wędzenia i grillowania od społeczności BBQ na X, każde danie z linkiem do posta autora, plus zawody Brisket Bowl, Rib Off i Chili Bowl. Nie każde danie jest mięsożerne, więc trzymaj się mięsa. Udostępniła Erinn.",
  "Erinn on X": "Erinn na X",
  "View the recap": "Zobacz podsumowanie",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">Polityka prywatności</a> · <a href=\"/terms/\">Warunki korzystania</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">O stronie</a> · <a href=\"/privacy/\">Polityka prywatności</a> · <a href=\"/terms/\">Warunki korzystania</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "Twoja prywatność i bezpieczeństwo",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Tylko ty możesz zmienić swoją pinezkę</b>Przechowujemy tylko zaszyfrowaną wersję twojego kodu edycji, nigdy sam kod. Nowy kod wysyłamy wyłącznie na adres, który już jest przypisany do twojej pinezki.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Bez haseł, bez płatności</b>Nie ma tu konta, do którego można się włamać, ani danych karty. Każda strona korzysta z bezpiecznego, szyfrowanego połączenia (HTTPS) przez Cloudflare, a weryfikacja antybotowa zatrzymuje fałszywe zapisy.",
@@ -239,5 +239,7 @@
  "Coming soon": "Wkrótce",
  "Live Carnivore Community on Discord": "Społeczność Live Carnivore na Discordzie",
  "We're setting up a free Discord server where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the invite.": "Przygotowujemy bezpłatny serwer na Discordzie, na którym będzie można zadawać pytania, dzielić się posiłkami i sukcesami oraz wspierać się nawzajem w styczniu i przez cały rok. Nie jest jeszcze otwarty. Zajrzyj tu ponownie po zaproszenie.",
- "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Bezpłatnie, od 16 lat. Dołączenie będzie dobrowolne i niezależne od mapy: nic, co wpiszesz na tej stronie, nie jest tam udostępniane."
+ "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Bezpłatnie, od 16 lat. Dołączenie będzie dobrowolne i niezależne od mapy: nic, co wpiszesz na tej stronie, nie jest tam udostępniane.",
+ "Back to top": "Do góry",
+ "Menu": "Menu"
 }
