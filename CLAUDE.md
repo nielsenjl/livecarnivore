@@ -50,6 +50,9 @@ D1 > database > Console:
 
 ## Edit codes
 A new sign-up gets an edit code (shown once). Changing a pin needs the same email plus that code; only a SHA-256 hash is stored.
-Pins from before December 15, 2026 have no code: those people email contact@livecarnivore.org to change their pin.
-To send someone a code (only when they wrote FROM the email on the pin): `node tools/edit-code.mjs person@example.com`,
+"Request a new code" emails a new code automatically when the Worker secret `RESEND_API_KEY` is set (Resend, sending-only key,
+from contact@livecarnivore.org, max 3 per address per hour, only to the email already on the pin). The old code is replaced only after
+the email is accepted. Without the key, or if Resend fails, Jason gets the Discord "New edit code requested" alert instead.
+Pins from before December 15, 2026 have no code: the same button gives them one.
+To send someone a code by hand (only when they wrote FROM the email on the pin): `node tools/edit-code.mjs person@example.com`,
 paste its UPDATE line into D1 > livecarnivore > Console, and reply with the code it prints. A new code replaces the old one.

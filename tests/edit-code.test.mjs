@@ -158,3 +158,55 @@ test('"Already carnivore" is a goal the sign-up API keeps', async (t) => {
   const r = await post(DB, { email: 'vet@example.org', goal: 'already' });
   assert.equal(r.data.participant.goal, 'already');
 });
+
+test('Request a new code with Resend: emails a new code only to the address on the pin, then the code works', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  const mails = [], alerts = [];
+  let resendOk = true;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url) === 'https://api.resend.com/emails') { mails.push({ auth: init.headers.authorization, ua: init.headers['user-agent'], ...JSON.parse(init.body) }); return new Response('{}', { status: resendOk ? 200 : 500 }); }
+    if (String(url).startsWith('https://discord.test/')) { alerts.push(JSON.parse(init.body).content); return new Response(null, { status: 204 }); }
+    return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
+  });
+  const env = { DB, DISCORD_WEBHOOK: 'https://discord.test/hook', RESEND_API_KEY: 're_test' };
+  const call = async (x, ip) => {
+    const waits = [];
+    const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(x), headers: { 'cf-connecting-ip': ip } }), env, ctx: { waitUntil: (p) => waits.push(p) } });
+    await Promise.all(waits); return { status: r.status, data: await r.json() };
+  };
+  const first = await call(body({ email: 'have@example.org' }), '9.9.9.9');
+  const oldHash = db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash;
+  alerts.length = 0;
+
+  const yes = await call({ action: 'requestCode', email: 'Have@Example.org' }, '1.1.1.1');
+  const no = await call({ action: 'requestCode', email: 'nobody@example.org' }, '2.2.2.2');
+  assert.deepEqual(yes.data, no.data);
+  assert.equal(mails.length, 1);
+  assert.deepEqual(mails[0].to, ['have@example.org']);
+  assert.equal(mails[0].auth, 'Bearer re_test');
+  assert.ok(mails[0].ua); // Resend rejects requests without a User-Agent
+  assert.match(mails[0].from, /<contact@livecarnivore\.org>$/);
+  const code = mails[0].text.match(/([A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})/)[1];
+  assert.notEqual(db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash, oldHash);
+  assert.ok(alerts.every((a) => !a.includes('have@example.org'))); // the success alert carries no email
+
+  const old = await call(body({ email: 'have@example.org', name: 'X', editCode: first.data.editCode }), '3.3.3.3');
+  assert.equal(old.status, 403); // the old code stopped working
+  const ok = await call(body({ email: 'have@example.org', name: 'New name', editCode: code }), '3.3.3.3');
+  assert.equal(ok.status, 200); assert.equal(ok.data.updated, true);
+
+  // At most 3 code emails per address per hour, whichever connection asks.
+  await call({ action: 'requestCode', email: 'have@example.org' }, '4.4.4.4');
+  await call({ action: 'requestCode', email: 'have@example.org' }, '5.5.5.5');
+  await call({ action: 'requestCode', email: 'have@example.org' }, '6.6.6.6');
+  assert.equal(mails.length, 3);
+  assert.ok(!JSON.stringify(db.prepare('SELECT ip FROM cm_rate').all()).includes('have@'));
+
+  // If Resend fails, the old code keeps working and Jason gets the Discord alert instead.
+  db.prepare('DELETE FROM cm_rate').run();
+  const before = db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash;
+  resendOk = false; alerts.length = 0;
+  await call({ action: 'requestCode', email: 'have@example.org' }, '7.7.7.7');
+  assert.equal(db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash, before);
+  assert.equal(alerts.length, 1); assert.match(alerts[0], /have@example\.org.*automatic email failed, HTTP 500/);
+});

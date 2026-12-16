@@ -977,7 +977,7 @@ $('req-code').addEventListener('click',function(){
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'requestCode',email:email,website:$('form').website.value,turnstile:tsToken})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){if(!x.ok)throw new Error(x.d.error||'That didn\u2019t go through. Try again.');
-    show(T('Request sent. If that email is on the map, we\u2019ll email a new code to it from contact@livecarnivore.org, usually within a day.'));})
+    show(T('Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.'));})
   .catch(function(e){show(T(e.message||'That didn\u2019t go through. Try again.'),1);b.disabled=false;})
   .then(function(){tsReset();});
 });

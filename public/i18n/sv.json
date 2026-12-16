@@ -217,7 +217,7 @@
  "Enter the email you signed up with above, then press Request a new code.": "Skriv e-postadressen du anmälde dig med ovan och tryck sedan på Begär en ny kod.",
  "Lost your code, or signed up before December 15, 2026?": "Tappat bort koden, eller anmälde dig före 15 december 2026?",
  "Request a new code": "Begär en ny kod",
- "Request sent. If that email is on the map, we’ll email a new code to it from contact@livecarnivore.org, usually within a day.": "Begäran skickad. Om den e-postadressen finns på kartan mejlar vi en ny kod till den från contact@livecarnivore.org, oftast inom ett dygn.",
+ "Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.": "Begäran skickad. Om den e-postadressen finns på kartan är en ny kod på väg från contact@livecarnivore.org. Den brukar komma inom några minuter. Kolla även skräpposten.",
  "Sending…": "Skickar…",
  "That didn’t go through. Try again.": "Det gick inte. Försök igen.",
  "Too many requests from this connection. Try again in an hour.": "För många förfrågningar från den här anslutningen. Försök igen om en timme.",
