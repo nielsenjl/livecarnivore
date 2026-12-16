@@ -235,5 +235,9 @@
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>パスワードも支払いもなし</b>このサイトには乗っ取られるアカウントも、カード情報もありません。すべてのページはCloudflareを通じた安全な暗号化通信（HTTPS）を使い、ボット対策で偽の登録を防いでいます。",
  "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down.": "<b>いつでも削除できます</b>登録したメールアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> にメールをいただければ、ピンを削除します。",
  "How we keep your information safe": "情報の守り方",
- "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>メールアドレスは非公開です</b>ページに表示されることも、スポンサーに渡されることもありません。登録すると編集コードが発行されます。あとでピンを変更するには、同じメールアドレスとそのコードでもう一度登録してください。"
+ "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>メールアドレスは非公開です</b>ページに表示されることも、スポンサーに渡されることもありません。登録すると編集コードが発行されます。あとでピンを変更するには、同じメールアドレスとそのコードでもう一度登録してください。",
+ "Coming soon": "近日公開",
+ "Live Carnivore Community on Discord": "Discordの Live Carnivore コミュニティ",
+ "We're setting up a free Discord server where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the invite.": "質問したり、食事や成果をシェアしたり、1月はもちろん一年中ほかの参加者と声をかけ合える無料のDiscordサーバーを準備しています。まだ公開していません。招待リンクはこちらでお知らせします。",
+ "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "無料・16歳以上が対象です。参加は任意で、地図とは別です。このサイトで入力した情報がサーバーと共有されることはありません。"
 }
