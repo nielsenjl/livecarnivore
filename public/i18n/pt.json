@@ -177,7 +177,7 @@
  "What do I do on February 1?": "O que faço em 1º de fevereiro?",
  "What does a normal day look like?": "Como é um dia normal?",
  "What is World Carnivore Month?": "O que é o World Carnivore Month?",
- "What to eat": "O que comer",
+ "What is it?": "O que é?",
  "Whatever you want. Some people keep going. Others bring foods back one at a time, a few days apart, to see which ones they react to. That's the most useful thing the month can teach you.": "O que você quiser. Algumas pessoas continuam. Outras reintroduzem os alimentos um de cada vez, com alguns dias de intervalo, para ver a quais reagem. Essa é a lição mais útil que o mês pode dar.",
  "Where": "Onde",
  "Where to buy meat": "Onde comprar carne",
@@ -229,7 +229,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "Um ano de defumados e grelhados da comunidade de BBQ no X, cada um com link para o post de quem cozinhou, além das competições Brisket Bowl, Rib Off e Chili Bowl. Nem todo prato é carnívoro, então fique com as carnes. Compartilhado por Erinn.",
  "Erinn on X": "Erinn no X",
  "View the recap": "Ver o resumo",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">Política de Privacidade</a> · <a href=\"/terms/\">Termos de Uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Sobre</a> · <a href=\"/privacy/\">Política de Privacidade</a> · <a href=\"/terms/\">Termos de Uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "Sua privacidade e segurança",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Só você pode alterar seu marcador</b>Guardamos apenas uma versão embaralhada do seu código de edição, nunca o código em si. Um novo código só é enviado para o e-mail que já está no seu marcador.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Sem senhas, sem pagamentos</b>Não há conta para invadir nem dados de cartão neste site. Todas as páginas usam uma conexão segura e criptografada (HTTPS) pela Cloudflare, e uma verificação contra robôs barra inscrições falsas.",
@@ -239,5 +239,7 @@
  "Coming soon": "Em breve",
  "Live Carnivore Community on Discord": "Comunidade Live Carnivore no Discord",
  "We're setting up a free Discord server where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the invite.": "Estamos preparando um servidor gratuito no Discord onde você poderá tirar dúvidas, compartilhar suas refeições e conquistas e acompanhar outras pessoas em janeiro e durante o ano todo. Ainda não está aberto. Volte aqui para ver o convite.",
- "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Grátis, para maiores de 16 anos. Participar será opcional e separado do mapa: nada do que você inserir neste site é compartilhado com ele."
+ "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Grátis, para maiores de 16 anos. Participar será opcional e separado do mapa: nada do que você inserir neste site é compartilhado com ele.",
+ "Back to top": "Voltar ao topo",
+ "Menu": "Menu"
 }

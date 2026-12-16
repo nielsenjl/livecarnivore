@@ -177,7 +177,7 @@
  "What do I do on February 1?": "Que faire le 1er février ?",
  "What does a normal day look like?": "À quoi ressemble une journée type ?",
  "What is World Carnivore Month?": "Qu’est-ce que le World Carnivore Month ?",
- "What to eat": "Quoi manger",
+ "What is it?": "C’est quoi ?",
  "Whatever you want. Some people keep going. Others bring foods back one at a time, a few days apart, to see which ones they react to. That's the most useful thing the month can teach you.": "Ce que vous voulez. Certains continuent. D’autres réintroduisent les aliments un par un, à quelques jours d’intervalle, pour voir lesquels leur posent problème. C’est la leçon la plus utile que ce mois puisse vous apprendre.",
  "Where": "Où",
  "Where to buy meat": "Où acheter de la viande",
@@ -229,7 +229,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "Une année de fumages et de grillades de la communauté BBQ sur X, chacun relié au post de son auteur, plus les concours Brisket Bowl, Rib Off et Chili Bowl. Tous les plats ne sont pas carnivores, alors gardez les viandes. Partagé par Erinn.",
  "Erinn on X": "Erinn sur X",
  "View the recap": "Voir le récap",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">Politique de confidentialité</a> · <a href=\"/terms/\">Conditions d’utilisation</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">À propos</a> · <a href=\"/privacy/\">Politique de confidentialité</a> · <a href=\"/terms/\">Conditions d’utilisation</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "Votre vie privée et votre sécurité",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Vous seul pouvez modifier votre épingle</b>Nous ne conservons qu’une version brouillée de votre code de modification, jamais le code lui-même. Un nouveau code n’est envoyé qu’à l’adresse déjà associée à votre épingle.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Pas de mot de passe, pas de paiement</b>Il n’y a aucun compte à pirater ni aucune donnée bancaire sur ce site. Toutes les pages utilisent une connexion sécurisée et chiffrée (HTTPS) via Cloudflare, et une vérification anti-robots bloque les fausses inscriptions.",
@@ -239,5 +239,7 @@
  "Coming soon": "Bientôt",
  "Live Carnivore Community on Discord": "La communauté Live Carnivore sur Discord",
  "We're setting up a free Discord server where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the invite.": "Nous préparons un serveur Discord gratuit où vous pourrez poser vos questions, partager vos repas et vos réussites, et échanger avec les autres en janvier et toute l’année. Il n’est pas encore ouvert. Revenez ici pour l’invitation.",
- "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Gratuit, à partir de 16 ans. Le rejoindre sera facultatif et indépendant de la carte : rien de ce que vous saisissez sur ce site n’y est partagé."
+ "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Gratuit, à partir de 16 ans. Le rejoindre sera facultatif et indépendant de la carte : rien de ce que vous saisissez sur ce site n’y est partagé.",
+ "Back to top": "Retour en haut",
+ "Menu": "Menu"
 }
