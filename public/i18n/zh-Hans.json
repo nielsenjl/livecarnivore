@@ -208,7 +208,6 @@
  "{n} people here": "这里有 {n} 人",
  "About": "关于",
  "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email and the edit code you got when you joined. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "任何人都能看到你的大致定位、国家、州或地区、饮食目标和加入日期。显示名称和社交账号可以不填。只有你选择公开时，我们才会显示你的城市。你的邮箱和邮政编码不会公开。要更新定位标记，请用同一个邮箱和加入时收到的修改码再报名一次。如需删除，请用报名时的邮箱发邮件至 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>。完整说明请见我们的<a href=\"/privacy/\">隐私政策</a>。",
- "<b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>你的邮箱不会公开</b>它绝不会显示在页面上。报名后你会得到一个修改码。以后要修改定位标记，请用同一个邮箱和这个修改码再报名一次。",
  "Already on the map? Change your pin": "已经在地图上了？修改你的定位标记",
  "Edit code <small>(from when you first signed up)</small>": "修改码 <small>（首次报名时获得）</small>",
  "Your edit code": "你的修改码",
@@ -230,5 +229,11 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "X 上 BBQ 社区一整年的烟熏和烧烤作品，每道都链接到作者自己的帖子，还有 Brisket Bowl、Rib Off 和 Chili Bowl 烹饪比赛。并非每道菜都适合食肉饮食，挑肉类的看就好。由 Erinn 分享。",
  "Erinn on X": "Erinn 的 X",
  "View the recap": "查看回顾",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>"
+ "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Your privacy and safety": "你的隐私与安全",
+ "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>只有你能修改你的标记</b>我们只保存修改码的加密形式，从不保存修改码本身。新的修改码只会发送到该标记上已登记的邮箱。",
+ "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>无需密码，无需付款</b>本网站没有可被盗用的账户，也不涉及银行卡信息。每个页面都通过 Cloudflare 使用安全的加密连接（HTTPS），人机验证会拦截虚假报名。",
+ "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down.": "<b>随时可以退出</b>用你报名时的邮箱发邮件到 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>，我们就会撤下你的标记。",
+ "How we keep your information safe": "我们如何保护你的信息",
+ "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>你的邮箱不会公开</b>它绝不会显示在页面上，也绝不会提供给赞助商。报名后你会得到一个修改码。以后要修改定位标记，请用同一个邮箱和这个修改码再报名一次。"
 }
