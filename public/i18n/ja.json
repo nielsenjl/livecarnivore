@@ -208,7 +208,6 @@
  "{n} people here": "ここに{n}人",
  "About": "概要",
  "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email and the edit code you got when you joined. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "おおよそのピン、国、州または地域、食事の目標、参加日は誰でも見られます。表示名とSNSのユーザー名は任意です。市区町村は、あなたが選んだ場合にだけ表示します。メールアドレスと郵便番号は非公開です。ピンを更新するには、同じメールアドレスと、参加時に受け取った編集コードでもう一度登録してください。削除を希望する場合は、登録したアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> へメールしてください。詳しくは<a href=\"/privacy/\">プライバシーポリシー</a>をご覧ください。",
- "<b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>メールアドレスは非公開です</b>ページに表示されることはありません。登録すると編集コードが発行されます。あとでピンを変更するには、同じメールアドレスとそのコードでもう一度登録してください。",
  "Already on the map? Change your pin": "すでに地図に載っていますか？ピンを変更する",
  "Edit code <small>(from when you first signed up)</small>": "編集コード <small>（最初に登録したときのもの）</small>",
  "Your edit code": "あなたの編集コード",
@@ -230,5 +229,11 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "XのBBQコミュニティによる1年分の燻製・グリル料理を、それぞれ作った人の投稿へのリンク付きでまとめたもの。Brisket Bowl、Rib Off、Chili Bowlの料理大会も載っています。すべてがカーニボア向けではないので、肉料理を選んでください。Erinnさんが共有。",
  "Erinn on X": "XのErinnさん",
  "View the recap": "まとめを見る",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>"
+ "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Your privacy and safety": "プライバシーと安全について",
+ "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>ピンを変更できるのはあなただけ</b>編集コードは暗号化した形でのみ保存し、コードそのものは保存しません。新しいコードは、ピンに登録済みのメールアドレスにだけ送られます。",
+ "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>パスワードも支払いもなし</b>このサイトには乗っ取られるアカウントも、カード情報もありません。すべてのページはCloudflareを通じた安全な暗号化通信（HTTPS）を使い、ボット対策で偽の登録を防いでいます。",
+ "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down.": "<b>いつでも削除できます</b>登録したメールアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> にメールをいただければ、ピンを削除します。",
+ "How we keep your information safe": "情報の守り方",
+ "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>メールアドレスは非公開です</b>ページに表示されることも、スポンサーに渡されることもありません。登録すると編集コードが発行されます。あとでピンを変更するには、同じメールアドレスとそのコードでもう一度登録してください。"
 }

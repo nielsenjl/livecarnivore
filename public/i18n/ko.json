@@ -208,7 +208,6 @@
  "{n} people here": "이곳에 {n}명",
  "About": "소개",
  "Anyone can see your approximate pin, country, state or region, dietary goal and join date. Your display name and social handle are optional. We show your city only if you opt in. Your email and postal code stay private. To update your pin, sign up again with the same email and the edit code you got when you joined. To be removed, email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with. The full details are in our <a href=\"/privacy/\">Privacy Policy</a>.": "대략적인 핀, 국가, 주 또는 지역, 식단 목표, 참여 날짜는 누구나 볼 수 있어요. 표시 이름과 SNS 아이디는 선택 사항이에요. 도시는 직접 선택한 경우에만 보여 줘요. 이메일과 우편번호는 공개되지 않아요. 핀을 수정하려면 같은 이메일과 참여할 때 받은 수정 코드로 다시 참여하세요. 삭제를 원하면 참여할 때 쓴 주소로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>에 메일을 보내 주세요. 자세한 내용은 <a href=\"/privacy/\">개인정보 처리방침</a>에 있어요.",
- "<b>Your email stays private</b>It's never shown on the page. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>이메일은 공개되지 않아요</b>페이지에 절대 표시되지 않아요. 참여하면 수정 코드를 받아요. 나중에 핀을 바꾸려면 같은 이메일과 그 코드로 다시 참여하세요.",
  "Already on the map? Change your pin": "이미 지도에 있나요? 핀 바꾸기",
  "Edit code <small>(from when you first signed up)</small>": "수정 코드 <small>(처음 참여할 때 받은 코드)</small>",
  "Your edit code": "내 수정 코드",
@@ -230,5 +229,11 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "X의 BBQ 커뮤니티가 1년 동안 훈연하고 구운 요리를 모은 것으로, 각 요리는 만든 사람의 게시물로 연결됩니다. Brisket Bowl, Rib Off, Chili Bowl 쿡오프도 있어요. 모든 요리가 카니보어는 아니니 고기 요리만 골라 보세요. Erinn이 공유했습니다.",
  "Erinn on X": "X의 Erinn",
  "View the recap": "요약 보기",
- "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">개인정보 처리방침</a> · <a href=\"/terms/\">이용약관</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>"
+ "<a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/privacy/\">개인정보 처리방침</a> · <a href=\"/terms/\">이용약관</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "Your privacy and safety": "개인정보와 안전",
+ "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>핀은 본인만 바꿀 수 있어요</b>수정 코드는 암호화된 형태로만 저장하고, 코드 자체는 저장하지 않아요. 새 코드는 핀에 등록된 이메일 주소로만 보내요.",
+ "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>비밀번호도 결제도 없어요</b>이 사이트에는 해킹당할 계정도, 카드 정보도 없어요. 모든 페이지는 Cloudflare를 통한 안전한 암호화 연결(HTTPS)을 쓰고, 봇 확인으로 가짜 참여를 막아요.",
+ "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down.": "<b>언제든 나갈 수 있어요</b>참여할 때 쓴 이메일로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20Carnivore%20Month%20map\">contact@livecarnivore.org</a>에 메일을 보내 주시면 핀을 내려 드려요.",
+ "How we keep your information safe": "정보를 안전하게 지키는 방법",
+ "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>이메일은 공개되지 않아요</b>페이지에 절대 표시되지 않고 스폰서에게도 넘기지 않아요. 참여하면 수정 코드를 받아요. 나중에 핀을 바꾸려면 같은 이메일과 그 코드로 다시 참여하세요."
 }
