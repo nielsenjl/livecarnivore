@@ -67,6 +67,12 @@ p{margin:0 0 16px;max-width:66ch}
 .btn.ghost{background:transparent;color:var(--blood)}
 .btn.ghost:hover{background:var(--blood);color:var(--fat)}
 .bar .btn{font-size:19px;padding:6px 18px}
+.community{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;background:var(--fat);border:2px dashed var(--blood);border-radius:18px;padding:30px 34px}
+.community h2{margin-top:8px;margin-bottom:10px;font-size:clamp(32px,4vw,48px)}
+.community img{width:100%;height:auto;display:block}
+.soon-badge{display:inline-block;background:var(--ink);color:var(--fat);font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:3px 13px;border-radius:999px}
+.community-note{font-size:15px;color:var(--ink-soft);margin:8px 0 0}
+@media (max-width:760px){.community{grid-template-columns:1fr;padding:22px}.community img{max-width:380px}}
 
 /* hero with globe */
 .hero{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;min-height:calc(100vh - 64px);border-bottom:1px solid var(--rule)}
@@ -491,6 +497,20 @@ Live Carnivore</a>
 <h3>Most people in</h3>
 <div id="cbars"></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="block" id="community">
+<div class="wrap">
+<div class="community">
+<div>
+<span class="soon-badge">Coming soon</span>
+<h2>Live Carnivore Community on Discord</h2>
+<p class="lede">We're setting up a free Discord server where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the invite.</p>
+<p class="community-note">Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.</p>
+</div>
+<img src="/community-bubbles.png" width="720" height="600" alt="" loading="lazy">
 </div>
 </div>
 </section>
