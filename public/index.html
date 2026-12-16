@@ -713,7 +713,7 @@ Live Carnivore</a>
   var bar=document.querySelector('header.bar'),btn=document.getElementById('menu-btn'),nav=document.getElementById('site-nav');
   function setMenu(open){bar.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');}
   btn.addEventListener('click',function(e){e.stopPropagation();setMenu(!bar.classList.contains('open'));});
-  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  bar.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
   document.addEventListener('click',function(e){if(bar.classList.contains('open')&&!bar.contains(e.target))setMenu(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open')){setMenu(false);btn.focus();}});
   var folds=document.querySelectorAll('details.fold');
