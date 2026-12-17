@@ -9,11 +9,11 @@
 // Cloudflare dashboard) and fetches the photos itself. Checkout always happens on Fourthwall.
 // Nothing about visitors is sent to Fourthwall or stored here.
 
-export const SHOP_URL = "https://jthecarnivore-shop.fourthwall.com";
+export const SHOP_URL = "https://shop.livecarnivore.org";
 const API = "https://storefront-api.fourthwall.com/v1/collections/all/products";
 const TTL = 5 * 60; // seconds to reuse the product list (new products and prices show within 5 minutes)
 const MAX = 12;
-const CACHE_KEY = "https://livecarnivore.org/__cache/shop-products-v2";
+const CACHE_KEY = "https://livecarnivore.org/__cache/shop-products-v3";
 
 let memo = { at: 0, list: null }; // per-isolate copy; the Cache API below covers the rest
 
