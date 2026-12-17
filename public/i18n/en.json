@@ -11,6 +11,7 @@
  "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.",
  "<b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.",
  "@{handle} on {platform}": "@{handle} on {platform}",
+ "A free online carnivore lifestyle community. Sign up for the January World Carnivore Month challenge, and find educational and lifestyle resources all year.": "A free online carnivore lifestyle community. Sign up for the January World Carnivore Month challenge, and find educational and lifestyle resources all year.",
  "A large community forum for everyday questions, meal photos and progress stories.": "A large community forum for everyday questions, meal photos and progress stories.",
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.",
  "About": "About",
@@ -106,7 +107,6 @@
  "Lion diet": "Lion diet",
  "Lion diet: beef, salt and water only": "Lion diet: beef, salt and water only",
  "Live Carnivore Community": "Live Carnivore Community",
- "Live Carnivore is built by <a href=\"https://jnsoundworx.com/\" target=\"_blank\" rel=\"noopener\">JNSoundWorx</a>. Not affiliated with any of the people or sites listed.": "Live Carnivore is built by <a href=\"https://jnsoundworx.com/\" target=\"_blank\" rel=\"noopener\">JNSoundWorx</a>. Not affiliated with any of the people or sites listed.",
  "Live Carnivore, back to top": "Live Carnivore, back to top",
  "Liver and other organs, if you like": "Liver and other organs, if you like",
  "Loose stools and constipation both happen early on. Loose stools often settle down as you adapt, or when you eat a little less added fat for a few days. Less frequent bowel movements are expected because there's no fiber, but they shouldn't be painful. See a doctor if you have severe stomach pain, blood in your stool, or diarrhea that lasts more than two days.": "Loose stools and constipation both happen early on. Loose stools often settle down as you adapt, or when you eat a little less added fat for a few days. Less frequent bowel movements are expected because there's no fiber, but they shouldn't be painful. See a doctor if you have severe stomach pain, blood in your stool, or diarrhea that lasts more than two days.",
@@ -241,5 +241,6 @@
  "seconds": "seconds",
  "states and regions": "states and regions",
  "{days} days until World Carnivore Month starts": "{days} days until World Carnivore Month starts",
- "{n} people here": "{n} people here"
+ "{n} people here": "{n} people here",
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed."
 }
