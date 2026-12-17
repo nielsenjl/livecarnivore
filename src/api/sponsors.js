@@ -2,7 +2,7 @@
 //
 // GET /api/sponsors -> {sponsors:[{id,business,website,tier,blurb,logo}]}  (approved sponsors only)
 //
-// Sponsors contact you by email. Once one has paid, add them in the Cloudflare dashboard:
+// Sponsors contact you by email. Once Jason approves one, add them in the Cloudflare dashboard:
 // D1 > your database > Console
 //   Add a sponsor:
 //     INSERT INTO cm_sponsors (business, website, email, tier, blurb, logo, status, created)
