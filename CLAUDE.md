@@ -29,7 +29,7 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 
 ## Rules
 - The public API omits emails and postal codes. Round both pin coordinates to the nearest half degree. City requires explicit opt-in on every submission.
-- Sponsors are added by hand in the D1 console after they pay (commands at the top of `src/api/sponsors.js`).
+- Sponsors are added by hand in the D1 console once Jason approves them (commands at the top of `src/api/sponsors.js`).
   The "This year's map is supported by" strip always shows, with a "Your business here" spot while there are fewer than 3 Featured sponsors.
 - Sponsorship pricing is not shown on the page for now: "coming soon", email for details.
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
