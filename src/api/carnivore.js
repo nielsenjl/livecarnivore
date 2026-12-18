@@ -161,7 +161,7 @@ async function geocode(cc, zip, countryName) {
 const HOSTS = ["livecarnivore.org", "www.livecarnivore.org"];
 // Staging sets TURNSTILE_HOSTNAMES = "any" because Cloudflare's test keys report the hostname "example.com".
 // Ask Cloudflare whether the "are you human" token from the form is genuine (each token works once).
-async function human(env, token, request) {
+export async function human(env, token, request) {
   if (!env.TURNSTILE_SECRET) return true; // not configured yet: don't block sign-ups
   if (!token || typeof token !== "string" || token.length > 2048) return false;
   const form = new FormData();
@@ -204,7 +204,7 @@ export async function editHash(email, code) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function ipHash(request) {
+export async function ipHash(request) {
   const ip = request.headers.get("cf-connecting-ip") || "0";
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("cm-salt-" + ip));
   return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");

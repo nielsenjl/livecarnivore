@@ -3,6 +3,7 @@
 import { onRequest as participants, purgeRateLimit } from "./api/carnivore.js";
 import { onRequest as sponsors } from "./api/sponsors.js";
 import { onRequest as shop } from "./api/shop.js";
+import { onRequest as giveaway, purgeGiveaway } from "./api/giveaway.js";
 
 // Same security headers as public/_headers (which only covers static files).
 const SECURITY = {
@@ -18,7 +19,7 @@ const secure = (res) => {
   return out;
 };
 
-const routes = { "/api/carnivore": participants, "/api/sponsors": sponsors, "/api/shop": shop };
+const routes = { "/api/carnivore": participants, "/api/sponsors": sponsors, "/api/shop": shop, "/api/giveaway": giveaway };
 
 export default {
   async fetch(request, env, ctx) {
@@ -27,8 +28,10 @@ export default {
     if (handler) return secure(await handler({ request, env, ctx }));
     return env.ASSETS.fetch(request);
   },
-  // Cron trigger (wrangler.jsonc): delete scrambled IPs older than one hour, even when nobody signs up.
+  // Cron trigger (wrangler.jsonc): delete scrambled IPs older than one hour, even when nobody signs up,
+  // and giveaway entries 90 days after their giveaway ends.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(purgeRateLimit(env.DB));
+    ctx.waitUntil(purgeGiveaway(env.DB));
   },
 };

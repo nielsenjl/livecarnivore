@@ -230,7 +230,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "XのBBQコミュニティによる1年分の燻製・グリル料理を、それぞれ作った人の投稿へのリンク付きでまとめたもの。Brisket Bowl、Rib Off、Chili Bowlの料理大会も載っています。すべてがカーニボア向けではないので、肉料理を選んでください。Erinnさんが共有。",
  "Erinn on X": "XのErinnさん",
  "View the recap": "まとめを見る",
- "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">概要</a> · <a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">概要</a> · <a href=\"/giveaway/\">プレゼント企画</a> · <a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "プライバシーと安全について",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>ピンを変更できるのはあなただけ</b>編集コードは暗号化した形でのみ保存し、コードそのものは保存しません。新しいコードは、ピンに登録済みのメールアドレスにだけ送られます。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>パスワードも支払いもなし</b>このサイトには乗っ取られるアカウントも、カード情報もありません。すべてのページはCloudflareを通じた安全な暗号化通信（HTTPS）を使い、ボット対策で偽の登録を防いでいます。",
@@ -243,5 +243,6 @@
  "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "無料・16歳以上が対象です。参加は任意で、地図とは別です。このサイトで入力した情報がサーバーと共有されることはありません。",
  "Back to top": "ページの先頭へ",
  "Menu": "メニュー",
- "What to eat and what to skip": "食べるもの・避けるもの"
+ "What to eat and what to skip": "食べるもの・避けるもの",
+ "Giveaway": "プレゼント企画"
 }

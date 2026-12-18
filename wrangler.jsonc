@@ -22,7 +22,8 @@
         { "binding": "DB", "database_name": "livecarnivore-staging", "database_id": "3a99ef71-8b3a-41ae-9978-1ea590eb73bc" }
       ],
       // Cloudflare's public Turnstile test secret: every check passes. Never use on production.
-      "vars": { "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA", "TURNSTILE_HOSTNAMES": "any" },
+      "vars": { "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA", "TURNSTILE_HOSTNAMES": "any", "GIVEAWAY_TEST": "1" },
+      // GIVEAWAY_TEST: staging accepts giveaway entries whatever the dates say (src/api/giveaway.js).
       "triggers": { "crons": ["*/15 * * * *"] },
       "observability": { "enabled": true }
     }
