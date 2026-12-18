@@ -1,19 +1,22 @@
 // Giveaway entries for livecarnivore.org/giveaway/
 // Stored in Cloudflare D1 (binding DB), table cm_giveaway. Nothing here is ever shown publicly.
 //
-// GET  /api/giveaway -> {id, open, status, starts, ends, prize, posts:[{platform, account, url}]}   (no entries, no counts)
-// POST /api/giveaway  JSON {email, platform, handle, adult, rules, website, turnstile} -> {ok, message}
+// GET  /api/giveaway -> {id, open, status, starts, ends, prize, post:{platform, account, url}, platforms:[...]}   (no entries, no counts)
+// POST /api/giveaway  JSON {email, platform, handle, post_url, adult, rules, website, turnstile} -> {ok, message}
+//      X: repost Jason's giveaway post (post_url not needed). Other platforms: the entrant makes their own public post
+//      sharing livecarnivore.org/giveaway and tagging a friend, and gives its link (post_url), so Jason can check it.
 //      The answer is the same for a new entry and a repeat one, and doesn't say whether the email is on the map,
 //      so it can't be used to look people up.
 //
-// To run a giveaway, fill in GIVEAWAY below (Jason supplies the prize, dates and a post link per platform) and push.
-// Entrants pick the platform they shared from; only platforms listed in GIVEAWAY.posts can be picked.
+// To run a giveaway, fill in GIVEAWAY below (Jason supplies the prize, dates and his X post link) and push.
+// Entrants pick the platform they shared on; only platforms listed in GIVEAWAY.platforms can be picked.
 // On staging the Worker var GIVEAWAY_TEST = "1" keeps entries open whatever the dates say.
 //
 // Picking a winner (D1 > livecarnivore > Console). Only entries whose email is also a pin on the map count:
-//   SELECT g.id, g.platform, g.handle FROM cm_giveaway_entries g JOIN cm_participants p ON p.email = g.email AND p.hidden = 0
+//   SELECT g.id, g.platform, g.handle, g.post_url FROM cm_giveaway_entries g JOIN cm_participants p ON p.email = g.email AND p.hidden = 0
 //    WHERE g.giveaway = 'wcm-2027' ORDER BY RANDOM() LIMIT 1;
-// Then check on that platform that this account reposted or shared the post and tagged a friend in a reply or comment.
+// Then check: on X, that this account reposted the post and tagged a friend in a reply; elsewhere, open post_url and check
+// it's their public post sharing the giveaway with a friend tagged.
 // If not, run it again. Contact the winner there, or email them (SELECT email FROM cm_giveaway_entries WHERE id = 123;).
 // Entries are deleted automatically 90 days after the giveaway ends (purgeGiveaway, run by the cron trigger).
 import { human, ipHash, purgeRateLimit } from "./carnivore.js";
@@ -24,13 +27,10 @@ export const GIVEAWAY = {
   starts: "2027-01-01T07:00:00Z",
   ends: "2027-02-01T06:59:59Z",
   prize: "",     // e.g. "A Live Carnivore™ shirt and a $50 gift card". Empty = "Prize announced soon".
-  // One giveaway post per platform. url empty = "post coming soon" on the page; entries are still accepted.
-  //   X:         https://x.com/jthecarnivore/status/123
-  //   Instagram: https://www.instagram.com/p/AbC123/
-  posts: [
-    { platform: "x", account: "jthecarnivore", url: "" },
-    { platform: "instagram", account: "", url: "" },
-  ],
+  // Jason's giveaway post on X, e.g. https://x.com/jthecarnivore/status/123. url empty = "post coming soon".
+  post: { platform: "x", account: "jthecarnivore", url: "" },
+  // Where people can enter from. X = repost the post above; the rest = share the giveaway in their own post.
+  platforms: ["x", "instagram", "facebook", "threads", "tiktok"],
 };
 export const PLATFORMS = {
   x: { name: "X", re: /^[A-Za-z0-9_]{1,15}$/, host: /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\//i },
@@ -40,6 +40,14 @@ export const PLATFORMS = {
   facebook: { name: "Facebook", re: /^[A-Za-z0-9.]{5,50}$/, host: /^(?:https?:\/\/)?(?:www\.|m\.)?facebook\.com\//i },
 };
 const KEEP_DAYS = 90;
+
+// A link to the entrant's own post on that platform (https only, on the platform's own site).
+export function postLink(platform, v) {
+  const p = PLATFORMS[platform];
+  const u = String(v == null ? "" : v).trim();
+  if (!p || u.length > 300 || !/^https:\/\/[^\s<>"]+$/.test(u) || !p.host.test(u)) return "";
+  return u;
+}
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -66,6 +74,7 @@ async function schema(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS cm_giveaway_entries (
     id INTEGER PRIMARY KEY AUTOINCREMENT, giveaway TEXT NOT NULL, email TEXT NOT NULL, platform TEXT NOT NULL, handle TEXT NOT NULL,
     created TEXT, expires TEXT, UNIQUE (giveaway, email))`).run();
+  try { await db.prepare("ALTER TABLE cm_giveaway_entries ADD COLUMN post_url TEXT").run(); } catch (e) {} // already there
   await db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)").run();
 }
 
@@ -83,13 +92,13 @@ function notify(env, ctx, content) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(send);
 }
 
-export const ENTERED = "You're entered! Make sure you've also shared our giveaway post and tagged a carnivore friend in a reply or comment. Your entry only counts if this email is on the map.";
+export const ENTERED = "You're entered! Keep your post up and your carnivore friend tagged until the winner is announced. Your entry only counts if this email is on the map.";
 
 export async function onRequest({ request, env, ctx }) {
   const g = GIVEAWAY;
   const st = status(g, Date.now(), env.GIVEAWAY_TEST === "1");
   if (request.method === "GET")
-    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, posts: g.posts });
+    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, post: g.post, platforms: g.platforms });
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   if (!env.DB) return json({ error: "not configured" }, 503);
 
@@ -99,11 +108,13 @@ export async function onRequest({ request, env, ctx }) {
   if (st !== "open") return json({ error: st === "soon" ? "The giveaway hasn't started yet." : "This giveaway has ended. Thanks for taking part!" }, 403);
 
   const email = clean(b.email, 120).toLowerCase();
-  const platform = g.posts.some((p) => p.platform === b.platform) ? b.platform : "";
+  const platform = g.platforms.includes(b.platform) && PLATFORMS[b.platform] ? b.platform : "";
   const h = socialHandle(platform, b.handle);
+  const link = platform === g.post.platform ? "" : postLink(platform, b.post_url);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter the email you used to join the map." }, 400);
   if (!platform) return json({ error: "Please choose where you shared the post." }, 400);
   if (!h) return json({ error: "Please enter your handle on that site, like @yourname." }, 400);
+  if (platform !== g.post.platform && !link) return json({ error: "Please paste the link to your post, so we can find it." }, 400);
   if (b.adult !== true) return json({ error: "Please confirm you're 18 or older and live where the giveaway is open." }, 400);
   if (b.rules !== true) return json({ error: "Please tick the box to agree to the Official Rules." }, 400);
   if (!(await human(env, b.turnstile, request)))
@@ -119,8 +130,8 @@ export async function onRequest({ request, env, ctx }) {
 
   const expires = new Date(Date.parse(g.ends) + KEEP_DAYS * 864e5).toISOString();
   // One entry per email. A repeat entry changes nothing (so nobody can swap someone else's handle).
-  const r = await db.prepare("INSERT INTO cm_giveaway_entries (giveaway, email, platform, handle, created, expires) VALUES (?,?,?,?,?,?) ON CONFLICT (giveaway, email) DO NOTHING")
-    .bind(g.id, email, platform, h, new Date(now).toISOString(), expires).run();
+  const r = await db.prepare("INSERT INTO cm_giveaway_entries (giveaway, email, platform, handle, post_url, created, expires) VALUES (?,?,?,?,?,?,?) ON CONFLICT (giveaway, email) DO NOTHING")
+    .bind(g.id, email, platform, h, link || null, new Date(now).toISOString(), expires).run();
   const added = r && (r.meta ? r.meta.changes : r.changes);
   if (added) notify(env, ctx, "🎁 **New giveaway entry.**");
   return json({ ok: true, message: ENTERED });
