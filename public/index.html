@@ -39,7 +39,7 @@
 [hidden]{display:none!important}
 img.fl{width:21px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(42,29,23,.25)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-section[id],#join,#safety,#people,#about,#faq,#resources,h3.cat,#sponsors{scroll-margin-top:76px}
+section[id],#join,#safety,#people,#about,#faq,#resources,h3.cat,#partners,#sponsors{scroll-margin-top:76px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.6;
   background-image:radial-gradient(rgba(122,31,26,.035) 1px,transparent 1px),radial-gradient(rgba(42,29,23,.03) 1px,transparent 1px);
   background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
@@ -250,17 +250,21 @@ a.voice.add:hover{background:rgba(243,233,220,.7)}
 .supported{padding:28px 0;border-bottom:1px solid var(--rule);background:rgba(243,233,220,.55)}
 .supported .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .supported .lbl{font-size:16px;color:var(--ink-soft);flex:none}
-.feat-row{display:flex;gap:16px;flex-wrap:wrap;flex:1}
-.feat{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;background:var(--fat);border:2px solid var(--ink);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 var(--ink);flex:1 1 250px;max-width:380px}
-.feat:hover{color:var(--ink);transform:translateY(-1px)}
-.feat .logo{width:56px;height:56px;flex:none}
-.feat .logo.wide{width:150px}
+.marquee{flex:1;min-width:0;align-self:stretch;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-set{display:flex;gap:22px;padding-right:22px}
+.mq-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:180px;text-decoration:none;color:var(--ink-soft)}
+.mq-item .logo{width:180px;height:64px;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
+.mq-item .logo img{padding:6px 10px}
+.mq-item small{font-size:13px;line-height:1.2;text-align:center}
+.mq-item:hover,.mq-item:focus-visible{color:var(--ink)}
+.mq-item:hover .logo,.mq-item:focus-visible .logo{filter:none;opacity:1}
+.mq-item.add .logo{background:transparent;border:2px dashed var(--twine);filter:none;opacity:.8;color:var(--ink-soft);font-size:15px;font-family:var(--text);font-weight:700;text-align:center;line-height:1.15;padding:0 10px}
+.mq-item.add:hover .logo{background:var(--fat);color:var(--blood)}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none;width:auto;flex-wrap:wrap}.mq-set[aria-hidden]{display:none}.marquee{-webkit-mask-image:none;mask-image:none}}
 .logo.wide img{padding:4px 6px}
-.feat.add{background:transparent;border-style:dashed;box-shadow:none}
-.feat.add .logo{background:transparent;border:2px dashed var(--twine);font-size:34px}
-.feat.add:hover{background:var(--fat)}
-.feat b{display:block;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05}
-.feat span{font-size:14px;color:var(--ink-soft);line-height:1.35;display:block}
 .logo{display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--paper);overflow:hidden;font-family:var(--display);font-weight:900;color:var(--blood);font-size:24px}
 .logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .sp-now{margin:36px 0 64px}
@@ -296,7 +300,7 @@ a.voice.add:hover{background:rgba(243,233,220,.7)}
 .steps b{display:block;font-family:var(--display);font-weight:800;font-size:22px}
 textarea{font:inherit;font-size:17px;padding:11px 14px;border:none;border-bottom:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:6px 6px 0 0;width:100%;resize:vertical;min-height:90px}
 textarea:focus{outline:none;border-bottom-color:var(--blood);background:#E9DAC4}
-@media (max-width:980px){.tags{grid-template-columns:1fr}.supported .wrap{flex-direction:column;align-items:flex-start}}
+@media (max-width:980px){.tags{grid-template-columns:1fr}.supported .wrap{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:16px}.supported .marquee{width:100%;flex:none}}
 
 footer{padding:48px 0 64px;font-size:15px;color:var(--ink-soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -312,7 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .bar nav{order:3;width:100%;margin:0 -28px;padding:2px 28px 10px;gap:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .bar nav::-webkit-scrollbar{display:none}
   .bar nav a{white-space:nowrap;font-size:15px}
-  section[id],#join,#safety,#people,#about,#faq,#resources,h3.cat,#sponsors{scroll-margin-top:110px}
+  section[id],#join,#safety,#people,#about,#faq,#resources,h3.cat,#partners,#sponsors{scroll-margin-top:110px}
 }
 @media (max-width:560px){
   body{font-size:17px}
@@ -396,7 +400,7 @@ details.fold-all>summary h3.cat{margin:0;padding:18px 0;font-size:30px}
   .bar nav a{font-size:19px;padding:12px 0;border-bottom:1px solid var(--rule)}
   .bar nav a:last-child{border-bottom:0}
   .bar.open .menu-btn{background:var(--ink);color:var(--fat);border-color:var(--ink)}
-  section[id],#join,#safety,#people,#about,#faq,#resources,h3.cat,#sponsors{scroll-margin-top:72px}
+  section[id],#join,#safety,#people,#about,#faq,#resources,h3.cat,#partners,#sponsors{scroll-margin-top:72px}
   /* the numbers sit under the dates, on the first screen */
   .tally{order:1;padding:14px 0 0}
   .already-note,#clock,.hero-actions{order:2}
@@ -432,7 +436,7 @@ LIVE CARNIVORE™</a>
 <a href="#about">What is it?</a>
 <a href="#faq">Questions</a>
 <a href="#resources">Resources</a>
-<a class="menu-only" href="#sponsors">Sponsors</a>
+<a class="menu-only" href="#partners">Partners</a>
 <a href="/shop/">Shop</a>
 <a class="menu-only" href="/giveaway/">Giveaway</a>
 <a class="menu-only" href="/about/">About</a>
@@ -486,7 +490,7 @@ LIVE CARNIVORE™</a>
 <div class="supported" id="supported">
 <div class="wrap">
 <span class="lbl">This year's map is supported by</span>
-<div class="feat-row" id="feat-row"><a class="feat add" href="mailto:contact@livecarnivore.org?subject=Sponsoring%20World%20Carnivore%20Month"><div class="logo" aria-hidden="true">+</div><div><b>Your business here</b><span>Email us to put your business in this spot</span></div></a></div>
+<div class="marquee" id="marquee"><div class="mq-track" id="mq-track"><div class="mq-set"><a class="mq-item add" href="#partners"><div class="logo">Your logo here</div><small>Become a partner</small></a></div></div></div>
 </div>
 </div>
 
@@ -502,7 +506,7 @@ LIVE CARNIVORE™</a>
 <summary><h3 class="safe-h">Your privacy and safety</h3></summary>
 <ul class="join-points">
 <li><b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.</li>
-<li><b>Your email stays private</b>It's never shown on the page or given to sponsors. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.</li>
+<li><b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.</li>
 <li><b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as "Anonymous carnivore".</li>
 <li><b>No ads, no tracking</b>We never sell or share your information. <a href="/privacy/">Read the Privacy Policy</a>.</li>
 <li><b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.</li>
@@ -712,7 +716,7 @@ LIVE CARNIVORE™</a>
 <details class="res-group fold-all">
 <summary><h3 class="cat" id="res-meat">Where to buy meat</h3></summary>
 <div class="voices">
-<div class="voice"><h3>Bug Out Ranch Beef</h3><p>Texas beef and pork raised on their ranch, shipped every Monday. Also a sponsor of this year's map.</p><div class="links"><a href="https://bugoutranchbeef.com/" target="_blank" rel="noopener">Shop</a></div></div>
+<div class="voice"><h3>Bug Out Ranch Beef</h3><p>Texas beef and pork raised on their ranch, shipped every Monday. Also a partner of this year's map.</p><div class="links"><a href="https://bugoutranchbeef.com/" target="_blank" rel="noopener">Shop</a></div></div>
 <a class="voice add" href="mailto:contact@livecarnivore.org?subject=Get%20listed%20on%20Live%20Carnivore%3A%20Where%20to%20buy%20meat"><h3>Get listed here</h3><p>Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.</p><span class="go">Email contact@livecarnivore.org</span></a>
 </div>
 </details>
@@ -727,17 +731,19 @@ LIVE CARNIVORE™</a>
 </div>
 </section>
 
-<section class="block" id="sponsors">
+<section class="block" id="partners">
+<span id="sponsors" aria-hidden="true"></span>
 <div class="wrap">
-<h2>Sponsors</h2>
-<p class="lede">These businesses support Live Carnivore and help it grow. Taking part stays free for everyone.</p>
+<h2>Partners</h2>
+<p class="lede">These businesses partner with Live Carnivore and help it grow. Taking part stays free for everyone.</p>
 <div class="sp-now" id="sp-now"></div>
 
 <div class="sp-contact">
-<h3 style="font-size:40px;margin-bottom:10px">Become a sponsor</h3>
-<p>Sponsorships are coming soon. Ranches, butchers, meat delivery, salt, cookware, coaches and local restaurants are a natural fit for people spending a month eating meat. Email us for details and we'll get back to you.</p>
-<a class="btn" href="mailto:contact@livecarnivore.org?subject=Sponsoring%20World%20Carnivore%20Month">Email for details</a>
-<p style="margin-top:18px;font-size:16px;color:var(--ink-soft)">Sponsorship doesn't change anything else on this page. Sponsors don't get participants' emails or locations, and they don't review the health information.</p>
+<h3 style="font-size:40px;margin-bottom:10px">Become a partner</h3>
+<p>Partnerships are coming soon. Ranches, butchers, meat delivery, salt, cookware, coaches and local restaurants are a natural fit for people spending a month eating meat. Partners help each other out, for example by sharing links, cross-promoting or offering our community a discount code. Email us for details and we'll get back to you.</p>
+<p>Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.</p>
+<a class="btn" href="mailto:contact@livecarnivore.org?subject=Partnering%20with%20Live%20Carnivore">Email for details</a>
+<p style="margin-top:18px;font-size:16px;color:var(--ink-soft)">Being a partner doesn't change anything else on this page. Partners don't get participants' emails or locations, and they don't review the health information.</p>
 </div>
 </div>
 </section>
@@ -1213,7 +1219,7 @@ $('form').addEventListener('submit',function(e){
 });
 
 /* ---------- sponsors ---------- */
-var sponsors=[],MAIL='mailto:contact@livecarnivore.org?subject=Sponsoring%20World%20Carnivore%20Month';
+var sponsors=[],MAIL='mailto:contact@livecarnivore.org?subject=Partnering%20with%20Live%20Carnivore';
 var SAMPLE_SP=[
   {id:-1,business:'Sample Ranch Co.',website:'https://example.com',tier:'featured',blurb:'Grass-fed beef boxes shipped from the ranch',logo:''},
   {id:-2,business:'Sample Butcher Shop',website:'https://example.com',tier:'featured',blurb:'Whole-animal butchery, local delivery',logo:''},
@@ -1230,13 +1236,18 @@ document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='I
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.ini!=null){var sp=document.createElement('span');sp.textContent=t.dataset.ini;t.replaceWith(sp);}},true);
 function renderSponsors(){
   var feat=sponsors.filter(function(s){return s.tier==='featured';}),part=sponsors.filter(function(s){return s.tier==='partner';}),sup=sponsors.filter(function(s){return s.tier==='supporter';});
-  $('feat-row').innerHTML=feat.map(function(s){return '<a class="feat" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<div><b>'+esc(s.business)+'</b><span>'+esc(s.blurb||'')+'</span></div></a>';}).join('')
-    +(feat.length<3?'<a class="feat add" href="'+MAIL+'"><div class="logo" aria-hidden="true">+</div><div><b>'+T('Your business here')+'</b><span>'+T('Email us to put your business in this spot')+'</span></div></a>':'');
-  var big=feat.concat(part),html='';
-  if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<a class="sp-card'+(s.tier==='featured'?' featured':'')+'" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?T('Featured sponsor'):T('Partner'))+'</small></a>';}).join('')+'</div>';
+  var spon=sponsors.filter(function(s){return s.tier==='sponsor';}),strip=feat.concat(part,spon);
+  var one=strip.map(function(s){return '<a class="mq-item" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<small>'+esc(s.business)+'</small></a>';}).join('')
+    +'<a class="mq-item add" href="#partners"><div class="logo">'+T('Your logo here')+'</div><small>'+T('Become a partner')+'</small></a>';
+  /* the set repeats so the strip is never empty while it scrolls; copies are hidden from screen readers and the keyboard */
+  var reps=Math.max(2,Math.ceil(2200/((strip.length+1)*202))),sets='';
+  for(var i=0;i<reps*2;i++)sets+='<div class="mq-set"'+(i?' aria-hidden="true" inert':'')+'>'+one+'</div>';
+  $('mq-track').innerHTML=sets;
+  var big=feat.concat(part,spon),html='';
+  if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<a class="sp-card'+(s.tier==='featured'?' featured':'')+'" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?T('Featured partner'):s.tier==='sponsor'?T('Sponsor'):T('Partner'))+'</small></a>';}).join('')+'</div>';
   if(sup.length)html+='<p class="sp-supporters"><b>'+T('Supporters:')+'</b> '+sup.map(function(s){return '<a href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+esc(s.business)+'</a>';}).join(' ')+'</p>';
   
-  if(DEMO&&sponsors.length)html='<p style="color:var(--ink-soft);font-size:15px">'+T('These are sample sponsors for the demo.')+'</p>'+html;
+  if(DEMO&&sponsors.length)html='<p style="color:var(--ink-soft);font-size:15px">'+T('These are sample partners for the demo.')+'</p>'+html;
   $('sp-now').innerHTML=html;
 }
 function loadSponsors(){

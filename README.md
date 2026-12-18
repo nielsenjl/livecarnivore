@@ -24,7 +24,7 @@
 | Homepage, map, signup, search and participant list | [public/index.html](public/index.html) |
 | Worker routes and static assets | [src/worker.js](src/worker.js) |
 | Registration and public participant responses | [src/api/carnivore.js](src/api/carnivore.js) |
-| Sponsor data | [src/api/sponsors.js](src/api/sponsors.js) |
+| Partner data (shown as "Partners") | [src/api/sponsors.js](src/api/sponsors.js) |
 | Visitor disclosures | [Privacy](public/privacy/index.html) and [Terms](public/terms/index.html) |
 | Worker environments and D1 bindings | [wrangler.jsonc](wrangler.jsonc) |
 
