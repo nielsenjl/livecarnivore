@@ -40,13 +40,13 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 - Sign-up is 16+ (checkbox). Pins are kept until removal is requested, or at most two years after the person's last event.
 
 ## Giveaway (/giveaway/)
-- Settings (prize, dates, Jason's X post link, allowed platforms) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.
-  The Official Rules (`public/giveaway/rules/`) are static: update the prize, value and dates there too.
-- Goal (Jason, 2026-12-18): giveaway only happens if `GIVEAWAY.goal` (500) people are on the map when entries close. The page shows the public map count; the rules say no drawing otherwise.
-- X entrants repost Jason's post (he has no Instagram/Facebook); on Instagram, Facebook, Threads or TikTok entrants make their own post with the giveaway link and give its link.
-- Entries (email + platform + handle + post link) go in D1 table `cm_giveaway_entries`, never shown publicly, deleted 90 days after the giveaway ends (cron).
-  Staging var `GIVEAWAY_TEST=1` keeps entries open whatever the dates. One entry per email; a repeat changes nothing.
-- Reposts and tags are checked by hand on the winner's platform when the winner is drawn (the X and Instagram APIs aren't used). Draw query is at the top of `src/api/giveaway.js`.
+- Settings (prize, dates, goal, howToEnter switch) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.
+  The Official Rules (`public/giveaway/rules/`) are static: update the prize and dates there too.
+- Goal (Jason, 2026-12-18): giveaway only happens if `GIVEAWAY.goal` (500) people are on the map when entries close. Homepage and giveaway page show the public map count.
+- Entry (Jason, 2026-12-18, after Grok's review of X's promotion rules): join the map + entry form on the site. No repost, like or tag is required; sharing is optional and gives no extra entries.
+- Entries (email + optional X handle) go in D1 table `cm_giveaway_signups`, never shown publicly, deleted 90 days after the giveaway ends (cron).
+  Staging var `GIVEAWAY_TEST=1` shows the steps and keeps entries open whatever the dates. One entry per email; a repeat changes nothing.
+- `howToEnter: false` (live now): page says "How to enter: coming soon" and entries are refused. Draw query is at the top of `src/api/giveaway.js`.
 
 ## Contact
 Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
