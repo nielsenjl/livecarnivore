@@ -244,5 +244,11 @@
  "Back to top": "Nach oben",
  "Menu": "Menü",
  "What to eat and what to skip": "Was du isst und was du weglässt",
- "Giveaway": "Gewinnspiel"
+ "Giveaway": "Gewinnspiel",
+ "Goal to GIVEAWAY!": "Ziel: GEWINNSPIEL!",
+ "How to enter": "So machst du mit",
+ "People on the map toward the giveaway goal": "Personen auf der Karte bis zum Gewinnspiel-Ziel",
+ "We made it! The giveaway is on.": "Geschafft! Das Gewinnspiel findet statt.",
+ "When 500 people are on the map, we give away a prize worth $150 to $200.": "Sobald 500 Menschen auf der Karte sind, verlosen wir einen Preis im Wert von 150 bis 200 US-Dollar.",
+ "{n} more people on the map unlocks a giveaway worth $150 to $200.": "Noch {n} Menschen auf der Karte, dann gibt es ein Gewinnspiel im Wert von 150 bis 200 US-Dollar."
 }
