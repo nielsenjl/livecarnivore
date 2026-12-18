@@ -44,7 +44,6 @@
  "Eggs": "Ägg",
  "Email <small>(private, never shown)</small>": "E-post <small>(privat, visas aldrig)</small>",
  "Email for details": "Mejla för mer info",
- "Email us to put your business in this spot": "Mejla oss för att få med ditt företag här",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "Skriv ett kanadensiskt postnummer eller dess tre första tecken.",
  "Enter a valid email, so you can update your pin later.": "Skriv en giltig e-postadress så att du kan ändra din nål senare.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Världskarta över deltagarna. Dra för att snurra jordgloben, scrolla eller nyp för att zooma.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Du kan fortfarande <a href=\"#join\">gå med</a>, söka på namn och se <a href=\"#people\">alla som deltar</a>.",
- "Your business here": "Ditt företag här",
  "Your handle": "Ditt användarnamn",
  "Your sign-up didn’t go through. Check your connection and try again.": "Din anmälan gick inte igenom. Kontrollera anslutningen och försök igen.",
  "Your sign-up didn’t go through. Try again.": "Din anmälan gick inte igenom. Försök igen.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "{n} personer till på kartan låser upp en tävling värd 100 till 150 dollar.",
  "How to enter": "Så är du med",
  "Tap a number to zoom in": "Tryck på en siffra för att zooma in",
- "Click a number to zoom in": "Klicka på en siffra för att zooma in"
+ "Click a number to zoom in": "Klicka på en siffra för att zooma in",
+ "Your logo here": "Din logga här",
+ "Sponsor": "Sponsor",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vill du hellre sponsra? Företag kan också sponsra genom att skänka en produkt, till exempel ett pris till någon av våra tävlingar."
 }

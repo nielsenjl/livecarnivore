@@ -44,7 +44,6 @@
  "Eggs": "Eier",
  "Email <small>(private, never shown)</small>": "E-Mail <small>(privat, wird nie angezeigt)</small>",
  "Email for details": "Details per E-Mail",
- "Email us to put your business in this spot": "Schreib uns, um dein Unternehmen hier zu zeigen",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "Gib eine kanadische Postleitzahl oder ihre ersten drei Zeichen ein.",
  "Enter a valid email, so you can update your pin later.": "Gib eine gültige E-Mail-Adresse ein, damit du deine Markierung später ändern kannst.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Weltkarte der Teilnehmer. Ziehen dreht den Globus, scrollen oder zwei Finger zoomen.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Du kannst trotzdem <a href=\"#join\">mitmachen</a>, nach Namen suchen und sehen, <a href=\"#people\">wer dabei ist</a>.",
- "Your business here": "Dein Unternehmen hier",
  "Your handle": "Dein Name",
  "Your sign-up didn’t go through. Check your connection and try again.": "Deine Anmeldung hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
  "Your sign-up didn’t go through. Try again.": "Deine Anmeldung hat nicht geklappt. Versuch es noch einmal.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Noch {n} Menschen auf der Karte, dann gibt es ein Gewinnspiel im Wert von 100 bis 150 US-Dollar.",
  "How to enter": "So machst du mit",
  "Tap a number to zoom in": "Tippe auf eine Zahl zum Zoomen",
- "Click a number to zoom in": "Klicke auf eine Zahl zum Zoomen"
+ "Click a number to zoom in": "Klicke auf eine Zahl zum Zoomen",
+ "Your logo here": "Dein Logo hier",
+ "Sponsor": "Sponsor",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Lieber sponsern? Unternehmen können auch sponsern, indem sie ein Produkt spenden, zum Beispiel einen Preis für eines unserer Gewinnspiele."
 }

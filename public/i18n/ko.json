@@ -44,7 +44,6 @@
  "Eggs": "달걀",
  "Email <small>(private, never shown)</small>": "이메일 <small>(비공개, 표시되지 않음)</small>",
  "Email for details": "메일로 문의하기",
- "Email us to put your business in this spot": "이 자리에 사업체를 올리려면 메일 주세요",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "캐나다 우편번호 또는 앞 세 자리를 입력하세요.",
  "Enter a valid email, so you can update your pin later.": "나중에 핀을 수정할 수 있도록 올바른 이메일을 입력하세요.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "참여자 세계 지도. 드래그해서 지구본을 돌리고, 스크롤하거나 두 손가락으로 확대하세요.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "그래도 <a href=\"#join\">참여하기</a>, 이름 검색, <a href=\"#people\">참여자 목록</a> 보기는 할 수 있어요.",
- "Your business here": "여기에 사업체를 소개하세요",
  "Your handle": "아이디",
  "Your sign-up didn’t go through. Check your connection and try again.": "참여가 완료되지 않았어요. 연결을 확인하고 다시 시도해 주세요.",
  "Your sign-up didn’t go through. Try again.": "참여가 완료되지 않았어요. 다시 시도해 주세요.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "지도에 {n}명이 더 모이면 100~150달러 상당의 경품 이벤트가 열립니다.",
  "How to enter": "참여 방법",
  "Tap a number to zoom in": "숫자를 탭하면 확대돼요",
- "Click a number to zoom in": "숫자를 클릭하면 확대돼요"
+ "Click a number to zoom in": "숫자를 클릭하면 확대돼요",
+ "Your logo here": "여기에 로고를",
+ "Sponsor": "스폰서",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "스폰서를 원하시나요? 경품 이벤트 상품처럼 제품을 기증하는 방식으로도 스폰서가 될 수 있어요."
 }

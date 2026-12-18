@@ -44,7 +44,6 @@
  "Eggs": "卵",
  "Email <small>(private, never shown)</small>": "メールアドレス <small>（非公開、表示されません）</small>",
  "Email for details": "メールで問い合わせる",
- "Email us to put your business in this spot": "この枠にあなたのビジネスを載せたい方はメールでご連絡ください",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "カナダの郵便番号、またはその最初の3文字を入力してください。",
  "Enter a valid email, so you can update your pin later.": "あとでピンを更新できるよう、有効なメールアドレスを入力してください。",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "参加者の世界地図。ドラッグで地球儀を回転、スクロールやピンチでズームできます。",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "それでも<a href=\"#join\">参加登録</a>や名前での検索、<a href=\"#people\">参加者一覧</a>の閲覧はできます。",
- "Your business here": "あなたのビジネスをここに",
  "Your handle": "ユーザー名",
  "Your sign-up didn’t go through. Check your connection and try again.": "登録できませんでした。接続を確認して、もう一度お試しください。",
  "Your sign-up didn’t go through. Try again.": "登録できませんでした。もう一度お試しください。",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "あと{n}人が地図に参加すると、100〜150ドル相当のプレゼント企画が始まります。",
  "How to enter": "応募方法",
  "Tap a number to zoom in": "数字をタップで拡大",
- "Click a number to zoom in": "数字をクリックで拡大"
+ "Click a number to zoom in": "数字をクリックで拡大",
+ "Your logo here": "ここにあなたのロゴ",
+ "Sponsor": "スポンサー",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "スポンサーをご希望ですか？プレゼント企画の賞品など、商品の提供によるスポンサーも受け付けています。"
 }

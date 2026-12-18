@@ -44,7 +44,6 @@
  "Eggs": "Uova",
  "Email <small>(private, never shown)</small>": "Email <small>(privata, mai mostrata)</small>",
  "Email for details": "Chiedi i dettagli",
- "Email us to put your business in this spot": "Scrivici per mettere la tua attività in questo spazio",
  "Enter": "Invio",
  "Enter a Canadian postal code or its first three characters.": "Inserisci un codice postale canadese o i suoi primi tre caratteri.",
  "Enter a valid email, so you can update your pin later.": "Inserisci un’email valida, così potrai aggiornare il segnaposto in seguito.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Mappa del mondo dei partecipanti. Trascina per ruotare il globo; scorri o pizzica per lo zoom.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Puoi comunque <a href=\"#join\">iscriverti</a>, cercare per nome e vedere <a href=\"#people\">tutti i partecipanti</a>.",
- "Your business here": "La tua attività qui",
  "Your handle": "Il tuo profilo",
  "Your sign-up didn’t go through. Check your connection and try again.": "La tua iscrizione non è andata a buon fine. Controlla la connessione e riprova.",
  "Your sign-up didn’t go through. Try again.": "La tua iscrizione non è andata a buon fine. Riprova.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Mancano {n} persone sulla mappa per sbloccare un concorso da 100 a 150 dollari.",
  "How to enter": "Come partecipare",
  "Tap a number to zoom in": "Tocca un numero per ingrandire",
- "Click a number to zoom in": "Fai clic su un numero per ingrandire"
+ "Click a number to zoom in": "Fai clic su un numero per ingrandire",
+ "Your logo here": "Il tuo logo qui",
+ "Sponsor": "Sponsor",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Preferisci fare da sponsor? Le aziende possono anche sponsorizzare donando un prodotto, ad esempio un premio per uno dei nostri giveaway."
 }

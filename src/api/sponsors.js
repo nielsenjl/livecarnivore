@@ -8,7 +8,8 @@
 //     INSERT INTO cm_sponsors (business, website, email, tier, blurb, logo, status, created)
 //     VALUES ('Example Ranch', 'https://example.com', 'owner@example.com', 'partner',
 //             'Grass-fed beef shipped from our ranch', 'https://example.com/logo.png', 'approved', datetime('now'));
-//     tier is featured | partner | supporter ; logo can be '' for none
+//     tier is featured | partner | sponsor | supporter ; logo can be '' for none
+//     (the page calls featured/partner "Partners"; sponsor = gives products or prizes, never money)
 //   See everyone:      SELECT id,status,tier,business,website,email FROM cm_sponsors ORDER BY id DESC;
 //   Change level:      UPDATE cm_sponsors SET tier='featured' WHERE id=1;
 //   Take one down:     UPDATE cm_sponsors SET status='ended' WHERE id=1;
@@ -21,7 +22,7 @@ const json = (body, status = 200) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
-const TIERS = ["featured", "partner", "supporter"];
+const TIERS = ["featured", "partner", "sponsor", "supporter"];
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
 const url = (v) => {
   let s = clean(v, 300);
@@ -59,7 +60,7 @@ export async function onRequest({ request, env }) {
   if (request.method === "GET") {
     const { results } = await db.prepare(
       `SELECT id,business,website,tier,blurb,logo FROM cm_sponsors WHERE status='approved'
-       ORDER BY CASE tier WHEN 'featured' THEN 0 WHEN 'partner' THEN 1 ELSE 2 END, sort, id`
+       ORDER BY CASE tier WHEN 'featured' THEN 0 WHEN 'partner' THEN 1 WHEN 'sponsor' THEN 2 ELSE 3 END, sort, id`
     ).all();
     return json({ sponsors: results });
   }

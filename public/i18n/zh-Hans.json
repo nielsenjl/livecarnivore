@@ -44,7 +44,6 @@
  "Eggs": "鸡蛋",
  "Email <small>(private, never shown)</small>": "邮箱 <small>（保密，绝不显示）</small>",
  "Email for details": "发邮件了解详情",
- "Email us to put your business in this spot": "发邮件给我们，把你的商家放在这里",
  "Enter": "回车",
  "Enter a Canadian postal code or its first three characters.": "请输入加拿大邮政编码或其前三位。",
  "Enter a valid email, so you can update your pin later.": "请输入有效的邮箱，以便以后更新你的定位标记。",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "参与者世界地图。拖动可旋转地球仪，滚动或双指缩放可放大缩小。",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "你仍然可以<a href=\"#join\">报名</a>、按名字搜索，并查看<a href=\"#people\">所有参与者</a>。",
- "Your business here": "你的商家放这里",
  "Your handle": "你的账号",
  "Your sign-up didn’t go through. Check your connection and try again.": "报名没有成功。请检查网络连接后再试一次。",
  "Your sign-up didn’t go through. Try again.": "报名没有成功。请再试一次。",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "地图上再有 {n} 人加入，就能解锁价值 100 至 150 美元的抽奖活动。",
  "How to enter": "如何参加",
  "Tap a number to zoom in": "点按数字即可放大",
- "Click a number to zoom in": "点击数字即可放大"
+ "Click a number to zoom in": "点击数字即可放大",
+ "Your logo here": "你的标志放这里",
+ "Sponsor": "赞助商",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "想成为赞助商？商家也可以通过捐赠产品来赞助，比如为我们的抽奖活动提供奖品。"
 }

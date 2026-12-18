@@ -250,17 +250,21 @@ a.voice.add:hover{background:rgba(243,233,220,.7)}
 .supported{padding:28px 0;border-bottom:1px solid var(--rule);background:rgba(243,233,220,.55)}
 .supported .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .supported .lbl{font-size:16px;color:var(--ink-soft);flex:none}
-.feat-row{display:flex;gap:16px;flex-wrap:wrap;flex:1}
-.feat{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;background:var(--fat);border:2px solid var(--ink);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 var(--ink);flex:1 1 250px;max-width:380px}
-.feat:hover{color:var(--ink);transform:translateY(-1px)}
-.feat .logo{width:56px;height:56px;flex:none}
-.feat .logo.wide{width:150px}
+.marquee{flex:1;min-width:0;align-self:stretch;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-set{display:flex;gap:22px;padding-right:22px}
+.mq-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:180px;text-decoration:none;color:var(--ink-soft)}
+.mq-item .logo{width:180px;height:64px;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
+.mq-item .logo img{padding:6px 10px}
+.mq-item small{font-size:13px;line-height:1.2;text-align:center}
+.mq-item:hover,.mq-item:focus-visible{color:var(--ink)}
+.mq-item:hover .logo,.mq-item:focus-visible .logo{filter:none;opacity:1}
+.mq-item.add .logo{background:transparent;border:2px dashed var(--twine);filter:none;opacity:.8;color:var(--ink-soft);font-size:15px;font-family:var(--text);font-weight:700;text-align:center;line-height:1.15;padding:0 10px}
+.mq-item.add:hover .logo{background:var(--fat);color:var(--blood)}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none;width:auto;flex-wrap:wrap}.mq-set[aria-hidden]{display:none}.marquee{-webkit-mask-image:none;mask-image:none}}
 .logo.wide img{padding:4px 6px}
-.feat.add{background:transparent;border-style:dashed;box-shadow:none}
-.feat.add .logo{background:transparent;border:2px dashed var(--twine);font-size:34px}
-.feat.add:hover{background:var(--fat)}
-.feat b{display:block;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05}
-.feat span{font-size:14px;color:var(--ink-soft);line-height:1.35;display:block}
 .logo{display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--paper);overflow:hidden;font-family:var(--display);font-weight:900;color:var(--blood);font-size:24px}
 .logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .sp-now{margin:36px 0 64px}
@@ -486,7 +490,7 @@ LIVE CARNIVORE™</a>
 <div class="supported" id="supported">
 <div class="wrap">
 <span class="lbl">This year's map is supported by</span>
-<div class="feat-row" id="feat-row"><a class="feat add" href="mailto:contact@livecarnivore.org?subject=Partnering%20with%20Live%20Carnivore"><div class="logo" aria-hidden="true">+</div><div><b>Your business here</b><span>Email us to put your business in this spot</span></div></a></div>
+<div class="marquee" id="marquee"><div class="mq-track" id="mq-track"><div class="mq-set"><a class="mq-item add" href="#partners"><div class="logo">Your logo here</div><small>Become a partner</small></a></div></div></div>
 </div>
 </div>
 
@@ -737,6 +741,7 @@ LIVE CARNIVORE™</a>
 <div class="sp-contact">
 <h3 style="font-size:40px;margin-bottom:10px">Become a partner</h3>
 <p>Partnerships are coming soon. Ranches, butchers, meat delivery, salt, cookware, coaches and local restaurants are a natural fit for people spending a month eating meat. Partners help each other out, for example by sharing links, cross-promoting or offering our community a discount code. Email us for details and we'll get back to you.</p>
+<p>Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.</p>
 <a class="btn" href="mailto:contact@livecarnivore.org?subject=Partnering%20with%20Live%20Carnivore">Email for details</a>
 <p style="margin-top:18px;font-size:16px;color:var(--ink-soft)">Being a partner doesn't change anything else on this page. Partners don't get participants' emails or locations, and they don't review the health information.</p>
 </div>
@@ -1231,10 +1236,15 @@ document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='I
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.ini!=null){var sp=document.createElement('span');sp.textContent=t.dataset.ini;t.replaceWith(sp);}},true);
 function renderSponsors(){
   var feat=sponsors.filter(function(s){return s.tier==='featured';}),part=sponsors.filter(function(s){return s.tier==='partner';}),sup=sponsors.filter(function(s){return s.tier==='supporter';});
-  $('feat-row').innerHTML=feat.map(function(s){return '<a class="feat" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<div><b>'+esc(s.business)+'</b><span>'+esc(s.blurb||'')+'</span></div></a>';}).join('')
-    +(feat.length<3?'<a class="feat add" href="'+MAIL+'"><div class="logo" aria-hidden="true">+</div><div><b>'+T('Your business here')+'</b><span>'+T('Email us to put your business in this spot')+'</span></div></a>':'');
-  var big=feat.concat(part),html='';
-  if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<a class="sp-card'+(s.tier==='featured'?' featured':'')+'" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?T('Featured partner'):T('Partner'))+'</small></a>';}).join('')+'</div>';
+  var spon=sponsors.filter(function(s){return s.tier==='sponsor';}),strip=feat.concat(part,spon);
+  var one=strip.map(function(s){return '<a class="mq-item" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<small>'+esc(s.business)+'</small></a>';}).join('')
+    +'<a class="mq-item add" href="#partners"><div class="logo">'+T('Your logo here')+'</div><small>'+T('Become a partner')+'</small></a>';
+  /* the set repeats so the strip is never empty while it scrolls; copies are hidden from screen readers and the keyboard */
+  var reps=Math.max(2,Math.ceil(2200/((strip.length+1)*202))),sets='';
+  for(var i=0;i<reps*2;i++)sets+='<div class="mq-set"'+(i?' aria-hidden="true" inert':'')+'>'+one+'</div>';
+  $('mq-track').innerHTML=sets;
+  var big=feat.concat(part,spon),html='';
+  if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<a class="sp-card'+(s.tier==='featured'?' featured':'')+'" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?T('Featured partner'):s.tier==='sponsor'?T('Sponsor'):T('Partner'))+'</small></a>';}).join('')+'</div>';
   if(sup.length)html+='<p class="sp-supporters"><b>'+T('Supporters:')+'</b> '+sup.map(function(s){return '<a href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+esc(s.business)+'</a>';}).join(' ')+'</p>';
   
   if(DEMO&&sponsors.length)html='<p style="color:var(--ink-soft);font-size:15px">'+T('These are sample partners for the demo.')+'</p>'+html;
