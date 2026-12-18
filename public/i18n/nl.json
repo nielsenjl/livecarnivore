@@ -4,7 +4,7 @@
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>Een naam is optioneel</b>Gebruik een voornaam, een bijnaam of laat het leeg, dan verschijn je als ‘Anonieme carnivoor’.",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Geen advertenties, geen tracking</b>We verkopen of delen je gegevens nooit. <a href=\"/privacy/\">Lees het privacybeleid</a>.",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>Overleg eerst met je arts als een van deze punten voor jou geldt.</b> Je gebruikt medicijnen voor diabetes of bloeddruk: minder koolhydraten kan je bloedsuiker en bloeddruk snel verlagen, en je arts moet de dosering misschien al in de eerste dagen aanpassen. Stop nooit op eigen houtje met een voorgeschreven medicijn en verander de dosis niet zelf. Je bent zwanger of geeft borstvoeding, hebt een hartziekte, een nierziekte, jicht of galblaasproblemen, hebt een eetstoornis gehad of bent jonger dan 18.",
- "<b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>Je speld toont een ruim gebied</b>We ronden de locatie af op halve graden (ongeveer 55 km). Je speld kan in een naburig gebied verschijnen. Je postcode (of woonplaats, als je die invulde) komt niet op de openbare kaart.",
+ "<b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>Je speld toont een ruim gebied</b>We zetten je speld op het dichtstbijzijnde punt van een kaartraster. Meestal ligt die binnen 30 km van de postcode of woonplaats die je invulde, en nooit verder dan ongeveer 40 km. Hij kan in een naburig gebied verschijnen. Je postcode (of woonplaats, als je die invulde) komt niet op de openbare kaart.",
  "@{handle} on {platform}": "@{handle} op {platform}",
  "A large community forum for everyday questions, meal photos and progress stories.": "Een groot communityforum voor alledaagse vragen, foto’s van maaltijden en voortgangsverhalen.",
  "Adding your pin…": "Je speld wordt geplaatst…",
@@ -250,5 +250,7 @@
  "We made it! The giveaway is on.": "Gelukt! De winactie gaat door.",
  "When 500 people are on the map, we give away a prize worth $100 to $150.": "Zodra er 500 mensen op de kaart staan, geven we een prijs weg ter waarde van 100 tot 150 dollar.",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Nog {n} mensen op de kaart en de winactie ter waarde van 100 tot 150 dollar gaat door.",
- "How to enter": "Zo doe je mee"
+ "How to enter": "Zo doe je mee",
+ "Tap a number to zoom in": "Tik op een getal om in te zoomen",
+ "Click a number to zoom in": "Klik op een getal om in te zoomen"
 }
