@@ -77,7 +77,7 @@ test('entries need an email, both boxes ticked, and a valid X handle if one is g
 
 test('no entries before or after the giveaway on production', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-20T00:00:00Z') });
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-01T00:00:00Z') });
   assert.equal((await post({ DB }, {})).status, 403);
 });
 
