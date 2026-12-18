@@ -2,7 +2,7 @@
  "31 days.<span>Just meat.</span>": "31天。<span>只吃肉。</span>",
  "90-day challenge": "90天挑战",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名字可以不填</b>可以填名字、昵称，或者留空，这样会显示为“匿名食肉者”。",
- "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，没有跟踪</b>我们绝不出售或分享你的信息。<a href=\"/privacy/\">阅读隐私政策</a>。",
+ "<b>No ads, your data stays yours</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售或分享你的信息。<a href=\"/privacy/\">阅读隐私政策</a>。",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>如果以下任何一条适用于你，请先咨询医生。</b> 你在服用糖尿病或降压药物：减少碳水化合物可能会让血糖和血压迅速下降，医生可能需要在最初几天就调整剂量。切勿自行停用或更改处方药。你正在怀孕或哺乳，患有心脏病、肾病、痛风或胆囊疾病，曾有进食障碍，或未满18岁。",
  "<b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>你的定位标记只显示大致区域</b>我们会把标记移到地图网格上最近的点，通常距离你填写的邮政编码或城镇30公里以内，最远约40公里，所以标记可能出现在相邻区域。你的邮政编码（或你填写的城镇）不会出现在公开地图上。",
  "@{handle} on {platform}": "{platform} 上的 @{handle}",
