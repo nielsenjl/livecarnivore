@@ -30,9 +30,9 @@ export const GIVEAWAY = {
   prize: "",     // e.g. "ThermoWorks Thermapen ONE". Empty = "Prize announced soon".
   // The giveaway only happens if the map has at least this many people when entries close (Jason, 2026-12-18).
   goal: 500,
-  // false = the live page shows "How to enter: coming soon" and no entries are accepted (Jason, 2026-12-18).
-  // Set to true once Jason approves the steps, prize and rules.
-  howToEnter: false,
+  // true = the page shows the steps and form (Jason opened it, 2026-12-18); false = "How to enter: coming soon"
+  // and no entries are accepted. Entries are still only taken between starts and ends.
+  howToEnter: true,
 };
 const KEEP_DAYS = 90;
 

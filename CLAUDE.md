@@ -46,7 +46,7 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 - Entry (Jason, 2026-12-18, after Grok's review of X's promotion rules): join the map + entry form on the site. No repost, like or tag is required; sharing is optional and gives no extra entries.
 - Entries (email + optional X handle) go in D1 table `cm_giveaway_signups`, never shown publicly, deleted 90 days after the giveaway ends (cron).
   Staging var `GIVEAWAY_TEST=1` shows the steps and keeps entries open whatever the dates. One entry per email; a repeat changes nothing.
-- `howToEnter: false` (live now): page says "How to enter: coming soon" and entries are refused. Draw query is at the top of `src/api/giveaway.js`.
+- `howToEnter: true` since 2026-12-18 (Jason): steps and form are shown; entries are taken only between `starts` and `ends`. `false` = "How to enter: coming soon". Draw query is at the top of `src/api/giveaway.js`.
 
 ## Contact
 Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
