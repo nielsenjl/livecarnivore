@@ -967,7 +967,7 @@ function showInList(p){
   tr.classList.add('found');tr.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});tr.focus();
 }
 function initMap(){
-  $('map-hint').textContent=T('Tap or click a number to zoom in');
+  $('map-hint').textContent=window.matchMedia('(pointer: coarse)').matches?T('Tap a number to zoom in'):T('Click a number to zoom in');
   if(!window.maplibregl)return mapUnavailable('offline');
   map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:HOME.center,zoom:HOME.zoom,maxZoom:MAXZ,attributionControl:{compact:true},maxPitch:0,dragRotate:false,touchPitch:false,cooperativeGestures:window.matchMedia('(pointer: coarse)').matches?true:false});
   if(!window.matchMedia('(pointer: coarse)').matches)map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');

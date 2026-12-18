@@ -251,5 +251,6 @@
  "When 500 people are on the map, we give away a prize worth $100 to $150.": "地図の参加者が500人に達したら、100〜150ドル相当の賞品をプレゼントします。",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "あと{n}人が地図に参加すると、100〜150ドル相当のプレゼント企画が始まります。",
  "How to enter": "応募方法",
- "Tap or click a number to zoom in": "数字をタップまたはクリックで拡大"
+ "Tap a number to zoom in": "数字をタップで拡大",
+ "Click a number to zoom in": "数字をクリックで拡大"
 }
