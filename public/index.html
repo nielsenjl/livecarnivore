@@ -108,9 +108,9 @@ p{margin:0 0 16px;max-width:66ch}
 .globe::before{content:"";position:absolute;left:50%;top:50%;width:min(62%,62vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 34%,#F3E9DC,#E6D5BC 60%,#D4BC98);opacity:.7;animation:globe-wait 1.6s ease-in-out infinite alternate}
 .globe.ready::before,.no-map::before{display:none}
 @keyframes globe-wait{from{opacity:.35}to{opacity:.8}}
-.map-hint{position:absolute;left:18px;bottom:18px;z-index:4;background:rgba(243,233,220,.92);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink-soft);pointer-events:none;opacity:0;transition:opacity .4s}
+.map-hint{position:absolute;left:18px;top:80px;z-index:4;background:rgba(243,233,220,.92);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink-soft);pointer-events:none;opacity:0;transition:opacity .4s}
 .globe.ready .map-hint{opacity:1}
-.map-note:not(:empty)~.map-hint,.no-map .map-hint{display:none}
+.no-map .map-hint{display:none}
 @media (prefers-reduced-motion:reduce){.globe::before{animation:none}#map,.map-hint{transition:none}}
 .no-map .map-note,.no-map .reset{display:none}
 .map-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 24px 24px;text-align:center}
@@ -328,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .search{left:12px;right:12px;top:12px}
   .reset{top:68px;right:12px}
   .map-note{left:12px;bottom:12px;max-width:calc(100% - 24px);font-size:14px}
-  .map-hint{left:12px;bottom:12px;font-size:13px}
+  .map-hint{left:12px;top:76px;font-size:13px}
   .faq summary{font-size:23px}
   .filters input,.filters select{min-width:0;width:100%}
   .filters{width:100%}
