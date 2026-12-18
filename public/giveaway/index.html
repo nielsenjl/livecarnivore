@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giveaway — Live Carnivore</title>
+<meta name="description" content="The Live Carnivore World Carnivore Month giveaway. Free to enter: join the map, repost on X and tag a carnivore friend.">
+<link rel="canonical" href="https://livecarnivore.org/giveaway/">
+<meta property="og:title" content="Giveaway — Live Carnivore">
+<meta property="og:description" content="Free to enter: join the map, repost on X and tag a carnivore friend.">
+<meta property="og:url" content="https://livecarnivore.org/giveaway/">
+<meta property="og:image" content="https://livecarnivore.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E6D5BC">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E6D5BC;--fat:#F3E9DC;--ink:#2A1D17;--soft:#5A4636;--blood:#7A1F1A;--rule:rgba(42,29,23,.18);--display:"Big Shoulders Display",Impact,sans-serif;--text:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.65}
+a{color:var(--blood)}
+:focus-visible{outline:3px solid var(--blood);outline-offset:3px;border-radius:4px}
+.bar{border-bottom:1px solid var(--rule);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.brand{font-family:var(--display);font-weight:900;font-size:24px;color:var(--ink);text-decoration:none}
+.back{font-size:16px}
+.staging{background:var(--ink);color:var(--fat);text-align:center;font-size:14px;padding:6px}
+main{padding:56px 0 80px}
+.kicker{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--blood);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(56px,11vw,112px);line-height:.9;margin:0 0 16px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,44px);line-height:1.02;margin:64px 0 14px}
+p,li{max-width:66ch}
+.lede{font-size:21px;line-height:1.55;margin:0}
+.when{display:inline-block;margin:18px 0 0;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:16px}
+.prize{margin:32px 0 0;background:var(--ink);color:var(--fat);padding:26px 28px;border-radius:6px;box-shadow:12px 12px 0 var(--blood)}
+.prize small{display:block;font-size:15px;opacity:.8;letter-spacing:.04em;text-transform:uppercase}
+.prize b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.02;margin-top:4px}
+
+.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s;display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule)}
+.steps li{counter-increment:s;background:var(--fat);padding:22px 24px 22px 92px;position:relative;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:24px;top:14px;font-family:var(--display);font-weight:900;font-size:60px;line-height:1;color:var(--blood)}
+.steps h3{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05;margin:0 0 4px}
+.steps p{margin:0 0 12px}
+.btn{display:inline-block;background:var(--blood);color:var(--fat);text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blood);border:2px solid var(--blood);padding:9px 20px}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+
+form{margin:20px 0 0;background:var(--fat);border:2px solid var(--ink);padding:24px;border-radius:6px;max-width:620px}
+label.f{display:block;font-weight:600;margin:0 0 16px}
+label.f span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+input[type=email],input[type=text]{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:#fff;color:var(--ink)}
+label.check{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:16px;line-height:1.5}
+label.check input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--blood)}
+.hp{position:absolute;left:-9999px}
+.msg{margin:14px 0 0;font-weight:600}
+.msg.bad{color:var(--blood)}
+.closed{margin:20px 0 0;background:var(--fat);border-left:6px solid var(--blood);padding:16px 22px}
+.fine{font-size:15px;color:var(--soft);margin:44px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+.fine p{margin:0 0 10px}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color:var(--soft)}
+@media (max-width:560px){body{font-size:17px}.wrap{padding:0 18px}.lede{font-size:19px}.steps li{padding:18px 18px 18px 68px}.steps li::before{left:16px;font-size:46px}.prize{padding:20px;box-shadow:8px 8px 0 var(--blood)}form{padding:18px}}
+</style>
+</head>
+<body>
+<div class="staging" id="staging" hidden>Staging copy for testing. Entries here are test data.</div>
+<header class="bar"><div class="wrap"><a class="brand" href="/" aria-label="Live Carnivore home">LIVE CARNIVORE™</a><a class="back" href="/">Back to the map</a></div></header>
+<main class="wrap">
+<p class="kicker">World Carnivore Month</p>
+<h1>Giveaway</h1>
+<p class="lede">LIVE CARNIVORE™ is giving something away to celebrate World Carnivore Month. It's free to enter and takes three steps.</p>
+<span class="when" id="when">January 1 to 31, 2027</span>
+
+<div class="prize"><small>The prize</small><b id="prize">Prize announced soon</b></div>
+
+<h2>How to enter</h2>
+<ol class="steps">
+<li><h3>Join the map</h3>
+<p>Put your pin on the World Carnivore Month map. It's free, and only an approximate pin is shown. Already on the map? You're set.</p>
+<a class="btn ghost" href="/#join">Join the map</a></li>
+<li><h3>Repost our post on X</h3>
+<p>Repost the giveaway post from <a id="acct" href="https://x.com/jthecarnivore" target="_blank" rel="noopener">@jthecarnivore</a>.</p>
+<a class="btn ghost post" href="https://x.com/jthecarnivore" target="_blank" rel="noopener" aria-disabled="true">Post coming soon</a></li>
+<li><h3>Tag your favorite carnivore friend</h3>
+<p>Reply to the same post and tag a friend who eats carnivore, or one you'd like to cheer on.</p></li>
+</ol>
+
+<h2 id="enter">Then tell us it's you</h2>
+<p>So we can match you on X, give us the email you used on the map and your X handle. We never show either one on the site.</p>
+<form id="form" novalidate>
+<label class="f">Email you used to join the map<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+<label class="f">Your X handle<span>The account you reposted from</span><input type="text" name="x_handle" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="40"></label>
+<label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="adult"><span id="elig">I'm 18 or older and a legal resident of the 50 United States or Washington, D.C.</span></label>
+<label class="check"><input type="checkbox" name="rules"><span>I agree to the <a href="/giveaway/rules/">Official Rules</a>.</span></label>
+<div id="cf-turnstile"></div>
+<button class="btn" type="submit" id="go">Enter the giveaway</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</form>
+<div class="closed" id="closed" hidden></div>
+
+<div class="fine">
+<p><b>No purchase necessary.</b> Buying anything does not improve your chances. One entry per person. The winner is picked at random from eligible entries after the giveaway ends. We then check on X that the winner reposted and tagged a friend, and contact them on X or by email.</p>
+<p>This giveaway is run by Live Carnivore LLC. It is not sponsored, endorsed or run by X Corp. or any World Carnivore Month organizer. Full details are in the <a href="/giveaway/rules/">Official Rules</a> and our <a href="/privacy/">Privacy Policy</a>.</p>
+<p>Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Live Carnivore LLC. All rights reserved. · <a href="/">Map</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></div></footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile" async defer></script>
+<script>
+(function(){
+"use strict";
+var LIVE=/(^|\.)livecarnivore\.org$/.test(location.hostname);
+if(!LIVE){document.getElementById('staging').hidden=false;var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m);}
+var $=function(id){return document.getElementById(id);},form=$('form'),msg=$('msg'),tsToken='',tsId=null;
+window.onTurnstile=function(){
+  tsId=turnstile.render('#cf-turnstile',{sitekey:LIVE?'0x4AAAAAAGsc7WaAc1Pbrqlq':'1x00000000000000000000AA',appearance:'interaction-only',theme:'light',action:'giveaway',
+    callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});
+};
+function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.reset(tsId);}catch(e){}}
+function say(t,bad){msg.textContent=t;msg.className='msg'+(bad?' bad':'');}
+var day=function(iso){return new Date(iso).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/Denver'});};
+fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(g){
+  if(!g)return;
+  if(g.prize)$('prize').textContent=g.prize;
+  $('when').textContent=day(g.starts)+' to '+day(g.ends);
+  if(g.account&&/^[A-Za-z0-9_]{1,15}$/.test(g.account)){var a=$('acct');a.textContent='@'+g.account;a.href='https://x.com/'+g.account;}
+  if(g.postUrl&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(g.postUrl)){
+    document.querySelectorAll('.post').forEach(function(b){b.href=g.postUrl;b.textContent='Open the post on X';b.removeAttribute('aria-disabled');});
+  }
+  if(!g.open){
+    form.hidden=true;var c=$('closed');c.hidden=false;
+    c.textContent=g.status==='soon'?'Entries open on '+day(g.starts)+' (Mountain Time). Join the map now so you\u2019re ready.':'This giveaway has ended. Thanks to everyone who took part! Keep an eye on X for the winner.';
+  }
+});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=form;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()))return say('Please enter the email you used to join the map.',1);
+  if(!f.x_handle.value.trim())return say('Please enter your X handle, like @yourname.',1);
+  if(!f.adult.checked)return say('Please confirm you\u2019re 18 or older and live where the giveaway is open.',1);
+  if(!f.rules.checked)return say('Please tick the box to agree to the Official Rules.',1);
+  if(window.turnstile&&!tsToken)return say('Checking you\u2019re human\u2026 give it a second, then press the button again.',1);
+  $('go').disabled=true;say('Sending\u2026');
+  fetch('/api/giveaway',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value.trim(),x_handle:f.x_handle.value.trim(),
+    adult:f.adult.checked,rules:f.rules.checked,website:f.website.value,turnstile:tsToken})})
+  .then(function(r){return r.json().catch(function(){return {};});})
+  .then(function(d){if(d.ok){say(d.message);form.reset();}else say(d.error||'Something went wrong. Please try again.',1);})
+  .catch(function(){say('We couldn\u2019t reach the site. Check your connection and try again.',1);})
+  .then(function(){$('go').disabled=false;tsReset();});
+});
+})();
+</script>
+</body>
+</html>

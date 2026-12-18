@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import worker from '../src/worker.js';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const PAGES = ['public/index.html', 'public/about/index.html', 'public/privacy/index.html', 'public/terms/index.html', 'public/shop/index.html', 'public/404.html'];
+const PAGES = ['public/index.html', 'public/about/index.html', 'public/privacy/index.html', 'public/terms/index.html', 'public/shop/index.html', 'public/giveaway/index.html', 'public/giveaway/rules/index.html', 'public/404.html'];
 const HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Strict-Transport-Security'];
 
 test('every page uses the shared icon files, and those files exist', () => {
