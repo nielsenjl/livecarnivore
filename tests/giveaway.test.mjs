@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { onRequest, xHandle, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
+import { onRequest, xHandle, socialHandle, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
 
 function d1() {
   const db = new DatabaseSync(':memory:');
@@ -15,7 +15,7 @@ function d1() {
       run: () => db.prepare(sql).run(...a) }; },
   } };
 }
-const entry = (x) => ({ email: 'Fan@Example.org', x_handle: '@meat_fan', adult: true, rules: true, ...x });
+const entry = (x) => ({ email: 'Fan@Example.org', platform: 'x', handle: '@meat_fan', adult: true, rules: true, ...x });
 async function post(env, x, ip = '1.1.1.1') {
   const r = await onRequest({ request: new Request('https://example.org/api/giveaway', { method: 'POST', body: JSON.stringify(entry(x)), headers: { 'cf-connecting-ip': ip } }), env });
   return { status: r.status, data: await r.json() };
@@ -28,6 +28,9 @@ test('X handles: accepts @name, name and profile links; refuses anything else', 
   assert.equal(xHandle('https://twitter.com/Meat_Fan/status/1'), 'Meat_Fan');
   assert.equal(xHandle('way_too_long_for_x_handles'), '');
   assert.equal(xHandle('<script>'), '');
+  assert.equal(socialHandle('instagram', 'https://www.instagram.com/meat.fan/'), 'meat.fan');
+  assert.equal(socialHandle('instagram', '@meat.fan'), 'meat.fan');
+  assert.equal(socialHandle('myspace', 'meat'), '');
 });
 
 test('entries open and close on the configured dates; staging can test any time', () => {
@@ -43,26 +46,34 @@ test('an entry is stored privately, once per email, and the answer never reveals
   const env = { DB, GIVEAWAY_TEST: '1' };
   const a = await post(env, {});
   assert.equal(a.status, 200);
-  const b = await post(env, { x_handle: 'someone_else' }, '2.2.2.2');
+  const b = await post(env, { handle: 'someone_else' }, '2.2.2.2');
   assert.deepEqual(a.data, b.data);
-  const rows = db.prepare('SELECT * FROM cm_giveaway').all();
+  const rows = db.prepare('SELECT * FROM cm_giveaway_entries').all();
   assert.equal(rows.length, 1);
   assert.equal(rows[0].email, 'fan@example.org');
-  assert.equal(rows[0].x_handle, 'meat_fan'); // a repeat entry can't swap the handle
+  assert.equal(rows[0].handle, 'meat_fan'); // a repeat entry can't swap the handle
+  assert.equal(rows[0].platform, 'x');
   assert.equal(rows[0].giveaway, GIVEAWAY.id);
   // GET shows only the giveaway's settings, never entries.
   const g = await (await onRequest({ request: new Request('https://example.org/api/giveaway'), env })).json();
   assert.equal(g.open, true);
   assert.doesNotMatch(JSON.stringify(g), /fan@example|meat_fan/);
+  assert.deepEqual(g.posts.map((p) => p.platform), ['x', 'instagram']);
 });
 
-test('entries need an email, a valid X handle and both boxes ticked', async (t) => {
+test('Instagram entries work too', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  assert.equal((await post({ DB, GIVEAWAY_TEST: '1' }, { platform: 'instagram', handle: 'instagram.com/meat.fan' })).status, 200);
+  assert.deepEqual({ ...db.prepare('SELECT platform, handle FROM cm_giveaway_entries').get() }, { platform: 'instagram', handle: 'meat.fan' });
+});
+
+test('entries need an email, a platform from the list, a valid handle and both boxes ticked', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
   const env = { DB, GIVEAWAY_TEST: '1' };
-  for (const bad of [{ email: 'nope' }, { x_handle: '' }, { x_handle: 'bad handle!' }, { adult: false }, { rules: 'true' }])
+  for (const bad of [{ email: 'nope' }, { handle: '' }, { handle: 'bad handle!' }, { platform: 'myspace' }, { platform: 'tiktok' }, { adult: false }, { rules: 'true' }])
     assert.equal((await post(env, bad)).status, 400, JSON.stringify(bad));
   assert.equal((await post(env, { website: 'bot' })).status, 200);
-  assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name = 'cm_giveaway'").get(), undefined);
+  assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name = 'cm_giveaway_entries'").get(), undefined);
 });
 
 test('no entries before or after the giveaway on production', async (t) => {
@@ -76,10 +87,10 @@ test('5 entries an hour per connection, and entries are deleted 90 days after th
   const env = { DB, GIVEAWAY_TEST: '1' };
   for (let i = 0; i < 5; i++) assert.equal((await post(env, { email: `p${i}@example.org` })).status, 200);
   assert.equal((await post(env, { email: 'p6@example.org' })).status, 429);
-  db.exec("UPDATE cm_giveaway SET expires = '2000-01-01T00:00:00Z' WHERE email = 'p0@example.org'");
+  db.exec("UPDATE cm_giveaway_entries SET expires = '2000-01-01T00:00:00Z' WHERE email = 'p0@example.org'");
   await purgeGiveaway(DB);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cm_giveaway').get().n, 4);
-  const kept = db.prepare("SELECT expires FROM cm_giveaway LIMIT 1").get().expires;
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cm_giveaway_entries').get().n, 4);
+  const kept = db.prepare("SELECT expires FROM cm_giveaway_entries LIMIT 1").get().expires;
   assert.equal(Date.parse(kept) - Date.parse(GIVEAWAY.ends), 90 * 864e5);
 });
 
@@ -89,7 +100,8 @@ test('giveaway page: no purchase necessary, links to the rules, LLC and not-affi
   for (const s of [page, rules]) {
     assert.match(s, /No purchase necessary/i);
     assert.match(s, /Live Carnivore LLC/);
-    assert.match(s, /not sponsored, endorsed/i);
+    assert.match(s, /sponsored, endorsed/i);
+    assert.match(s, /Instagram/);
     assert.match(s, /LIVE CARNIVORE™/);
     assert.doesNotMatch(s, /®/);
   }

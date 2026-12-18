@@ -1,19 +1,20 @@
 // Giveaway entries for livecarnivore.org/giveaway/
 // Stored in Cloudflare D1 (binding DB), table cm_giveaway. Nothing here is ever shown publicly.
 //
-// GET  /api/giveaway -> {id, open, status, starts, ends, prize, postUrl, account}   (no entries, no counts)
-// POST /api/giveaway  JSON {email, x_handle, adult, rules, website, turnstile} -> {ok, message}
+// GET  /api/giveaway -> {id, open, status, starts, ends, prize, posts:[{platform, account, url}]}   (no entries, no counts)
+// POST /api/giveaway  JSON {email, platform, handle, adult, rules, website, turnstile} -> {ok, message}
 //      The answer is the same for a new entry and a repeat one, and doesn't say whether the email is on the map,
 //      so it can't be used to look people up.
 //
-// To run a giveaway, fill in GIVEAWAY below (Jason supplies the prize, dates and the X post link) and push.
+// To run a giveaway, fill in GIVEAWAY below (Jason supplies the prize, dates and a post link per platform) and push.
+// Entrants pick the platform they shared from; only platforms listed in GIVEAWAY.posts can be picked.
 // On staging the Worker var GIVEAWAY_TEST = "1" keeps entries open whatever the dates say.
 //
 // Picking a winner (D1 > livecarnivore > Console). Only entries whose email is also a pin on the map count:
-//   SELECT g.id, g.x_handle FROM cm_giveaway g JOIN cm_participants p ON p.email = g.email AND p.hidden = 0
+//   SELECT g.id, g.platform, g.handle FROM cm_giveaway_entries g JOIN cm_participants p ON p.email = g.email AND p.hidden = 0
 //    WHERE g.giveaway = 'wcm-2027' ORDER BY RANDOM() LIMIT 1;
-// Then check on X that this account reposted the post and tagged a friend in a reply. If not, run it again.
-// Contact the winner on X, or email them (SELECT email FROM cm_giveaway WHERE id = 123;).
+// Then check on that platform that this account reposted or shared the post and tagged a friend in a reply or comment.
+// If not, run it again. Contact the winner there, or email them (SELECT email FROM cm_giveaway_entries WHERE id = 123;).
 // Entries are deleted automatically 90 days after the giveaway ends (purgeGiveaway, run by the cron trigger).
 import { human, ipHash, purgeRateLimit } from "./carnivore.js";
 
@@ -23,8 +24,20 @@ export const GIVEAWAY = {
   starts: "2027-01-01T07:00:00Z",
   ends: "2027-02-01T06:59:59Z",
   prize: "",     // e.g. "A Live Carnivore™ shirt and a $50 gift card". Empty = "Prize announced soon".
-  postUrl: "",   // the X post to repost, e.g. "https://x.com/jthecarnivore/status/123". Empty = "Post coming soon".
-  account: "jthecarnivore", // the X account the post comes from
+  // One giveaway post per platform. url empty = "post coming soon" on the page; entries are still accepted.
+  //   X:         https://x.com/jthecarnivore/status/123
+  //   Instagram: https://www.instagram.com/p/AbC123/
+  posts: [
+    { platform: "x", account: "jthecarnivore", url: "" },
+    { platform: "instagram", account: "", url: "" },
+  ],
+};
+export const PLATFORMS = {
+  x: { name: "X", re: /^[A-Za-z0-9_]{1,15}$/, host: /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\//i },
+  instagram: { name: "Instagram", re: /^[A-Za-z0-9._]{1,30}$/, host: /^(?:https?:\/\/)?(?:www\.)?instagram\.com\//i },
+  threads: { name: "Threads", re: /^[A-Za-z0-9._]{1,30}$/, host: /^(?:https?:\/\/)?(?:www\.)?threads\.(?:net|com)\/@?/i },
+  tiktok: { name: "TikTok", re: /^[A-Za-z0-9._]{2,24}$/, host: /^(?:https?:\/\/)?(?:www\.)?tiktok\.com\/@?/i },
+  facebook: { name: "Facebook", re: /^[A-Za-z0-9.]{5,50}$/, host: /^(?:https?:\/\/)?(?:www\.|m\.)?facebook\.com\//i },
 };
 const KEEP_DAYS = 90;
 
@@ -32,12 +45,15 @@ const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
 
-// X handles: 1 to 15 letters, numbers or underscores. Accepts "@name", "name" or a pasted profile link.
-export function xHandle(v) {
+// Accepts "@name", "name" or a pasted profile link, and checks it against that platform's handle rules.
+export function socialHandle(platform, v) {
+  const p = PLATFORMS[platform];
+  if (!p) return "";
   let h = String(v == null ? "" : v).trim();
-  h = h.replace(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\//i, "").split(/[/?#]/)[0].replace(/^@/, "");
-  return /^[A-Za-z0-9_]{1,15}$/.test(h) ? h : "";
+  h = h.replace(p.host, "").split(/[/?#]/)[0].replace(/^@/, "");
+  return p.re.test(h) ? h : "";
 }
+export const xHandle = (v) => socialHandle("x", v);
 
 export function status(g = GIVEAWAY, now = Date.now(), test = false) {
   if (test) return "open";
@@ -47,15 +63,15 @@ export function status(g = GIVEAWAY, now = Date.now(), test = false) {
 }
 
 async function schema(db) {
-  await db.prepare(`CREATE TABLE IF NOT EXISTS cm_giveaway (
-    id INTEGER PRIMARY KEY AUTOINCREMENT, giveaway TEXT NOT NULL, email TEXT NOT NULL, x_handle TEXT NOT NULL,
+  await db.prepare(`CREATE TABLE IF NOT EXISTS cm_giveaway_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, giveaway TEXT NOT NULL, email TEXT NOT NULL, platform TEXT NOT NULL, handle TEXT NOT NULL,
     created TEXT, expires TEXT, UNIQUE (giveaway, email))`).run();
   await db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)").run();
 }
 
 // Run by the cron trigger: entries go 90 days after their giveaway ends.
 export async function purgeGiveaway(db) {
-  try { await db.prepare("DELETE FROM cm_giveaway WHERE expires < ?").bind(new Date().toISOString()).run(); } catch (e) {} // no table yet
+  try { await db.prepare("DELETE FROM cm_giveaway_entries WHERE expires < ?").bind(new Date().toISOString()).run(); } catch (e) {} // no table yet
 }
 
 function notify(env, ctx, content) {
@@ -67,13 +83,13 @@ function notify(env, ctx, content) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(send);
 }
 
-export const ENTERED = "You're entered! Make sure you've also reposted the post on X and tagged a carnivore friend in a reply. Your entry only counts if this email is on the map.";
+export const ENTERED = "You're entered! Make sure you've also shared our giveaway post and tagged a carnivore friend in a reply or comment. Your entry only counts if this email is on the map.";
 
 export async function onRequest({ request, env, ctx }) {
   const g = GIVEAWAY;
   const st = status(g, Date.now(), env.GIVEAWAY_TEST === "1");
   if (request.method === "GET")
-    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, postUrl: g.postUrl, account: g.account });
+    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, posts: g.posts });
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   if (!env.DB) return json({ error: "not configured" }, 503);
 
@@ -83,9 +99,11 @@ export async function onRequest({ request, env, ctx }) {
   if (st !== "open") return json({ error: st === "soon" ? "The giveaway hasn't started yet." : "This giveaway has ended. Thanks for taking part!" }, 403);
 
   const email = clean(b.email, 120).toLowerCase();
-  const x = xHandle(b.x_handle);
+  const platform = g.posts.some((p) => p.platform === b.platform) ? b.platform : "";
+  const h = socialHandle(platform, b.handle);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter the email you used to join the map." }, 400);
-  if (!x) return json({ error: "Please enter your X handle, like @yourname." }, 400);
+  if (!platform) return json({ error: "Please choose where you shared the post." }, 400);
+  if (!h) return json({ error: "Please enter your handle on that site, like @yourname." }, 400);
   if (b.adult !== true) return json({ error: "Please confirm you're 18 or older and live where the giveaway is open." }, 400);
   if (b.rules !== true) return json({ error: "Please tick the box to agree to the Official Rules." }, 400);
   if (!(await human(env, b.turnstile, request)))
@@ -100,9 +118,9 @@ export async function onRequest({ request, env, ctx }) {
   await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
 
   const expires = new Date(Date.parse(g.ends) + KEEP_DAYS * 864e5).toISOString();
-  // One entry per email. A repeat entry changes nothing (so nobody can swap someone else's X handle).
-  const r = await db.prepare("INSERT INTO cm_giveaway (giveaway, email, x_handle, created, expires) VALUES (?,?,?,?,?) ON CONFLICT (giveaway, email) DO NOTHING")
-    .bind(g.id, email, x, new Date(now).toISOString(), expires).run();
+  // One entry per email. A repeat entry changes nothing (so nobody can swap someone else's handle).
+  const r = await db.prepare("INSERT INTO cm_giveaway_entries (giveaway, email, platform, handle, created, expires) VALUES (?,?,?,?,?,?) ON CONFLICT (giveaway, email) DO NOTHING")
+    .bind(g.id, email, platform, h, new Date(now).toISOString(), expires).run();
   const added = r && (r.meta ? r.meta.changes : r.changes);
   if (added) notify(env, ctx, "🎁 **New giveaway entry.**");
   return json({ ok: true, message: ENTERED });
