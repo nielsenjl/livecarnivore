@@ -24,8 +24,8 @@ import { human, ipHash, purgeRateLimit } from "./carnivore.js";
 
 export const GIVEAWAY = {
   id: "wcm-2027",
-  // Midnight to 11:59 PM Mountain Time (Utah), January 1 to 31, 2027. Stored in UTC.
-  starts: "2027-01-01T07:00:00Z",
+  // Entries open now (Jason, 2026-12-18) until 11:59 PM Mountain Time (Utah), January 31, 2027. Stored in UTC.
+  starts: "2026-12-18T07:00:00Z",
   ends: "2027-02-01T06:59:59Z",
   prize: "",     // e.g. "ThermoWorks Thermapen ONE". Empty = "Prize announced soon".
   // The giveaway only happens if the map has at least this many people when entries close (Jason, 2026-12-18).
