@@ -60,6 +60,8 @@ test('an entry is stored privately, once per email, and the answer never reveals
   assert.doesNotMatch(JSON.stringify(g), /fan@example|meat_fan/);
   assert.deepEqual(g.platforms, ['x', 'instagram', 'facebook', 'threads', 'tiktok']);
   assert.equal(g.post.platform, 'x');
+  assert.equal(g.goal, 500);
+  assert.equal(g.count, null); // no map table in this test database
   assert.equal(rows[0].post_url, null);
 });
 
@@ -106,6 +108,7 @@ test('giveaway page: no purchase necessary, links to the rules, LLC and not-affi
   const rules = readFileSync(new URL('../public/giveaway/rules/index.html', import.meta.url), 'utf8');
   for (const s of [page, rules]) {
     assert.match(s, /No purchase necessary/i);
+    assert.match(s, /500 people/);
     assert.match(s, /Live Carnivore LLC/);
     assert.match(s, /sponsored, endorsed/i);
     assert.match(s, /Instagram/);
