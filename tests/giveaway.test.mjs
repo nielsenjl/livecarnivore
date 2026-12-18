@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { onRequest, xHandle, socialHandle, postLink, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
+import { onRequest as handler, xHandle, socialHandle, postLink, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
+
+// Tests run with entries switched on, as they will be once Jason approves.
+const onRequest = async (ctx) => { const was = GIVEAWAY.howToEnter; GIVEAWAY.howToEnter = true; try { return await handler(ctx); } finally { GIVEAWAY.howToEnter = was; } };
 
 function d1() {
   const db = new DatabaseSync(':memory:');
@@ -117,4 +120,16 @@ test('giveaway page: no purchase necessary, links to the rules, LLC and not-affi
   }
   assert.match(page, /href="\/giveaway\/rules\/"/);
   assert.match(readFileSync(new URL('../public/privacy/index.html', import.meta.url), 'utf8'), /Giveaway entries are deleted automatically 90 days/);
+});
+
+test('until How to enter is switched on, the page says coming soon and no entries are taken', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  assert.equal(GIVEAWAY.howToEnter, false);
+  const r = await handler({ request: new Request('https://example.org/api/giveaway', { method: 'POST', body: JSON.stringify(entry({})) }), env: { DB, GIVEAWAY_TEST: '1' } });
+  assert.equal(r.status, 403);
+  const g = await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { DB } })).json();
+  assert.equal(g.howToEnter, false);
+  const page = readFileSync(new URL('../public/giveaway/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<div id="enter-area" hidden>/);
+  assert.match(page, /Coming soon!/);
 });

@@ -35,6 +35,9 @@ export const GIVEAWAY = {
   platforms: ["x", "instagram", "facebook", "threads", "tiktok"],
   // The giveaway only happens if the map has at least this many people when entries close (Jason, 2026-12-18).
   goal: 500,
+  // false = the page shows "How to enter: coming soon" and no entries are accepted (Jason, 2026-12-18).
+  // Set to true once Jason approves the steps, prize and rules.
+  howToEnter: false,
 };
 export const PLATFORMS = {
   x: { name: "X", re: /^[A-Za-z0-9_]{1,15}$/, host: /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\//i },
@@ -104,13 +107,14 @@ export async function onRequest({ request, env, ctx }) {
   if (request.method === "GET") {
     let count = null;
     try { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM cm_participants WHERE hidden = 0").first(); count = r ? r.n : 0; } catch (e) {} // no map yet
-    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, post: g.post, platforms: g.platforms, goal: g.goal, count });
+    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, post: g.post, platforms: g.platforms, goal: g.goal, count, howToEnter: g.howToEnter === true });
   }
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   if (!env.DB) return json({ error: "not configured" }, 503);
 
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "Bad request." }, 400); }
+  if (g.howToEnter !== true) return json({ error: "How to enter is coming soon." }, 403);
   if (b.website) return json({ ok: true, message: ENTERED }); // honeypot
   if (st !== "open") return json({ error: st === "soon" ? "The giveaway hasn't started yet." : "This giveaway has ended. Thanks for taking part!" }, 403);
 

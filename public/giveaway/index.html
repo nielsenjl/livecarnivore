@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giveaway — Live Carnivore</title>
-<meta name="description" content="The Live Carnivore World Carnivore Month giveaway. Free to enter: join the map, share it on X or your favorite social site and tag a carnivore friend.">
+<meta name="description" content="The Live Carnivore World Carnivore Month giveaway: help us reach 500 people on the map. How to enter is coming soon.">
 <link rel="canonical" href="https://livecarnivore.org/giveaway/">
 <meta property="og:title" content="Giveaway — Live Carnivore">
-<meta property="og:description" content="Free to enter: join the map, share it on X or your favorite social site and tag a carnivore friend.">
+<meta property="og:description" content="Help us reach 500 people on the map. How to enter is coming soon.">
 <meta property="og:url" content="https://livecarnivore.org/giveaway/">
 <meta property="og:image" content="https://livecarnivore.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,6 +70,9 @@ label.check input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:v
 .hp{position:absolute;left:-9999px}
 .msg{margin:14px 0 0;font-weight:600}
 .msg.bad{color:var(--blood)}
+.soon{margin:56px 0 0}
+.soon h2{margin:0 0 6px}
+.soon-b{display:inline-block;font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,52px);line-height:1;color:var(--fat);background:var(--blood);padding:10px 20px 12px;border-radius:6px;margin:6px 0 18px;box-shadow:8px 8px 0 var(--ink)}
 .closed{margin:20px 0 0;background:var(--fat);border-left:6px solid var(--blood);padding:16px 22px}
 .fine{font-size:15px;color:var(--soft);margin:44px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
 .fine p{margin:0 0 10px}
@@ -83,7 +86,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <main class="wrap">
 <p class="kicker">World Carnivore Month</p>
 <h1>Giveaway</h1>
-<p class="lede">LIVE CARNIVORE™ is giving something away to celebrate World Carnivore Month, if we reach <b>500 people on the map</b>. It's free to enter and takes three steps.</p>
+<p class="lede">LIVE CARNIVORE™ is giving something away to celebrate World Carnivore Month, if we reach <b>500 people on the map</b>.</p>
 <span class="when" id="when">January 1 to 31, 2027</span>
 
 <div class="prize"><small>The prize</small><b id="prize">Prize announced soon</b></div>
@@ -94,6 +97,13 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <p class="goal-t" id="goal-t">The giveaway happens only if 500 people are on the map by the time entries close. Invite your friends to join!</p>
 </div>
 
+<div class="soon" id="soon">
+<h2>How to enter</h2>
+<p class="soon-b">Coming soon!</p>
+<p>We'll share how to enter here and on X before the giveaway starts. The best way to get ready: <a href="/#join">put your pin on the map</a> and invite your carnivore friends, so we reach the goal.</p>
+</div>
+<p class="fine" id="soon-fine">This giveaway is run by Live Carnivore LLC. No purchase will ever be needed to enter. Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
+<div id="enter-area" hidden>
 <h2>How to enter</h2>
 <ol class="steps">
 <li><h3>Join the map</h3>
@@ -127,6 +137,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <p><b>No purchase necessary.</b> Buying anything does not improve your chances. If fewer than 500 people are on the map when entries close, there is no prize drawing. One entry per person. The winner is picked at random from eligible entries after the giveaway ends. We then check that the winner shared the post and tagged a friend, and contact them on that site or by email.</p>
 <p>This giveaway is run by Live Carnivore LLC. It is not sponsored, endorsed or run by, or associated with, X Corp., Meta (Instagram, Facebook, Threads), TikTok or any World Carnivore Month organizer. Full details are in the <a href="/giveaway/rules/">Official Rules</a> and our <a href="/privacy/">Privacy Policy</a>.</p>
 <p>Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
+</div>
 </div>
 </main>
 <footer><div class="wrap">© 2026 Live Carnivore LLC. All rights reserved. · <a href="/">Map</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></div></footer>
@@ -167,6 +178,8 @@ fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(funct
   if(p.url&&URLS.x.test(p.url)){var x=$('xpost');x.href=p.url;x.textContent='Open our post on X';x.removeAttribute('aria-disabled');}
   var list=(g.platforms||[]).filter(function(k){return NAMES[k];});
   if(list.length){$('platform').innerHTML='';list.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=NAMES[k];$('platform').appendChild(o);});linkRow();}
+  if(g.howToEnter){$('soon').hidden=true;$('soon-fine').hidden=true;$('enter-area').hidden=false;}
+  else return;
   if(!g.open){
     form.hidden=true;var c=$('closed');c.hidden=false;
     c.textContent=g.status==='soon'?'Entries open on '+day(g.starts)+' (Mountain Time). Join the map now so you\u2019re ready.':'This giveaway has ended. Thanks to everyone who took part! Keep an eye on our social accounts for the winner.';
