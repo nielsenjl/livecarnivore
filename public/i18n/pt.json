@@ -4,7 +4,7 @@
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>O nome é opcional</b>Use seu primeiro nome, um apelido ou deixe em branco para aparecer como \"Carnívoro anônimo\".",
  "<b>No ads, no tracking</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Sem anúncios, sem rastreamento</b>Nunca vendemos nem compartilhamos suas informações. <a href=\"/privacy/\">Leia a Política de Privacidade</a>.",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>Fale com seu médico antes se algum destes casos se aplica a você.</b> Você toma remédio para diabetes ou pressão alta: cortar carboidratos pode baixar rapidamente o açúcar no sangue e a pressão, e talvez seu médico precise ajustar as doses nos primeiros dias. Não pare nem mude por conta própria um remédio receitado. Você está grávida ou amamentando, tem doença cardíaca, doença renal, gota ou problemas na vesícula, já teve um transtorno alimentar ou tem menos de 18 anos.",
- "<b>Your pin shows a broad area</b>We round the location to the nearest half degree (about 35 miles or 55 km). Your pin may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>Seu marcador mostra uma área ampla</b>Arredondamos a localização para o meio grau mais próximo (cerca de 55 km). Seu marcador pode aparecer numa área vizinha. Seu CEP (ou a cidade, se você digitou uma) não aparece no mapa público.",
+ "<b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>Seu marcador mostra uma área ampla</b>Movemos seu marcador para o ponto mais próximo de uma grade do mapa. Ele costuma ficar a até 30 km do CEP ou da cidade que você digitou, e nunca a mais de cerca de 40 km. Pode aparecer numa área vizinha. Seu CEP (ou a cidade, se você digitou uma) não aparece no mapa público.",
  "@{handle} on {platform}": "@{handle} no {platform}",
  "A large community forum for everyday questions, meal photos and progress stories.": "Um grande fórum da comunidade para dúvidas do dia a dia, fotos de refeições e histórias de progresso.",
  "Adding your pin…": "Adicionando seu marcador…",
@@ -250,5 +250,7 @@
  "We made it! The giveaway is on.": "Conseguimos! O sorteio vai acontecer.",
  "When 500 people are on the map, we give away a prize worth $100 to $150.": "Quando houver 500 pessoas no mapa, vamos sortear um prêmio de 100 a 150 dólares.",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Faltam {n} pessoas no mapa para liberar um sorteio de 100 a 150 dólares.",
- "How to enter": "Como participar"
+ "How to enter": "Como participar",
+ "Tap a number to zoom in": "Toque em um número para aproximar",
+ "Click a number to zoom in": "Clique em um número para aproximar"
 }
