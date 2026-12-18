@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { onRequest, xHandle, socialHandle, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
+import { onRequest, xHandle, socialHandle, postLink, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
 
 function d1() {
   const db = new DatabaseSync(':memory:');
@@ -58,19 +58,26 @@ test('an entry is stored privately, once per email, and the answer never reveals
   const g = await (await onRequest({ request: new Request('https://example.org/api/giveaway'), env })).json();
   assert.equal(g.open, true);
   assert.doesNotMatch(JSON.stringify(g), /fan@example|meat_fan/);
-  assert.deepEqual(g.posts.map((p) => p.platform), ['x', 'instagram']);
+  assert.deepEqual(g.platforms, ['x', 'instagram', 'facebook', 'threads', 'tiktok']);
+  assert.equal(g.post.platform, 'x');
+  assert.equal(rows[0].post_url, null);
 });
 
-test('Instagram entries work too', async (t) => {
+test('other platforms: entrants give a link to their own post on that site', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  assert.equal((await post({ DB, GIVEAWAY_TEST: '1' }, { platform: 'instagram', handle: 'instagram.com/meat.fan' })).status, 200);
-  assert.deepEqual({ ...db.prepare('SELECT platform, handle FROM cm_giveaway_entries').get() }, { platform: 'instagram', handle: 'meat.fan' });
+  const env = { DB, GIVEAWAY_TEST: '1' };
+  assert.equal((await post(env, { platform: 'instagram', handle: 'instagram.com/meat.fan' })).status, 400);
+  assert.equal((await post(env, { platform: 'instagram', handle: 'meat.fan', post_url: 'https://evil.example/p/1' })).status, 400);
+  assert.equal((await post(env, { platform: 'instagram', handle: 'instagram.com/meat.fan', post_url: 'https://www.instagram.com/p/AbC123/' })).status, 200);
+  assert.deepEqual({ ...db.prepare('SELECT platform, handle, post_url FROM cm_giveaway_entries').get() }, { platform: 'instagram', handle: 'meat.fan', post_url: 'https://www.instagram.com/p/AbC123/' });
+  assert.equal(postLink('facebook', 'https://www.facebook.com/share/p/1abc/'), 'https://www.facebook.com/share/p/1abc/');
+  assert.equal(postLink('x', 'javascript:alert(1)'), '');
 });
 
 test('entries need an email, a platform from the list, a valid handle and both boxes ticked', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
   const env = { DB, GIVEAWAY_TEST: '1' };
-  for (const bad of [{ email: 'nope' }, { handle: '' }, { handle: 'bad handle!' }, { platform: 'myspace' }, { platform: 'tiktok' }, { adult: false }, { rules: 'true' }])
+  for (const bad of [{ email: 'nope' }, { handle: '' }, { handle: 'bad handle!' }, { platform: 'myspace' }, { adult: false }, { rules: 'true' }])
     assert.equal((await post(env, bad)).status, 400, JSON.stringify(bad));
   assert.equal((await post(env, { website: 'bot' })).status, 200);
   assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name = 'cm_giveaway_entries'").get(), undefined);
