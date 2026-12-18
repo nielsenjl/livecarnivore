@@ -3,7 +3,7 @@
 Read [README.md](README.md) first for the shared workflow and privacy tests.
 
 World Carnivore Month: an interactive globe where people sign up and share an approximate pin,
-plus what to eat, common questions, links to carnivore doctors and creators, and sponsors.
+plus what to eat, common questions, links to carnivore doctors and creators, and partners.
 
 ## How it's hosted
 - Two Cloudflare Workers, both built from this repo by Workers Builds (config in `wrangler.jsonc`):
@@ -29,9 +29,11 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 
 ## Rules
 - The public API omits emails and postal codes. Round both pin coordinates to the nearest half degree. City requires explicit opt-in on every submission.
-- Sponsors are added by hand in the D1 console once Jason approves them (commands at the top of `src/api/sponsors.js`).
+- The page calls them **Partners** (since 2026-12-18, Jason): a two-way relationship, no money. Never word partners as paying or funding the site.
+  The code, API (`/api/sponsors`) and D1 table (`cm_sponsors`) keep the old "sponsor" names. `#sponsors` still scrolls to the section.
+- Partners are added by hand in the D1 console once Jason approves them (commands at the top of `src/api/sponsors.js`).
   The "This year's map is supported by" strip always shows, with a "Your business here" spot while there are fewer than 3 Featured sponsors.
-- Sponsorship pricing is not shown on the page for now: "coming soon", email for details.
+- "Become a partner" stays "coming soon", email for details, until Jason says otherwise.
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
 - `?demo=1` shows clearly labelled sample pins and sponsors. Never mix sample data into real data.
 - Before adding a creator's social link, check the account exists and is active.
@@ -49,7 +51,7 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 - `howToEnter: true` since 2026-12-18 (Jason): steps and form are shown; entries are taken only between `starts` and `ends`. `false` = "How to enter: coming soon". Draw query is at the top of `src/api/giveaway.js`.
 
 ## Contact
-Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
+Partner enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
 
 ## Removing or hiding a participant
 D1 > database > Console:

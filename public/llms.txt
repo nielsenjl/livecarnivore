@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home: map, what to eat, common questions, resources, sponsors](https://livecarnivore.org/)
+- [Home: map, what to eat, common questions, resources, partners](https://livecarnivore.org/)
 - [About: Jason's story and the tools he uses](https://livecarnivore.org/about/)
 - [Privacy Policy](https://livecarnivore.org/privacy/)
 - [Terms of Use](https://livecarnivore.org/terms/)
