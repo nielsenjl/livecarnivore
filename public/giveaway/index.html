@@ -51,6 +51,12 @@ p,li{max-width:66ch}
 .btn{display:inline-block;background:var(--blood);color:var(--fat);text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--blood);border:2px solid var(--blood);padding:9px 20px}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.goal{margin:40px 0 0}
+.goal-n{margin:0 0 8px;font-size:19px}
+.goal-n b{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--blood);margin-right:4px}
+.track{height:16px;background:var(--fat);border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--blood);transition:width .6s}
+.goal-t{margin:10px 0 0;font-size:16px;color:var(--soft)}
 .posts{display:flex;flex-wrap:wrap;gap:10px}
 select{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:#fff;color:var(--ink)}
 
@@ -77,10 +83,16 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <main class="wrap">
 <p class="kicker">World Carnivore Month</p>
 <h1>Giveaway</h1>
-<p class="lede">LIVE CARNIVORE™ is giving something away to celebrate World Carnivore Month. It's free to enter and takes three steps.</p>
+<p class="lede">LIVE CARNIVORE™ is giving something away to celebrate World Carnivore Month, if we reach <b>500 people on the map</b>. It's free to enter and takes three steps.</p>
 <span class="when" id="when">January 1 to 31, 2027</span>
 
 <div class="prize"><small>The prize</small><b id="prize">Prize announced soon</b></div>
+
+<div class="goal" id="goal" hidden>
+<p class="goal-n"><b id="count">0</b> of <span id="target">500</span> people on the map</p>
+<div class="track" role="progressbar" aria-labelledby="count" aria-valuemin="0" aria-valuemax="500" id="track"><div class="fill" id="fill"></div></div>
+<p class="goal-t" id="goal-t">The giveaway happens only if 500 people are on the map by the time entries close. Invite your friends to join!</p>
+</div>
 
 <h2>How to enter</h2>
 <ol class="steps">
@@ -112,7 +124,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <div class="closed" id="closed" hidden></div>
 
 <div class="fine">
-<p><b>No purchase necessary.</b> Buying anything does not improve your chances. One entry per person. The winner is picked at random from eligible entries after the giveaway ends. We then check that the winner shared the post and tagged a friend, and contact them on that site or by email.</p>
+<p><b>No purchase necessary.</b> Buying anything does not improve your chances. If fewer than 500 people are on the map when entries close, there is no prize drawing. One entry per person. The winner is picked at random from eligible entries after the giveaway ends. We then check that the winner shared the post and tagged a friend, and contact them on that site or by email.</p>
 <p>This giveaway is run by Live Carnivore LLC. It is not sponsored, endorsed or run by, or associated with, X Corp., Meta (Instagram, Facebook, Threads), TikTok or any World Carnivore Month organizer. Full details are in the <a href="/giveaway/rules/">Official Rules</a> and our <a href="/privacy/">Privacy Policy</a>.</p>
 <p>Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
 </div>
@@ -143,6 +155,13 @@ fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(funct
   if(!g)return;
   if(g.prize)$('prize').textContent=g.prize;
   $('when').textContent=day(g.starts)+' to '+day(g.ends);
+  if(g.goal&&typeof g.count==='number'){
+    var n=g.count,t=g.goal;$('count').textContent=n.toLocaleString('en-US');$('target').textContent=t.toLocaleString('en-US');
+    $('fill').style.width=Math.min(100,n/t*100)+'%';$('track').setAttribute('aria-valuemax',t);$('track').setAttribute('aria-valuenow',n);
+    if(n>=t)$('goal-t').textContent='We made it! The giveaway is on.';
+    else $('goal-t').textContent='The giveaway happens only if '+t.toLocaleString('en-US')+' people are on the map by the time entries close. '+(t-n).toLocaleString('en-US')+' to go. Invite your friends to join!';
+    $('goal').hidden=false;
+  }
   var p=g.post||{};
   if(p.account&&/^[A-Za-z0-9_]{1,15}$/.test(p.account)){var a=$('acct');a.textContent='@'+p.account;a.href='https://x.com/'+p.account;}
   if(p.url&&URLS.x.test(p.url)){var x=$('xpost');x.href=p.url;x.textContent='Open our post on X';x.removeAttribute('aria-disabled');}

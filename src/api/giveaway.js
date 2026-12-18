@@ -1,7 +1,9 @@
 // Giveaway entries for livecarnivore.org/giveaway/
 // Stored in Cloudflare D1 (binding DB), table cm_giveaway. Nothing here is ever shown publicly.
 //
-// GET  /api/giveaway -> {id, open, status, starts, ends, prize, post:{platform, account, url}, platforms:[...]}   (no entries, no counts)
+// GET  /api/giveaway -> {id, open, status, starts, ends, prize, post:{platform, account, url}, platforms:[...], goal, count}
+//      goal = people needed on the map for the giveaway to happen; count = people on the map now (the same public
+//      number the homepage shows). No entries and no entry counts are ever returned.
 // POST /api/giveaway  JSON {email, platform, handle, post_url, adult, rules, website, turnstile} -> {ok, message}
 //      X: repost Jason's giveaway post (post_url not needed). Other platforms: the entrant makes their own public post
 //      sharing livecarnivore.org/giveaway and tagging a friend, and gives its link (post_url), so Jason can check it.
@@ -31,6 +33,8 @@ export const GIVEAWAY = {
   post: { platform: "x", account: "jthecarnivore", url: "" },
   // Where people can enter from. X = repost the post above; the rest = share the giveaway in their own post.
   platforms: ["x", "instagram", "facebook", "threads", "tiktok"],
+  // The giveaway only happens if the map has at least this many people when entries close (Jason, 2026-12-18).
+  goal: 500,
 };
 export const PLATFORMS = {
   x: { name: "X", re: /^[A-Za-z0-9_]{1,15}$/, host: /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\//i },
@@ -97,8 +101,11 @@ export const ENTERED = "You're entered! Keep your post up and your carnivore fri
 export async function onRequest({ request, env, ctx }) {
   const g = GIVEAWAY;
   const st = status(g, Date.now(), env.GIVEAWAY_TEST === "1");
-  if (request.method === "GET")
-    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, post: g.post, platforms: g.platforms });
+  if (request.method === "GET") {
+    let count = null;
+    try { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM cm_participants WHERE hidden = 0").first(); count = r ? r.n : 0; } catch (e) {} // no map yet
+    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, post: g.post, platforms: g.platforms, goal: g.goal, count });
+  }
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   if (!env.DB) return json({ error: "not configured" }, 503);
 
