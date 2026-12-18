@@ -986,7 +986,10 @@ function initMap(){
       'circle-color':C.blood,'circle-radius':['interpolate',['linear'],['zoom'],1,5,10,9],'circle-stroke-color':C.fat,'circle-stroke-width':2.5}});
     mapReady=true;setData();
   });
-  map.once('load',function(){$('globe').classList.add('ready');});
+  // show the globe once its tiles are in, or 3 seconds after its shape is ready on a slow connection, whichever is first
+  function shown(){$('globe').classList.add('ready');}
+  map.once('load',shown);map.once('style.load',function(){setTimeout(shown,3000);});
+  setTimeout(shown,8000);
   map.on('click','clusters',function(e){
     var f=e.features[0],src=map.getSource('people'),id=f.properties.cluster_id;spinning=false;
     function list(){
