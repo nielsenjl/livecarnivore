@@ -253,5 +253,10 @@
  "Click a number to zoom in": "Cliquez sur un nombre pour zoomer",
  "Your logo here": "Votre logo ici",
  "Sponsor": "Sponsor",
- "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vous préférez sponsoriser ? Les entreprises peuvent aussi sponsoriser en offrant un produit, par exemple un lot pour l’un de nos concours."
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vous préférez sponsoriser ? Les entreprises peuvent aussi sponsoriser en offrant un produit, par exemple un lot pour l’un de nos concours.",
+ "Allow": "Autoriser",
+ "Cookie choice": "Choix des cookies",
+ "No thanks": "Non merci",
+ "Some links on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you. <a href=\"#cookie-settings\" class=\"lc-cookie-open\">Cookie settings</a>": "Certains liens de ce site peuvent être des liens d’affiliation. Si vous achetez via l’un d’eux, nous pouvons toucher une petite commission, sans frais supplémentaires pour vous. <a href=\"#cookie-settings\" class=\"lc-cookie-open\">Paramètres des cookies</a>",
+ "We'd like to use a cookie from Impact, which runs the ThermoWorks affiliate program, to see whether a visit leads to a ThermoWorks purchase. It stays off unless you allow it. <a href=\"/privacy/#cookies\">Privacy Policy</a>": "Nous aimerions utiliser un cookie d’Impact, qui gère le programme d’affiliation de ThermoWorks, pour savoir si une visite mène à un achat chez ThermoWorks. Il reste désactivé sauf si vous l’autorisez. <a href=\"/privacy/#cookies\">Politique de confidentialité</a>"
 }

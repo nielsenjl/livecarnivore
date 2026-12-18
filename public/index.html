@@ -421,10 +421,32 @@ details.fold-all>summary h3.cat{margin:0;padding:18px 0;font-size:30px}
 @media (max-width:420px){.lang .code{display:none}.lang{padding:4px 2px}}
 @media (max-width:370px){.menu-btn{width:34px;height:34px}.bar .wrap{gap:6px}}
 @media (prefers-reduced-motion:reduce){details.fold>summary::after,details.fold-all>summary::after,.to-top{transition:none}}
+#lc-cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;max-width:720px;margin:0 auto;background:var(--fat);color:var(--ink);
+  border:2px solid var(--ink);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:16px;line-height:1.45}
+#lc-cookie[hidden]{display:none}
+#lc-cookie p{margin:0;flex:1 1 320px}
+#lc-cookie a{color:var(--blood)}
+#lc-cookie .cc-btns{display:flex;gap:10px;flex:0 0 auto}
+#lc-cookie .btn{font-size:19px;padding:6px 18px}
+.lc-cookie-open{cursor:pointer}
 </style>
 <script src="/i18n.js"></script>
-<!-- ThermoWorks affiliate tracking (Impact). Impact checks for this tag on the homepage. See Privacy Policy. -->
-<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8481690-4174-4fbe-8568-6b8bcf2272811.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
+<!-- ThermoWorks affiliate tracking (Impact Universal Tracking Tag, id P-A8481690-4174-4fbe-8568-6b8bcf2272811).
+     Cookie consent: in the EU, UK and nearby (guessed from the device's time zone, so no lookup is needed) the tag only loads after "Allow".
+     Everywhere else it loads unless the visitor chose "No thanks" under Cookie settings. The choice is kept in localStorage "lc-cookies". -->
+<script>
+(function(){
+  window.lcLoadImpact=function(){
+    if(window.lcImpactLoaded)return; window.lcImpactLoaded=true;
+    (function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8481690-4174-4fbe-8568-6b8bcf2272811.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');
+  };
+  var tz='',c=null;
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  try{c=localStorage.getItem('lc-cookies')}catch(e){}
+  window.lcNeedsConsent=/^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/)/.test(tz);
+  if(c==='yes'||(c!=='no'&&!window.lcNeedsConsent))window.lcLoadImpact();
+})();
+</script>
 </head>
 <body>
 
@@ -752,10 +774,38 @@ LIVE CARNIVORE™</a>
 </main>
 <a class="to-top" id="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
+<div id="lc-cookie" role="dialog" aria-label="Cookie choice" hidden>
+<p>We'd like to use a cookie from Impact, which runs the ThermoWorks affiliate program, to see whether a visit leads to a ThermoWorks purchase. It stays off unless you allow it. <a href="/privacy/#cookies">Privacy Policy</a></p>
+<div class="cc-btns"><button type="button" class="btn" data-cc="yes">Allow</button><button type="button" class="btn" data-cc="no">No thanks</button></div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('lc-cookie'),c=null;
+  try{c=localStorage.getItem('lc-cookies')}catch(e){}
+  if(window.lcNeedsConsent&&c!=='yes'&&c!=='no')box.hidden=false;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-cc]'); if(!b)return;
+    var v=b.getAttribute('data-cc'); try{localStorage.setItem('lc-cookies',v)}catch(err){}
+    box.hidden=true;
+    if(v==='yes'){window.lcLoadImpact();return;}
+    if(window.lcImpactLoaded){
+      // Turning it off: clear Impact's cookies on this site, then reload so its script is gone.
+      document.cookie.split(';').forEach(function(k){k=k.split('=')[0].trim();if(/^(IR_|_ir|irclick)/i.test(k)){
+        document.cookie=k+'=;max-age=0;path=/';document.cookie=k+'=;max-age=0;path=/;domain=.'+location.hostname.replace(/^www\./,'');}});
+      location.reload();
+    }
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('.lc-cookie-open'); if(!a)return;
+    e.preventDefault(); box.hidden=false; var f=box.querySelector('button'); if(f)f.focus();
+  });
+})();
+</script>
 <footer>
 <div class="wrap">
 <span>© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.</span>
 <span><a href="/about/">About</a> · <a href="/giveaway/">Giveaway</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></span>
+<span>Some links on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you. <a href="#cookie-settings" class="lc-cookie-open">Cookie settings</a></span>
 <span>Map data © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span>
 </div>
 </footer>

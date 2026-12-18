@@ -253,5 +253,10 @@
  "Click a number to zoom in": "Klicka på en siffra för att zooma in",
  "Your logo here": "Din logga här",
  "Sponsor": "Sponsor",
- "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vill du hellre sponsra? Företag kan också sponsra genom att skänka en produkt, till exempel ett pris till någon av våra tävlingar."
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vill du hellre sponsra? Företag kan också sponsra genom att skänka en produkt, till exempel ett pris till någon av våra tävlingar.",
+ "Allow": "Tillåt",
+ "Cookie choice": "Val av cookies",
+ "No thanks": "Nej tack",
+ "Some links on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you. <a href=\"#cookie-settings\" class=\"lc-cookie-open\">Cookie settings</a>": "Vissa länkar på den här webbplatsen kan vara affiliatelänkar. Om du köper via en sådan kan vi få en liten provision, utan extra kostnad för dig. <a href=\"#cookie-settings\" class=\"lc-cookie-open\">Cookie-inställningar</a>",
+ "We'd like to use a cookie from Impact, which runs the ThermoWorks affiliate program, to see whether a visit leads to a ThermoWorks purchase. It stays off unless you allow it. <a href=\"/privacy/#cookies\">Privacy Policy</a>": "Vi vill gärna använda en cookie från Impact, som driver ThermoWorks affiliateprogram, för att se om ett besök leder till ett köp hos ThermoWorks. Den är avstängd om du inte tillåter den. <a href=\"/privacy/#cookies\">Integritetspolicy</a>"
 }
