@@ -44,7 +44,6 @@
  "Eggs": "Ovos",
  "Email <small>(private, never shown)</small>": "E-mail <small>(privado, nunca aparece)</small>",
  "Email for details": "Peça detalhes por e-mail",
- "Email us to put your business in this spot": "Escreva para colocar sua empresa neste espaço",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "Digite um código postal canadense ou os três primeiros caracteres dele.",
  "Enter a valid email, so you can update your pin later.": "Digite um e-mail válido para poder atualizar seu marcador depois.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Mapa-múndi dos participantes. Arraste para girar o globo; role ou faça pinça para dar zoom.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Você ainda pode <a href=\"#join\">participar</a>, buscar por nome e ver <a href=\"#people\">todos os participantes</a>.",
- "Your business here": "Sua empresa aqui",
  "Your handle": "Seu usuário",
  "Your sign-up didn’t go through. Check your connection and try again.": "Sua inscrição não foi concluída. Verifique sua conexão e tente de novo.",
  "Your sign-up didn’t go through. Try again.": "Sua inscrição não foi concluída. Tente de novo.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Faltam {n} pessoas no mapa para liberar um sorteio de 100 a 150 dólares.",
  "How to enter": "Como participar",
  "Tap a number to zoom in": "Toque em um número para aproximar",
- "Click a number to zoom in": "Clique em um número para aproximar"
+ "Click a number to zoom in": "Clique em um número para aproximar",
+ "Your logo here": "Seu logo aqui",
+ "Sponsor": "Patrocinador",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Prefere patrocinar? Empresas também podem patrocinar doando um produto, como um prêmio para um dos nossos sorteios."
 }

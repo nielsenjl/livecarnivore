@@ -44,7 +44,6 @@
  "Eggs": "Huevos",
  "Email <small>(private, never shown)</small>": "Correo electrónico <small>(privado, nunca se muestra)</small>",
  "Email for details": "Pide información",
- "Email us to put your business in this spot": "Escríbenos para poner tu negocio en este espacio",
  "Enter": "Intro",
  "Enter a Canadian postal code or its first three characters.": "Escribe un código postal canadiense o sus tres primeros caracteres.",
  "Enter a valid email, so you can update your pin later.": "Escribe un correo válido para que puedas actualizar tu marcador más adelante.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Mapa mundial de los participantes. Arrastra para girar el globo; usa la rueda o pellizca para hacer zoom.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Aun así puedes <a href=\"#join\">unirte</a>, buscar por nombre y ver a <a href=\"#people\">todos los participantes</a>.",
- "Your business here": "Tu negocio aquí",
  "Your handle": "Tu usuario",
  "Your sign-up didn’t go through. Check your connection and try again.": "Tu inscripción no se completó. Revisa tu conexión y vuelve a intentarlo.",
  "Your sign-up didn’t go through. Try again.": "Tu inscripción no se completó. Vuelve a intentarlo.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Faltan {n} personas en el mapa para desbloquear un sorteo de 100 a 150 dólares.",
  "How to enter": "Cómo participar",
  "Tap a number to zoom in": "Toca un número para acercar",
- "Click a number to zoom in": "Haz clic en un número para acercar"
+ "Click a number to zoom in": "Haz clic en un número para acercar",
+ "Your logo here": "Tu logo aquí",
+ "Sponsor": "Patrocinador",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "¿Prefieres patrocinar? Las empresas también pueden patrocinar donando un producto, como un premio para uno de nuestros sorteos."
 }

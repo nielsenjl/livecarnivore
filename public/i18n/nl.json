@@ -44,7 +44,6 @@
  "Eggs": "Eieren",
  "Email <small>(private, never shown)</small>": "E-mail <small>(privé, nooit zichtbaar)</small>",
  "Email for details": "Mail voor details",
- "Email us to put your business in this spot": "Mail ons om je bedrijf op deze plek te zetten",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "Vul een Canadese postcode of de eerste drie tekens in.",
  "Enter a valid email, so you can update your pin later.": "Vul een geldig e-mailadres in, zodat je je speld later kunt aanpassen.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Wereldkaart van de deelnemers. Sleep om de wereldbol te draaien, scrol of knijp om te zoomen.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Je kunt nog steeds <a href=\"#join\">meedoen</a>, op naam zoeken en <a href=\"#people\">iedereen die meedoet</a> bekijken.",
- "Your business here": "Jouw bedrijf hier",
  "Your handle": "Jouw naam",
  "Your sign-up didn’t go through. Check your connection and try again.": "Je aanmelding is niet gelukt. Controleer je verbinding en probeer het opnieuw.",
  "Your sign-up didn’t go through. Try again.": "Je aanmelding is niet gelukt. Probeer het opnieuw.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Nog {n} mensen op de kaart en de winactie ter waarde van 100 tot 150 dollar gaat door.",
  "How to enter": "Zo doe je mee",
  "Tap a number to zoom in": "Tik op een getal om in te zoomen",
- "Click a number to zoom in": "Klik op een getal om in te zoomen"
+ "Click a number to zoom in": "Klik op een getal om in te zoomen",
+ "Your logo here": "Jouw logo hier",
+ "Sponsor": "Sponsor",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Liever sponsoren? Bedrijven kunnen ook sponsoren door een product te schenken, zoals een prijs voor een van onze winacties."
 }

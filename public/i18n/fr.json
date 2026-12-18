@@ -44,7 +44,6 @@
  "Eggs": "Œufs",
  "Email <small>(private, never shown)</small>": "E-mail <small>(privé, jamais affiché)</small>",
  "Email for details": "Demander des détails",
- "Email us to put your business in this spot": "Écrivez-nous pour mettre votre entreprise à cet emplacement",
  "Enter": "Entrée",
  "Enter a Canadian postal code or its first three characters.": "Saisissez un code postal canadien ou ses trois premiers caractères.",
  "Enter a valid email, so you can update your pin later.": "Saisissez une adresse e-mail valide pour pouvoir modifier votre épingle plus tard.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Carte du monde des participants. Faites glisser pour tourner le globe ; faites défiler ou pincez pour zoomer.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Vous pouvez quand même <a href=\"#join\">vous inscrire</a>, chercher par nom et voir <a href=\"#people\">tous les participants</a>.",
- "Your business here": "Votre entreprise ici",
  "Your handle": "Votre compte",
  "Your sign-up didn’t go through. Check your connection and try again.": "Votre inscription n’a pas abouti. Vérifiez votre connexion et réessayez.",
  "Your sign-up didn’t go through. Try again.": "Votre inscription n’a pas abouti. Réessayez.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Encore {n} personnes sur la carte pour débloquer un concours d’une valeur de 100 à 150 dollars.",
  "How to enter": "Comment participer",
  "Tap a number to zoom in": "Touchez un nombre pour zoomer",
- "Click a number to zoom in": "Cliquez sur un nombre pour zoomer"
+ "Click a number to zoom in": "Cliquez sur un nombre pour zoomer",
+ "Your logo here": "Votre logo ici",
+ "Sponsor": "Sponsor",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vous préférez sponsoriser ? Les entreprises peuvent aussi sponsoriser en offrant un produit, par exemple un lot pour l’un de nos concours."
 }

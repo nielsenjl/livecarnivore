@@ -44,7 +44,6 @@
  "Eggs": "Jajka",
  "Email <small>(private, never shown)</small>": "E-mail <small>(prywatny, nigdy nie jest wyświetlany)</small>",
  "Email for details": "Napisz po szczegóły",
- "Email us to put your business in this spot": "Napisz do nas, aby umieścić tu swoją firmę",
  "Enter": "Enter",
  "Enter a Canadian postal code or its first three characters.": "Wpisz kanadyjski kod pocztowy albo jego pierwsze trzy znaki.",
  "Enter a valid email, so you can update your pin later.": "Wpisz poprawny adres e-mail, aby móc później zmienić pinezkę.",
@@ -188,7 +187,6 @@
  "World Carnivore Month": "World Carnivore Month",
  "World map of people taking part. Drag to turn the globe, scroll or pinch to zoom.": "Mapa świata z uczestnikami. Przeciągnij, aby obrócić globus; przewiń lub zsuń palce, aby przybliżyć.",
  "You can still <a href=\"#join\">join</a>, search by name and see <a href=\"#people\">everyone who’s in</a>.": "Nadal możesz <a href=\"#join\">dołączyć</a>, szukać po imieniu i zobaczyć <a href=\"#people\">wszystkich uczestników</a>.",
- "Your business here": "Twoja firma tutaj",
  "Your handle": "Twoja nazwa",
  "Your sign-up didn’t go through. Check your connection and try again.": "Zapis się nie udał. Sprawdź połączenie i spróbuj ponownie.",
  "Your sign-up didn’t go through. Try again.": "Zapis się nie udał. Spróbuj ponownie.",
@@ -252,5 +250,8 @@
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Jeszcze {n} osób na mapie, a odblokujemy konkurs z nagrodą o wartości od 100 do 150 dolarów.",
  "How to enter": "Jak wziąć udział",
  "Tap a number to zoom in": "Dotknij liczby, aby przybliżyć",
- "Click a number to zoom in": "Kliknij liczbę, aby przybliżyć"
+ "Click a number to zoom in": "Kliknij liczbę, aby przybliżyć",
+ "Your logo here": "Twoje logo tutaj",
+ "Sponsor": "Sponsor",
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Wolisz zostać sponsorem? Firmy mogą też sponsorować, przekazując produkt, na przykład nagrodę w jednym z naszych konkursów."
 }

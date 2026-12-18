@@ -30,9 +30,10 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 ## Rules
 - The public API omits emails and postal codes. Round both pin coordinates to the nearest half degree. City requires explicit opt-in on every submission.
 - The page calls them **Partners** (since 2026-12-18, Jason): a two-way relationship, no money. Never word partners as paying or funding the site.
+  Tier `sponsor` (label "Sponsor") = a business that donates a product or prize, never money.
+  Featured, partner and sponsor tiers scroll in the grey logo strip under the globe, always with a "Your logo here / Become a partner" spot.
   The code, API (`/api/sponsors`) and D1 table (`cm_sponsors`) keep the old "sponsor" names. `#sponsors` still scrolls to the section.
 - Partners are added by hand in the D1 console once Jason approves them (commands at the top of `src/api/sponsors.js`).
-  The "This year's map is supported by" strip always shows, with a "Your business here" spot while there are fewer than 3 Featured sponsors.
 - "Become a partner" stays "coming soon", email for details, until Jason says otherwise.
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
 - `?demo=1` shows clearly labelled sample pins and sponsors. Never mix sample data into real data.
