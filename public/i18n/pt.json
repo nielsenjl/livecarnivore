@@ -251,5 +251,6 @@
  "When 500 people are on the map, we give away a prize worth $100 to $150.": "Quando houver 500 pessoas no mapa, vamos sortear um prêmio de 100 a 150 dólares.",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Faltam {n} pessoas no mapa para liberar um sorteio de 100 a 150 dólares.",
  "How to enter": "Como participar",
- "Tap or click a number to zoom in": "Toque ou clique em um número para aproximar"
+ "Tap a number to zoom in": "Toque em um número para aproximar",
+ "Click a number to zoom in": "Clique em um número para aproximar"
 }

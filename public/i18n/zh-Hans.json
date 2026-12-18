@@ -251,5 +251,6 @@
  "When 500 people are on the map, we give away a prize worth $100 to $150.": "地图上达到 500 人时，我们将送出价值 100 至 150 美元的奖品。",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "地图上再有 {n} 人加入，就能解锁价值 100 至 150 美元的抽奖活动。",
  "How to enter": "如何参加",
- "Tap or click a number to zoom in": "点按或点击数字即可放大"
+ "Tap a number to zoom in": "点按数字即可放大",
+ "Click a number to zoom in": "点击数字即可放大"
 }
