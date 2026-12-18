@@ -40,11 +40,11 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 - Sign-up is 16+ (checkbox). Pins are kept until removal is requested, or at most two years after the person's last event.
 
 ## Giveaway (/giveaway/)
-- Settings (prize, dates, X post link, X account) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.
+- Settings (prize, dates, one post link per platform: X and Instagram for now) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.
   The Official Rules (`public/giveaway/rules/`) are static: update the prize, value and dates there too.
-- Entries (email + X handle) go in D1 table `cm_giveaway`, never shown publicly, deleted 90 days after the giveaway ends (cron).
+- Entries (email + platform + handle) go in D1 table `cm_giveaway_entries`, never shown publicly, deleted 90 days after the giveaway ends (cron).
   Staging var `GIVEAWAY_TEST=1` keeps entries open whatever the dates. One entry per email; a repeat changes nothing.
-- Reposts and tags are checked by hand on X when the winner is drawn (the X API isn't free). Draw query is at the top of `src/api/giveaway.js`.
+- Reposts and tags are checked by hand on the winner's platform when the winner is drawn (the X and Instagram APIs aren't used). Draw query is at the top of `src/api/giveaway.js`.
 
 ## Contact
 Sponsor enquiries and removal requests go to contact@livecarnivore.org (Cloudflare Email Routing).
