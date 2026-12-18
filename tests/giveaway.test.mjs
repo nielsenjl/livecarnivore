@@ -93,15 +93,18 @@ test('5 entries an hour per connection, and entries are deleted 90 days after th
   assert.equal(Date.parse(kept) - Date.parse(GIVEAWAY.ends), 90 * 864e5);
 });
 
-test('until How to enter is switched on, production says coming soon and takes no entries', async (t) => {
+test('How to enter switch: off = coming soon and no entries; on = entries only during the dates', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  assert.equal(GIVEAWAY.howToEnter, false);
+  assert.equal(GIVEAWAY.howToEnter, true); // opened by Jason on 2026-12-18
+  const was = GIVEAWAY.howToEnter; t.after(() => { GIVEAWAY.howToEnter = was; });
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-15T00:00:00Z') });
+  GIVEAWAY.howToEnter = false;
   assert.equal((await post({ DB }, {}, '1.1.1.1', handler)).status, 403);
-  const g = await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { DB } })).json();
-  assert.equal(g.howToEnter, false);
+  assert.equal((await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { DB } })).json()).howToEnter, false);
   const s = await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { DB, GIVEAWAY_TEST: '1' } })).json();
-  assert.equal(s.howToEnter, true); // staging previews the steps
+  assert.equal(s.howToEnter, true); // staging always previews the steps
+  GIVEAWAY.howToEnter = true;
+  assert.equal((await post({ DB }, {}, '1.1.1.1', handler)).status, 200);
   const page = read('public/giveaway/index.html');
   assert.match(page, /<div id="enter-area" hidden>/);
   assert.match(page, /Coming soon!/);

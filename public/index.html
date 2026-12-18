@@ -458,7 +458,7 @@ LIVE CARNIVORE™</a>
 <a class="goal" id="goal" href="/giveaway/">
 <span class="goal-top"><span class="goal-h">Goal to GIVEAWAY!</span><span class="goal-n" id="goal-n" translate="no">– / 500</span></span>
 <span class="goal-bar" role="progressbar" aria-label="People on the map toward the giveaway goal" aria-valuemin="0" aria-valuemax="500" id="goal-bar"><span id="goal-fill"></span></span>
-<span class="goal-t"><span id="goal-t">When 500 people are on the map, we give away a prize worth $150 to $200.</span> <u>How to enter: coming soon</u></span>
+<span class="goal-t"><span id="goal-t">When 500 people are on the map, we give away a prize worth $100 to $150.</span> <u>How to enter</u></span>
 </a>
 </div>
 <div class="globe" id="globe">
@@ -851,7 +851,7 @@ function tally(){
   var real=people.filter(function(p){return !p.sample;}).length,GOAL=500;
   $('goal-n').textContent=real.toLocaleString(LOC())+' / '+GOAL.toLocaleString(LOC());
   $('goal-fill').style.width=Math.min(100,real/GOAL*100)+'%';$('goal-bar').setAttribute('aria-valuenow',real);
-  $('goal-t').textContent=real>=GOAL?T('We made it! The giveaway is on.'):T('{n} more people on the map unlocks a giveaway worth $150 to $200.',{n:(GOAL-real).toLocaleString(LOC())});
+  $('goal-t').textContent=real>=GOAL?T('We made it! The giveaway is on.'):T('{n} more people on the map unlocks a giveaway worth $100 to $150.',{n:(GOAL-real).toLocaleString(LOC())});
   $('map-note').textContent=DEMO?T('Showing sample pins for this demo. Remove ?demo=1 from the address to see real sign-ups only.'):(people.length?'':T('No pins yet. Be the first one on the map.'));
 }
 var shown=60;
