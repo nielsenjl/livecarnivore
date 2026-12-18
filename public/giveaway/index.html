@@ -57,6 +57,8 @@ p,li{max-width:66ch}
 .track{height:16px;background:var(--fat);border:2px solid var(--ink);border-radius:999px;overflow:hidden}
 .fill{height:100%;width:0;background:var(--blood);transition:width .6s}
 .goal-t{margin:10px 0 0;font-size:16px;color:var(--soft)}
+.share{margin:20px 0 0;padding:16px 20px;border-left:6px solid var(--blood);background:var(--fat)}
+.share p{margin:0 0 12px}
 .posts{display:flex;flex-wrap:wrap;gap:10px}
 select{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--soft);border-radius:4px;background:#fff;color:var(--ink)}
 
@@ -109,21 +111,20 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <li><h3>Join the map</h3>
 <p>Put your pin on the World Carnivore Month map. It's free, and only an approximate pin is shown. Already on the map? You're set.</p>
 <a class="btn ghost" href="/#join">Join the map</a></li>
-<li><h3>Share the giveaway</h3>
-<p><b>On X:</b> repost our giveaway post from <a id="acct" href="https://x.com/jthecarnivore" target="_blank" rel="noopener">@jthecarnivore</a>.</p>
-<p><b>Somewhere else?</b> Instagram, Facebook, Threads and TikTok count too. Make a public post with the link to this page.</p>
-<div class="posts"><a class="btn ghost" id="xpost" href="https://x.com/jthecarnivore" target="_blank" rel="noopener" aria-disabled="true">X post coming soon</a><button class="btn ghost" type="button" id="copy">Copy the giveaway link</button></div></li>
-<li><h3>Tag your favorite carnivore friend</h3>
-<p>On X, reply to our post and tag a friend. Anywhere else, tag a friend in your own post. Pick a friend who eats carnivore, or one you'd like to cheer on.</p></li>
+<li><h3>Fill in the entry form</h3>
+<p>Use the same email you joined the map with. That's it: one entry per person, right here on livecarnivore.org.</p>
+<a class="btn ghost" href="#enter">Go to the form</a></li>
 </ol>
+<div class="share">
+<p><b>Want to help us reach 500?</b> Share this page with a carnivore friend. It's optional and doesn't change your chances, but every new pin gets us closer to the giveaway.</p>
+<button class="btn ghost" type="button" id="copy">Copy the giveaway link</button>
+</div>
 
-<h2 id="enter">Then tell us it's you</h2>
-<p>So we can find your share, give us the email you used on the map and where you shared. We never show any of it on this site.</p>
+<h2 id="enter">Entry form</h2>
+<p>We never show your email on this site, and entering doesn't sign you up for any mailing list.</p>
 <form id="form" novalidate>
 <label class="f">Email you used to join the map<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
-<label class="f">Where you shared<select name="platform" id="platform" required><option value="x">X</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="threads">Threads</option><option value="tiktok">TikTok</option></select></label>
-<label class="f">Your handle there<span>The account you shared from</span><input type="text" name="handle" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="80"></label>
-<label class="f" id="link-row" hidden>Link to your post<span>Open your post, copy its link and paste it here, so we can find it</span><input type="url" name="post_url" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300"></label>
+<label class="f">Your X handle (optional)<span>Only so we can tag you if you win. Leave it blank if you're not on X.</span><input type="text" name="handle" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
 <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
 <label class="check"><input type="checkbox" name="adult"><span id="elig">I'm 18 or older and a legal resident of the 50 United States or Washington, D.C.</span></label>
 <label class="check"><input type="checkbox" name="rules"><span>I agree to the <a href="/giveaway/rules/">Official Rules</a>.</span></label>
@@ -134,8 +135,8 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
 <div class="closed" id="closed" hidden></div>
 
 <div class="fine">
-<p><b>No purchase necessary.</b> Buying anything does not improve your chances. If fewer than 500 people are on the map when entries close, there is no prize drawing. One entry per person. The winner is picked at random from eligible entries after the giveaway ends. We then check that the winner shared the post and tagged a friend, and contact them on that site or by email.</p>
-<p>This giveaway is run by Live Carnivore LLC. It is not sponsored, endorsed or run by, or associated with, X Corp., Meta (Instagram, Facebook, Threads), TikTok or any World Carnivore Month organizer. Full details are in the <a href="/giveaway/rules/">Official Rules</a> and our <a href="/privacy/">Privacy Policy</a>.</p>
+<p><b>No purchase necessary.</b> Buying anything does not improve your chances. Free to enter. Open to legal residents of the 50 United States and Washington, D.C., 18 and older. Entries close at 11:59 PM Mountain Time on <span class="end">January 31, 2027</span>. If fewer than 500 people are on the map then, there is no prize drawing. Otherwise one winner is picked at random from eligible entries and contacted by email.</p>
+<p>This giveaway is run independently by Live Carnivore LLC. It is not sponsored, endorsed or run by, or associated with, X Corp., Meta, TikTok, any brand, or any World Carnivore Month organizer. Full details are in the <a href="/giveaway/rules/">Official Rules</a> and our <a href="/privacy/">Privacy Policy</a>.</p>
 <p>Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
 </div>
 </div>
@@ -154,10 +155,6 @@ window.onTurnstile=function(){
 };
 function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.reset(tsId);}catch(e){}}
 function say(t,bad){msg.textContent=t;msg.className='msg'+(bad?' bad':'');}
-var NAMES={x:'X',instagram:'Instagram',threads:'Threads',tiktok:'TikTok',facebook:'Facebook'};
-var URLS={x:/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+\/?$/};
-function linkRow(){var other=form.platform.value!=='x';$('link-row').hidden=!other;}
-form.platform.addEventListener('change',linkRow);
 var LINK='https://livecarnivore.org/giveaway/';
 $('copy').addEventListener('click',function(){var b=this;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy the giveaway link';},2500);}
   if(navigator.clipboard)navigator.clipboard.writeText(LINK).then(done,function(){prompt('Copy this link:',LINK);});else prompt('Copy this link:',LINK);});
@@ -173,11 +170,7 @@ fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(funct
     else $('goal-t').textContent='The giveaway happens only if '+t.toLocaleString('en-US')+' people are on the map by the time entries close. '+(t-n).toLocaleString('en-US')+' to go. Invite your friends to join!';
     $('goal').hidden=false;
   }
-  var p=g.post||{};
-  if(p.account&&/^[A-Za-z0-9_]{1,15}$/.test(p.account)){var a=$('acct');a.textContent='@'+p.account;a.href='https://x.com/'+p.account;}
-  if(p.url&&URLS.x.test(p.url)){var x=$('xpost');x.href=p.url;x.textContent='Open our post on X';x.removeAttribute('aria-disabled');}
-  var list=(g.platforms||[]).filter(function(k){return NAMES[k];});
-  if(list.length){$('platform').innerHTML='';list.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=NAMES[k];$('platform').appendChild(o);});linkRow();}
+  document.querySelectorAll('.end').forEach(function(e){e.textContent=day(g.ends);});
   if(g.howToEnter){$('soon').hidden=true;$('soon-fine').hidden=true;$('enter-area').hidden=false;}
   else return;
   if(!g.open){
@@ -189,16 +182,14 @@ form.addEventListener('submit',function(e){
   e.preventDefault();
   var f=form;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()))return say('Please enter the email you used to join the map.',1);
-  if(!f.handle.value.trim())return say('Please enter your handle on that site, like @yourname.',1);
-  if(f.platform.value!=='x'&&!/^https:\/\/\S+$/.test(f.post_url.value.trim()))return say('Please paste the link to your post, so we can find it.',1);
   if(!f.adult.checked)return say('Please confirm you\u2019re 18 or older and live where the giveaway is open.',1);
   if(!f.rules.checked)return say('Please tick the box to agree to the Official Rules.',1);
   if(window.turnstile&&!tsToken)return say('Checking you\u2019re human\u2026 give it a second, then press the button again.',1);
   $('go').disabled=true;say('Sending\u2026');
-  fetch('/api/giveaway',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value.trim(),platform:f.platform.value,handle:f.handle.value.trim(),post_url:f.platform.value==="x"?"":f.post_url.value.trim(),
+  fetch('/api/giveaway',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value.trim(),handle:f.handle.value.trim(),
     adult:f.adult.checked,rules:f.rules.checked,website:f.website.value,turnstile:tsToken})})
   .then(function(r){return r.json().catch(function(){return {};});})
-  .then(function(d){if(d.ok){say(d.message);form.reset();linkRow();}else say(d.error||'Something went wrong. Please try again.',1);})
+  .then(function(d){if(d.ok){say(d.message);form.reset();}else say(d.error||'Something went wrong. Please try again.',1);})
   .catch(function(){say('We couldn\u2019t reach the site. Check your connection and try again.',1);})
   .then(function(){$('go').disabled=false;tsReset();});
 });
