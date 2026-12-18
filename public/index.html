@@ -103,7 +103,15 @@ p{margin:0 0 16px;max-width:66ch}
 .goal-t u{color:#E9B949;font-weight:600}
 
 .globe{position:relative;min-height:540px;background:var(--paper-deep)}
-#map{position:absolute;inset:0}
+#map{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.globe.ready #map,.no-map #map{opacity:1}
+.globe::before{content:"";position:absolute;left:50%;top:50%;width:min(62%,62vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 34%,#F3E9DC,#E6D5BC 60%,#D4BC98);opacity:.7;animation:globe-wait 1.6s ease-in-out infinite alternate}
+.globe.ready::before,.no-map::before{display:none}
+@keyframes globe-wait{from{opacity:.35}to{opacity:.8}}
+.map-hint{position:absolute;left:18px;bottom:18px;z-index:4;background:rgba(243,233,220,.92);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink-soft);pointer-events:none;opacity:0;transition:opacity .4s}
+.globe.ready .map-hint{opacity:1}
+.map-note:not(:empty)~.map-hint,.no-map .map-hint{display:none}
+@media (prefers-reduced-motion:reduce){.globe::before{animation:none}#map,.map-hint{transition:none}}
 .no-map .map-note,.no-map .reset{display:none}
 .map-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 24px 24px;text-align:center}
 .map-off div{max-width:420px;background:var(--fat);border:2px solid var(--ink);border-radius:14px;padding:20px 22px;font-size:17px}
@@ -150,7 +158,7 @@ section.block{padding:104px 0;border-bottom:1px solid var(--rule)}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{font-weight:600;font-size:16px}
-label small{font-weight:400;color:var(--ink-soft)}
+label small{font-weight:400;color:var(--ink-soft);white-space:nowrap}
 input,select{-webkit-appearance:none;appearance:none;font:inherit;font-size:17px;padding:11px 14px;border:none;border-bottom:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:6px 6px 0 0;width:100%}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232A1D17' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:38px}
 input:focus,select:focus{outline:none;border-bottom-color:var(--blood);background:#E9DAC4}
@@ -320,6 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .search{left:12px;right:12px;top:12px}
   .reset{top:68px;right:12px}
   .map-note{left:12px;bottom:12px;max-width:calc(100% - 24px);font-size:14px}
+  .map-hint{left:12px;bottom:12px;font-size:13px}
   .faq summary{font-size:23px}
   .filters input,.filters select{min-width:0;width:100%}
   .filters{width:100%}
@@ -470,6 +479,7 @@ LIVE CARNIVORE™</a>
 <button class="reset" id="reset" type="button">Whole world</button>
 <div id="map" aria-label="World map of people taking part. Drag to turn the globe, scroll or pinch to zoom."></div>
 <div class="map-note" id="map-note"></div>
+<div class="map-hint" id="map-hint" aria-hidden="true"></div>
 </div>
 </section>
 
@@ -610,7 +620,7 @@ LIVE CARNIVORE™</a>
 <h2>What is World Carnivore Month?</h2>
 <p class="lede">Every January, people around the world spend 31 days eating only animal foods. Dr. Shawn Baker, an orthopedic surgeon and author of <i>The Carnivore Diet</i>, started it as a meat-eater's answer to Veganuary, and it has grown into a yearly challenge with thousands of people taking part.</p>
 <p>Some do it to lose weight, some to see whether a symptom improves when they take plants out, and some just to find out how they feel. You don't have to commit forever. It's one month, and you decide what comes next.</p>
-<details class="fold-all plates-fold">
+<details class="fold-all plates-fold" open>
 <summary><h3 class="cat" id="plates">What to eat and what to skip</h3></summary>
 <div class="plates">
 <div class="plate yes">
@@ -760,6 +770,8 @@ LIVE CARNIVORE™</a>
   function layout(){if(!phone.matches)setMenu(false);for(var i=0;i<folds.length;i++)folds[i].open=!phone.matches;}
   for(var i=0;i<folds.length;i++)folds[i].addEventListener('toggle',function(){if(!phone.matches&&!this.open)this.open=true;});
   layout();
+  // first Resources group starts open on laptops, so there's something to read before tapping (phones keep it folded)
+  if(!phone.matches){var first=document.querySelector('details.res-group');if(first)first.open=true;}
   if(phone.addEventListener)phone.addEventListener('change',layout);else if(phone.addListener)phone.addListener(layout);
   // a link to something inside a folded section opens it
   function openFor(hash){var el=hash&&hash.length>1&&document.getElementById(decodeURIComponent(hash.slice(1)));var d=el&&el.closest('details.fold,details.fold-all');if(d)d.open=true;}
@@ -867,7 +879,7 @@ function ledger(){
   var list=filtered(),tb=$('ledger');
   tb.innerHTML=list.slice(0,shown).map(function(p){
     var d=p.joined?new Date(String(p.joined).slice(0,10)+'T00:00:00Z').toLocaleDateString(LOC(),{month:'short',day:'numeric',timeZone:'UTC'}):'';
-    return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+esc(place(p)||'')+'<div class="muted">'+esc(cname(p.cc))+'</div></td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
+    return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+(place(p)?esc(place(p))+'<div class="muted">'+esc(cname(p.cc))+'</div>':esc(cname(p.cc)))+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
   }).join('');
   var e=$('ledger-empty');
   e.hidden=list.length>0;
@@ -925,7 +937,7 @@ function geo(){
 function setData(){var s=map.getSource('people');if(s)s.setData(geo());}
 function byId(id){return people.find(function(p){return p.id===id;});}
 function card(p){
-  return '<div class="muted">'+T('Approximate location')+'</div><div class="pop-name">'+flag(p.cc)+' '+esc(p.name)+'</div><div class="pop-where">'+esc(place(p))+'<br>'+esc(cname(p.cc))+'</div>'+(p.goal?'<div class="pop-goal">'+esc(T(GOALS[p.goal]||''))+(p.sample?' ('+T('sample')+')':'')+'</div>':'')+(social(p)?'<div style="margin-top:6px">'+social(p)+'</div>':'');
+  return '<div class="muted">'+T('Approximate location')+'</div><div class="pop-name">'+flag(p.cc)+' '+esc(p.name)+'</div><div class="pop-where">'+(place(p)?esc(place(p))+'<br>':'')+esc(cname(p.cc))+'</div>'+(p.goal?'<div class="pop-goal">'+esc(T(GOALS[p.goal]||''))+(p.sample?' ('+T('sample')+')':'')+'</div>':'')+(social(p)?'<div style="margin-top:6px">'+social(p)+'</div>':'');
 }
 function showPop(ll,html){if(popup)popup.remove();popup=new maplibregl.Popup({offset:14,maxWidth:'300px'}).setLngLat(ll).setHTML(html).addTo(map);}
 function goTo(p){
@@ -955,6 +967,7 @@ function showInList(p){
   tr.classList.add('found');tr.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});tr.focus();
 }
 function initMap(){
+  $('map-hint').textContent=T('Tap or click a number to zoom in');
   if(!window.maplibregl)return mapUnavailable('offline');
   map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:HOME.center,zoom:HOME.zoom,maxZoom:MAXZ,attributionControl:{compact:true},maxPitch:0,dragRotate:false,touchPitch:false,cooperativeGestures:window.matchMedia('(pointer: coarse)').matches?true:false});
   if(!window.matchMedia('(pointer: coarse)').matches)map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
@@ -973,6 +986,7 @@ function initMap(){
       'circle-color':C.blood,'circle-radius':['interpolate',['linear'],['zoom'],1,5,10,9],'circle-stroke-color':C.fat,'circle-stroke-width':2.5}});
     mapReady=true;setData();
   });
+  map.once('load',function(){$('globe').classList.add('ready');});
   map.on('click','clusters',function(e){
     var f=e.features[0],src=map.getSource('people'),id=f.properties.cluster_id;spinning=false;
     function list(){
