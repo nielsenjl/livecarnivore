@@ -230,7 +230,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "X 上 BBQ 社区一整年的烟熏和烧烤作品，每道都链接到作者自己的帖子，还有 Brisket Bowl、Rib Off 和 Chili Bowl 烹饪比赛。并非每道菜都适合食肉饮食，挑肉类的看就好。由 Erinn 分享。",
  "Erinn on X": "Erinn 的 X",
  "View the recap": "查看回顾",
- "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">关于</a> · <a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">关于</a> · <a href=\"/giveaway/\">抽奖活动</a> · <a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "你的隐私与安全",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>只有你能修改你的标记</b>我们只保存修改码的加密形式，从不保存修改码本身。新的修改码只会发送到该标记上已登记的邮箱。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>无需密码，无需付款</b>本网站没有可被盗用的账户，也不涉及银行卡信息。每个页面都通过 Cloudflare 使用安全的加密连接（HTTPS），人机验证会拦截虚假报名。",
@@ -243,5 +243,12 @@
  "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "免费，面向 16 岁及以上人士。加入完全自愿，并且与地图相互独立：你在本网站填写的任何信息都不会与其共享。",
  "Back to top": "返回顶部",
  "Menu": "菜单",
- "What to eat and what to skip": "吃什么，不吃什么"
+ "What to eat and what to skip": "吃什么，不吃什么",
+ "Giveaway": "抽奖活动",
+ "Goal to GIVEAWAY!": "抽奖目标！",
+ "People on the map toward the giveaway goal": "地图人数距抽奖目标的进度",
+ "We made it! The giveaway is on.": "我们做到了！抽奖活动正式开启。",
+ "When 500 people are on the map, we give away a prize worth $150 to $200.": "地图上达到 500 人时，我们将送出价值 150 至 200 美元的奖品。",
+ "{n} more people on the map unlocks a giveaway worth $150 to $200.": "地图上再有 {n} 人加入，就能解锁价值 150 至 200 美元的抽奖活动。",
+ "How to enter: coming soon": "如何参加：即将公布"
 }

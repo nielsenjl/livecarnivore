@@ -230,7 +230,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "Un anno di affumicature e grigliate della community BBQ su X, ciascuna collegata al post di chi l’ha cucinata, più le gare Brisket Bowl, Rib Off e Chili Bowl. Non tutti i piatti sono carnivori, quindi resta sulle carni. Condiviso da Erinn.",
  "Erinn on X": "Erinn su X",
  "View the recap": "Vedi il riepilogo",
- "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Info</a> · <a href=\"/privacy/\">Informativa sulla privacy</a> · <a href=\"/terms/\">Condizioni d’uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Info</a> · <a href=\"/giveaway/\">Concorso</a> · <a href=\"/privacy/\">Informativa sulla privacy</a> · <a href=\"/terms/\">Condizioni d’uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "La tua privacy e sicurezza",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Solo tu puoi cambiare il tuo segnaposto</b>Conserviamo solo una versione cifrata del tuo codice di modifica, mai il codice stesso. Un nuovo codice viene inviato solo all’indirizzo già associato al tuo segnaposto.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Niente password, niente pagamenti</b>Non c’è nessun account da violare e nessun dato di carta su questo sito. Ogni pagina usa una connessione sicura e cifrata (HTTPS) tramite Cloudflare, e un controllo anti-bot blocca le iscrizioni false.",
@@ -243,5 +243,12 @@
  "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Gratuito, dai 16 anni in su. L’iscrizione sarà facoltativa e separata dalla mappa: nulla di ciò che inserisci su questo sito viene condiviso con il server.",
  "Back to top": "Torna su",
  "Menu": "Menu",
- "What to eat and what to skip": "Cosa mangiare e cosa evitare"
+ "What to eat and what to skip": "Cosa mangiare e cosa evitare",
+ "Giveaway": "Concorso",
+ "Goal to GIVEAWAY!": "Obiettivo CONCORSO!",
+ "People on the map toward the giveaway goal": "Persone sulla mappa verso l’obiettivo del concorso",
+ "We made it! The giveaway is on.": "Ce l’abbiamo fatta! Il concorso si fa.",
+ "When 500 people are on the map, we give away a prize worth $150 to $200.": "Quando ci saranno 500 persone sulla mappa, metteremo in palio un premio da 150 a 200 dollari.",
+ "{n} more people on the map unlocks a giveaway worth $150 to $200.": "Mancano {n} persone sulla mappa per sbloccare un concorso da 150 a 200 dollari.",
+ "How to enter: coming soon": "Come partecipare: a breve"
 }

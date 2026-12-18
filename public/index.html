@@ -89,6 +89,18 @@ p{margin:0 0 16px;max-width:66ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .tally{display:flex;gap:28px;flex-wrap:wrap;padding-top:18px;border-top:1px dashed var(--twine);font-size:17px;color:var(--ink-soft)}
 .tally b{font-family:var(--display);font-weight:800;font-size:34px;color:var(--ink);display:block;line-height:1}
+/* Giveaway goal (GOAL below matches GIVEAWAY.goal in src/api/giveaway.js) */
+.goal{display:block;text-decoration:none;color:var(--fat);background:var(--ink);border-radius:10px;padding:18px 20px 18px;box-shadow:8px 8px 0 var(--blood);max-width:540px;transition:transform .15s}
+.goal:hover{color:var(--fat);transform:translate(-2px,-2px)}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.goal-h{font-family:var(--display);font-weight:900;font-size:clamp(28px,3vw,36px);line-height:1;text-transform:uppercase;letter-spacing:.02em;color:#E9B949}
+.goal-n{font-family:var(--display);font-weight:900;font-size:clamp(28px,3vw,36px);line-height:1;color:var(--fat)}
+.goal-bar{display:block;height:22px;margin:12px 0 10px;background:rgba(243,233,220,.14);border:2px solid var(--fat);border-radius:999px;overflow:hidden}
+.goal-bar span{display:block;height:100%;width:0;min-width:10px;border-radius:999px;background:repeating-linear-gradient(-45deg,#E9B949 0 12px,#D9A532 12px 24px);background-size:34px 34px;animation:goal-move 1.2s linear infinite;transition:width 1s}
+@keyframes goal-move{to{background-position:34px 0}}
+@media (prefers-reduced-motion:reduce){.goal-bar span{animation:none}.goal{transition:none}}
+.goal-t{display:block;font-size:15px;line-height:1.45;color:rgba(243,233,220,.85)}
+.goal-t u{color:#E9B949;font-weight:600}
 
 .globe{position:relative;min-height:540px;background:var(--paper-deep)}
 #map{position:absolute;inset:0}
@@ -413,6 +425,7 @@ LIVE CARNIVORE™</a>
 <a href="#resources">Resources</a>
 <a class="menu-only" href="#sponsors">Sponsors</a>
 <a href="/shop/">Shop</a>
+<a class="menu-only" href="/giveaway/">Giveaway</a>
 <a class="menu-only" href="/about/">About</a>
 </nav>
 <label class="lang" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="full" id="lang-full">English</span><span class="code" id="lang-code">EN</span><select id="language" aria-label="Language"></select></label>
@@ -442,6 +455,11 @@ LIVE CARNIVORE™</a>
 <div><b id="t-countries">–</b>countries</div>
 <div><b id="t-regions">–</b>states and regions</div>
 </div>
+<a class="goal" id="goal" href="/giveaway/">
+<span class="goal-top"><span class="goal-h">Goal to GIVEAWAY!</span><span class="goal-n" id="goal-n" translate="no">– / 500</span></span>
+<span class="goal-bar" role="progressbar" aria-label="People on the map toward the giveaway goal" aria-valuemin="0" aria-valuemax="500" id="goal-bar"><span id="goal-fill"></span></span>
+<span class="goal-t"><span id="goal-t">When 500 people are on the map, we give away a prize worth $150 to $200.</span> <u>How to enter: coming soon</u></span>
+</a>
 </div>
 <div class="globe" id="globe">
 <div class="search" role="search">
@@ -719,7 +737,7 @@ LIVE CARNIVORE™</a>
 <footer>
 <div class="wrap">
 <span>© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.</span>
-<span><a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></span>
+<span><a href="/about/">About</a> · <a href="/giveaway/">Giveaway</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></span>
 <span>Map data © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span>
 </div>
 </footer>
@@ -829,6 +847,11 @@ function tally(){
   $('t-people').textContent=people.length.toLocaleString(LOC());
   $('t-countries').textContent=Object.keys(cs).length;
   $('t-regions').textContent=Object.keys(rs).length;
+  // Giveaway goal: real sign-ups only (never the ?demo=1 sample pins).
+  var real=people.filter(function(p){return !p.sample;}).length,GOAL=500;
+  $('goal-n').textContent=real.toLocaleString(LOC())+' / '+GOAL.toLocaleString(LOC());
+  $('goal-fill').style.width=Math.min(100,real/GOAL*100)+'%';$('goal-bar').setAttribute('aria-valuenow',real);
+  $('goal-t').textContent=real>=GOAL?T('We made it! The giveaway is on.'):T('{n} more people on the map unlocks a giveaway worth $150 to $200.',{n:(GOAL-real).toLocaleString(LOC())});
   $('map-note').textContent=DEMO?T('Showing sample pins for this demo. Remove ?demo=1 from the address to see real sign-ups only.'):(people.length?'':T('No pins yet. Be the first one on the map.'));
 }
 var shown=60;

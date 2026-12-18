@@ -230,7 +230,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "Een jaar roken en grillen uit de BBQ-community op X, elk gelinkt aan de post van de kok, plus de wedstrijden Brisket Bowl, Rib Off en Chili Bowl. Niet elk gerecht is carnivoor, dus houd het bij het vlees. Gedeeld door Erinn.",
  "Erinn on X": "Erinn op X",
  "View the recap": "Bekijk het overzicht",
- "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Over</a> · <a href=\"/privacy/\">Privacybeleid</a> · <a href=\"/terms/\">Gebruiksvoorwaarden</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Over</a> · <a href=\"/giveaway/\">Winactie</a> · <a href=\"/privacy/\">Privacybeleid</a> · <a href=\"/terms/\">Gebruiksvoorwaarden</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "Je privacy en veiligheid",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Alleen jij kunt je speld aanpassen</b>We bewaren alleen een versleutelde versie van je wijzigcode, nooit de code zelf. Een nieuwe code wordt alleen gemaild naar het adres dat al bij je speld hoort.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Geen wachtwoorden, geen betalingen</b>Er is geen account om in te breken en geen kaartgegevens op deze site. Elke pagina gebruikt een veilige, versleutelde verbinding (HTTPS) via Cloudflare, en een botcontrole houdt nep-aanmeldingen tegen.",
@@ -243,5 +243,12 @@
  "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Gratis, vanaf 16 jaar. Meedoen is optioneel en staat los van de kaart: niets wat je op deze site invult, wordt ermee gedeeld.",
  "Back to top": "Naar boven",
  "Menu": "Menu",
- "What to eat and what to skip": "Wat je eet en wat je laat staan"
+ "What to eat and what to skip": "Wat je eet en wat je laat staan",
+ "Giveaway": "Winactie",
+ "Goal to GIVEAWAY!": "Doel: WINACTIE!",
+ "People on the map toward the giveaway goal": "Mensen op de kaart richting het doel van de winactie",
+ "We made it! The giveaway is on.": "Gelukt! De winactie gaat door.",
+ "When 500 people are on the map, we give away a prize worth $150 to $200.": "Zodra er 500 mensen op de kaart staan, geven we een prijs weg ter waarde van 150 tot 200 dollar.",
+ "{n} more people on the map unlocks a giveaway worth $150 to $200.": "Nog {n} mensen op de kaart en de winactie ter waarde van 150 tot 200 dollar gaat door.",
+ "How to enter: coming soon": "Zo doe je mee: binnenkort"
 }

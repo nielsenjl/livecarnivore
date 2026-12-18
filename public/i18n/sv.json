@@ -230,7 +230,7 @@
  "A year of smoked and grilled cooks from the BBQ community on X, each linked to the cook's own post, plus the Brisket Bowl, Rib Off and Chili Bowl cook-offs. Not every dish is carnivore, so stick to the meats. Shared by Erinn.": "Ett år av rökt och grillat från BBQ-communityn på X, var och en länkad till kockens eget inlägg, plus tävlingarna Brisket Bowl, Rib Off och Chili Bowl. Alla rätter är inte köttätarvänliga, så håll dig till köttet. Delat av Erinn.",
  "Erinn on X": "Erinn på X",
  "View the recap": "Se sammanfattningen",
- "<a href=\"/about/\">About</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Om</a> · <a href=\"/privacy/\">Integritetspolicy</a> · <a href=\"/terms/\">Användarvillkor</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Om</a> · <a href=\"/giveaway/\">Tävling</a> · <a href=\"/privacy/\">Integritetspolicy</a> · <a href=\"/terms/\">Användarvillkor</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "Your privacy and safety": "Din integritet och säkerhet",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Bara du kan ändra din nål</b>Vi sparar bara en krypterad version av din ändringskod, aldrig själva koden. En ny kod skickas bara till den e-postadress som redan finns på din nål.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Inga lösenord, inga betalningar</b>Det finns inget konto att bryta sig in i och inga kortuppgifter på den här webbplatsen. Varje sida använder en säker, krypterad anslutning (HTTPS) via Cloudflare, och en robotkontroll stoppar falska anmälningar.",
@@ -243,5 +243,12 @@
  "Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.": "Gratis, från 16 år. Det blir frivilligt att gå med och helt skilt från kartan: inget du anger på den här webbplatsen delas med servern.",
  "Back to top": "Till toppen",
  "Menu": "Meny",
- "What to eat and what to skip": "Vad du äter och vad du hoppar över"
+ "What to eat and what to skip": "Vad du äter och vad du hoppar över",
+ "Giveaway": "Tävling",
+ "Goal to GIVEAWAY!": "Mål: TÄVLING!",
+ "People on the map toward the giveaway goal": "Personer på kartan mot tävlingens mål",
+ "We made it! The giveaway is on.": "Vi klarade det! Tävlingen blir av.",
+ "When 500 people are on the map, we give away a prize worth $150 to $200.": "När 500 personer finns på kartan lottar vi ut ett pris värt 150 till 200 dollar.",
+ "{n} more people on the map unlocks a giveaway worth $150 to $200.": "{n} personer till på kartan låser upp en tävling värd 150 till 200 dollar.",
+ "How to enter: coming soon": "Så är du med: kommer snart"
 }
