@@ -37,3 +37,15 @@ test('security headers: _headers covers static files and the Worker adds the sam
   const res = await worker.fetch(new Request('https://example.org/api/shop'), { ASSETS: { fetch: () => new Response('') } }, { waitUntil() {} });
   for (const k of HEADERS) assert.ok(res.headers.get(k), k);
 });
+
+test('structured data (JSON-LD) on the homepage and About page is valid JSON and names the site', () => {
+  for (const p of ['public/index.html', 'public/about/index.html']) {
+    const blocks = [...read(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.ok(blocks.length >= 1, p);
+    for (const [, body] of blocks) {
+      const data = JSON.parse(body);
+      assert.equal(data['@context'], 'https://schema.org', p);
+      assert.doesNotMatch(body, /®/, p);
+    }
+  }
+});

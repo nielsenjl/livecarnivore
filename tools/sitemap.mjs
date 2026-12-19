@@ -11,6 +11,8 @@ const PAGES = [
   ["/privacy/", "public/privacy/index.html"],
   ["/terms/", "public/terms/index.html"],
   ["/shop/", "public/shop/index.html"],
+  ["/giveaway/", "public/giveaway/index.html"],
+  ["/giveaway/rules/", "public/giveaway/rules/index.html"],
 ];
 
 const date = (file) =>
