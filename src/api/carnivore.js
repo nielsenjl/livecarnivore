@@ -4,7 +4,7 @@
 // GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,lat,lng,goal,joined,social}]}
 //                        (email is never returned)
 // POST /api/carnivore  JSON {name,email,cc,zip,showCity,state,city,lat,lng,goal,social_platform,social_handle,consent,website,turnstile}
-//                       turnstile = Cloudflare Turnstile token, checked when the TURNSTILE_SECRET secret is set on the Worker
+//                       turnstile = Cloudflare Turnstile token, always checked; needs the TURNSTILE_SECRET secret on the Worker
 //                        -> {ok, participant, editCode}  (new sign-up: editCode is shown to the person once)
 //                       Same email again changes that pin only with the right editCode in the body:
 //                        -> {ok, participant, updated:true}, otherwise 403 {error, needCode:true}.
@@ -159,28 +159,31 @@ async function geocode(cc, zip, countryName) {
 }
 
 const HOSTS = ["livecarnivore.org", "www.livecarnivore.org"];
-// Staging sets TURNSTILE_HOSTNAMES = "any" because Cloudflare's test keys report the hostname "example.com".
+// Staging sets TURNSTILE_HOSTNAMES = "any" because Cloudflare's test keys report a dummy hostname and action.
 // Ask Cloudflare whether the "are you human" token from the form is genuine (each token works once).
-export async function human(env, token, request) {
-  if (!env.TURNSTILE_SECRET) return true; // not configured yet: don't block sign-ups
+// action = the name the form's widget was rendered with, so a token from one form can't be used on another.
+// Anything unexpected, including a missing or wrong TURNSTILE_SECRET, refuses the submission (and is logged).
+export async function human(env, token, request, action) {
+  if (!env.TURNSTILE_SECRET) {
+    console.error("TURNSTILE_SECRET is not set on the Worker: all form submissions are being refused");
+    return false;
+  }
   if (!token || typeof token !== "string" || token.length > 2048) return false;
-  const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
-  form.append("response", token);
+  const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
   const ip = request.headers.get("cf-connecting-ip");
-  if (ip) form.append("remoteip", ip);
+  if (ip) form.set("remoteip", ip);
   try {
-    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST", body: form, signal: AbortSignal.timeout(10000),
+    });
     const d = await r.json();
     const codes = d["error-codes"] || [];
-    // If the problem is our own secret key (not the visitor), don't lock real people out. Log it so it gets fixed.
-    if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret")) {
+    if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret"))
       console.error("Turnstile secret key is invalid: check TURNSTILE_SECRET on the Worker", codes);
-      return true;
-    }
-    const anyHost = env.TURNSTILE_HOSTNAMES === "any";
-    return d.success === true && (anyHost || !d.hostname || HOSTS.includes(d.hostname));
+    if (!r.ok || d.success !== true) return false;
+    return env.TURNSTILE_HOSTNAMES === "any" || (HOSTS.includes(d.hostname) && d.action === action);
   } catch (e) {
+    console.error("Turnstile check failed", e && e.name);
     return false;
   }
 }
@@ -285,7 +288,7 @@ async function sendCode(db, env, ctx, id, email) {
 async function requestCode(db, env, ctx, request, b) {
   const email = clean(b.email, 120).toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter a valid email." }, 400);
-  if (!(await human(env, b.turnstile, request)))
+  if (!(await human(env, b.turnstile, request, "signup")))
     return json({ error: "We couldn't confirm you're human. Wait for the check above the button to finish, then try again." }, 403);
   const ip = await ipHash(request);
   await purgeRateLimit(db);
@@ -349,7 +352,7 @@ export async function onRequest({ request, env, ctx }) {
   if (sh && BLOCK.test(sh)) return json({ error: "Please use a different social handle." }, 400);
   if (!sh) sp = "";
 
-  if (!(await human(env, b.turnstile, request)))
+  if (!(await human(env, b.turnstile, request, "signup")))
     return json({ error: "We couldn't confirm you're human. Wait for the check above the button to finish, then try again." }, 403);
 
   // Rate limit: 5 sign-ups per hour per connection

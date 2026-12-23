@@ -18,6 +18,7 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
 - `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
   Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
+  If that secret is missing or wrong, every sign-up and giveaway entry is refused and the Worker logs an error (Observability). Each form's Turnstile `action` (`signup`, `giveaway`) must match the one passed to `human()`.
 - Discord alerts: Worker secret `DISCORD_WEBHOOK` (production -> #site-alerts, staging -> #staging-alerts). New pin / pin updated /
   edit code needed / new code requested (the "Request a new code" button). Sign-up alerts carry only public fields; only the code alerts carry the email. Unset = no alerts.
 

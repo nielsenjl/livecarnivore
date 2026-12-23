@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../src/api/carnivore.js';
+import { HUMAN, TOKEN, mockFetch } from './helpers.mjs';
 
 test('legacy and updated pins share only the chosen location details', async t => {
   const db = new DatabaseSync(':memory:');
@@ -24,7 +25,7 @@ test('legacy and updated pins share only the chosen location details', async t =
       };
     }
   };
-  t.mock.method(globalThis, 'fetch', async url => {
+  mockFetch(t, async url => {
     assert.match(String(url), /^https:\/\/api\.zippopotam\.us\//);
     return Response.json({places:[{latitude:40.724, longitude:-111.893,
       state:'Utah', 'place name':'Example City'}]});
@@ -32,7 +33,7 @@ test('legacy and updated pins share only the chosen location details', async t =
   async function call(body) {
     const request = new Request('https://example.org/api/carnivore',
       body ? {method:'POST', body: JSON.stringify(body)} : {});
-    const response = await onRequest({request, env:{DB}});
+    const response = await onRequest({request, env:{ ...HUMAN, DB}});
     assert.equal(response.status, 200);
     return response.json();
   }
@@ -46,13 +47,13 @@ test('legacy and updated pins share only the chosen location details', async t =
   check((await call()).participants[0]);
   // Pins from before edit codes can't be changed by email alone.
   const legacy = await onRequest({request:new Request('https://example.org/api/carnivore',
-    {method:'POST', body: JSON.stringify({email:'pin@example.org', zip:'84001', cc:'US', consent:true})}), env:{DB}});
+    {method:'POST', body: JSON.stringify({email:'pin@example.org', zip:'84001', cc:'US', consent:true, turnstile:TOKEN})}), env:{ ...HUMAN, DB}});
   assert.equal(legacy.status, 403);
-  const first = await call({email:'mine@example.org', zip:'84001', cc:'US', consent:true});
+  const first = await call({email:'mine@example.org', zip:'84001', cc:'US', consent:true, turnstile:TOKEN});
   assert.match(first.editCode, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
   db.exec("DELETE FROM cm_participants WHERE email = 'pin@example.org'; DELETE FROM cm_rate");
   for (const showCity of [true, false, 'true', undefined]) {
-    const data = await call({email:'mine@example.org', editCode:first.editCode.toLowerCase(), zip:'84001', cc:'US', consent:true, showCity});
+    const data = await call({email:'mine@example.org', editCode:first.editCode.toLowerCase(), zip:'84001', cc:'US', consent:true, turnstile:TOKEN, showCity});
     assert.equal(data.updated, true);
     db.exec("DELETE FROM cm_rate"); // one connection here; the hourly limit isn't what this test checks
     assert.ok(!('editCode' in data));
@@ -63,7 +64,7 @@ test('legacy and updated pins share only the chosen location details', async t =
     check(list.participants[0], city);
   }
   db.exec("DROP TABLE cm_participants");
-  check((await call({email:'new@example.org', zip:'84001', cc:'US', consent:true})).participant);
+  check((await call({email:'new@example.org', zip:'84001', cc:'US', consent:true, turnstile:TOKEN})).participant);
 });
 
 test('participant list, filter and popup do not publish postal codes', async () => {
