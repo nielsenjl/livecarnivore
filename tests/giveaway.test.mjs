@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { onRequest as handler, xHandle, status, purgeGiveaway, GIVEAWAY } from '../src/api/giveaway.js';
+import { HUMAN, TOKEN, mockFetch } from './helpers.mjs';
 
 // Most tests run with entries switched on, as they will be once Jason approves.
 const onRequest = async (ctx) => { const was = GIVEAWAY.howToEnter; GIVEAWAY.howToEnter = true; try { return await handler(ctx); } finally { GIVEAWAY.howToEnter = was; } };
@@ -19,7 +20,7 @@ function d1() {
       run: () => db.prepare(sql).run(...a) }; },
   } };
 }
-const entry = (x) => ({ email: 'Fan@Example.org', handle: '@meat_fan', adult: true, rules: true, ...x });
+const entry = (x) => ({ email: 'Fan@Example.org', handle: '@meat_fan', adult: true, rules: true, turnstile: TOKEN, ...x });
 async function post(env, x, ip = '1.1.1.1', h = onRequest) {
   const r = await h({ request: new Request('https://example.org/api/giveaway', { method: 'POST', body: JSON.stringify(entry(x)), headers: { 'cf-connecting-ip': ip } }), env });
   return { status: r.status, data: await r.json() };
@@ -43,7 +44,8 @@ test('entries open and close on the configured dates; staging can test any time'
 
 test('an entry is stored privately, once per email, and the answer never reveals who is on the map', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  const env = { DB, GIVEAWAY_TEST: '1' };
+  mockFetch(t);
+  const env = { ...HUMAN, DB, GIVEAWAY_TEST: '1' };
   const a = await post(env, {});
   assert.equal(a.status, 200);
   const b = await post(env, { handle: 'someone_else' }, '2.2.2.2');
@@ -62,13 +64,14 @@ test('an entry is stored privately, once per email, and the answer never reveals
 
 test('entry happens on the site: no social account, post or tag is needed', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  assert.equal((await post({ DB, GIVEAWAY_TEST: '1' }, { handle: '' })).status, 200);
+  mockFetch(t);
+  assert.equal((await post({ ...HUMAN, DB, GIVEAWAY_TEST: '1' }, { handle: '' })).status, 200);
   assert.equal(db.prepare('SELECT x_handle FROM cm_giveaway_signups').get().x_handle, null);
 });
 
 test('entries need an email, both boxes ticked, and a valid X handle if one is given', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  const env = { DB, GIVEAWAY_TEST: '1' };
+  const env = { ...HUMAN, DB, GIVEAWAY_TEST: '1' };
   for (const bad of [{ email: 'nope' }, { handle: 'bad handle!' }, { adult: false }, { rules: 'true' }])
     assert.equal((await post(env, bad)).status, 400, JSON.stringify(bad));
   assert.equal((await post(env, { website: 'bot' })).status, 200);
@@ -78,12 +81,13 @@ test('entries need an email, both boxes ticked, and a valid X handle if one is g
 test('no entries before or after the giveaway on production', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-01T00:00:00Z') });
-  assert.equal((await post({ DB }, {})).status, 403);
+  assert.equal((await post({ ...HUMAN, DB }, {})).status, 403);
 });
 
 test('5 entries an hour per connection, and entries are deleted 90 days after the giveaway ends', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  const env = { DB, GIVEAWAY_TEST: '1' };
+  mockFetch(t);
+  const env = { ...HUMAN, DB, GIVEAWAY_TEST: '1' };
   for (let i = 0; i < 5; i++) assert.equal((await post(env, { email: `p${i}@example.org` })).status, 200);
   assert.equal((await post(env, { email: 'p6@example.org' })).status, 429);
   db.exec("UPDATE cm_giveaway_signups SET expires = '2000-01-01T00:00:00Z' WHERE email = 'p0@example.org'");
@@ -95,16 +99,17 @@ test('5 entries an hour per connection, and entries are deleted 90 days after th
 
 test('How to enter switch: off = coming soon and no entries; on = entries only during the dates', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
+  mockFetch(t);
   assert.equal(GIVEAWAY.howToEnter, true); // opened by Jason on 2026-12-18
   const was = GIVEAWAY.howToEnter; t.after(() => { GIVEAWAY.howToEnter = was; });
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-15T00:00:00Z') });
   GIVEAWAY.howToEnter = false;
-  assert.equal((await post({ DB }, {}, '1.1.1.1', handler)).status, 403);
-  assert.equal((await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { DB } })).json()).howToEnter, false);
-  const s = await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { DB, GIVEAWAY_TEST: '1' } })).json();
+  assert.equal((await post({ ...HUMAN, DB }, {}, '1.1.1.1', handler)).status, 403);
+  assert.equal((await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { ...HUMAN, DB } })).json()).howToEnter, false);
+  const s = await (await handler({ request: new Request('https://example.org/api/giveaway'), env: { ...HUMAN, DB, GIVEAWAY_TEST: '1' } })).json();
   assert.equal(s.howToEnter, true); // staging always previews the steps
   GIVEAWAY.howToEnter = true;
-  assert.equal((await post({ DB }, {}, '1.1.1.1', handler)).status, 200);
+  assert.equal((await post({ ...HUMAN, DB }, {}, '1.1.1.1', handler)).status, 200);
   const page = read('public/giveaway/index.html');
   assert.match(page, /<div id="enter-area" hidden>/);
   assert.match(page, /Coming soon!/);

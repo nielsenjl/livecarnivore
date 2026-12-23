@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest, inCountry } from '../src/api/carnivore.js';
+import { HUMAN, TOKEN, mockFetch } from './helpers.mjs';
 
 const page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 const worker = readFileSync(new URL('../src/api/carnivore.js', import.meta.url), 'utf8');
@@ -60,7 +61,7 @@ test('a town found in another country is refused, and nothing is stored', async 
       all: () => ({ results: db.prepare(sql).all(...a) }), run: () => db.prepare(sql).run(...a) }; }
   };
   const calls = [];
-  t.mock.method(globalThis, 'fetch', async url => {
+  mockFetch(t, async url => {
     const u = new URL(String(url)); calls.push(u.search);
     // Only the search without a country filter answers, and it answers with a place in Oman.
     if (u.searchParams.get('q') && !u.searchParams.get('countrycodes'))
@@ -68,7 +69,7 @@ test('a town found in another country is refused, and nothing is stored', async 
     return Response.json([]);
   });
   const res = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST',
-    body: JSON.stringify({ email: 'x@example.org', cc: 'AE', country: 'United Arab Emirates', zip: 'Example Town', consent: true }) }), env: { DB } });
+    body: JSON.stringify({ email: 'x@example.org', cc: 'AE', country: 'United Arab Emirates', zip: 'Example Town', consent: true, turnstile: TOKEN }) }), env: { ...HUMAN, DB } });
   assert.equal(res.status, 400);
   assert.match((await res.json()).error, /town/);
   assert.ok(calls.some(q => q.includes('United+Arab+Emirates') || q.includes('United%20Arab%20Emirates')), 'searched with the English country name');
@@ -89,7 +90,7 @@ test('coordinates from the browser are checked against the chosen country when O
       all: () => ({ results: db.prepare(sql).all(...a) }), run: () => db.prepare(sql).run(...a) }; }
   };
   let reverse = null; // what the reverse lookup answers: an address, 'down', or 'sea'
-  t.mock.method(globalThis, 'fetch', async url => {
+  mockFetch(t, async url => {
     const u = new URL(String(url));
     if (u.pathname === '/reverse') {
       if (reverse === 'down') return new Response('busy', { status: 503 });
@@ -99,7 +100,7 @@ test('coordinates from the browser are checked against the chosen country when O
     return Response.json([]); // the server's own searches find nothing, so the browser's coordinates are used
   });
   const signUp = async (n) => (await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST',
-    body: JSON.stringify({ email: `c${n}@example.org`, cc: 'AE', country: 'United Arab Emirates', zip: 'Example Town', lat: 25.2, lng: 55.3, consent: true }) }), env: { DB } })).status;
+    body: JSON.stringify({ email: `c${n}@example.org`, cc: 'AE', country: 'United Arab Emirates', zip: 'Example Town', lat: 25.2, lng: 55.3, consent: true, turnstile: TOKEN }) }), env: { ...HUMAN, DB } })).status;
   reverse = { state: 'Muscat Governorate', 'ISO3166-2-lvl4': 'OM-MA', country: 'Oman', country_code: 'om' };
   assert.equal(await signUp(1), 400, 'coordinates in Oman are refused for the UAE');
   reverse = 'sea';

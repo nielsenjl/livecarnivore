@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest, newEditCode } from '../src/api/carnivore.js';
+import { HUMAN, TOKEN, mockFetch } from './helpers.mjs';
 
 function d1() {
   const db = new DatabaseSync(':memory:');
@@ -14,16 +15,16 @@ function d1() {
       run: () => db.prepare(sql).run(...a) }; },
   } };
 }
-const body = (x) => ({ email: 'a@example.org', zip: '84001', cc: 'US', consent: true, ...x });
+const body = (x) => ({ email: 'a@example.org', zip: '84001', cc: 'US', consent: true, turnstile: TOKEN, ...x });
 async function post(DB, x, ip = '1.1.1.1') {
-  const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(body(x)), headers: { 'cf-connecting-ip': ip } }), env: { DB } });
+  const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(body(x)), headers: { 'cf-connecting-ip': ip } }), env: { ...HUMAN, DB } });
   return { status: r.status, data: await r.json() };
 }
-const list = async (DB) => (await (await onRequest({ request: new Request('https://example.org/api/carnivore'), env: { DB } })).json());
+const list = async (DB) => (await (await onRequest({ request: new Request('https://example.org/api/carnivore'), env: { ...HUMAN, DB } })).json());
 
 test('a pin can only be changed with its edit code, and only a hash of the code is stored', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
   const a = await post(DB, { name: 'First' });
   assert.equal(a.status, 200);
   const code = a.data.editCode;
@@ -45,7 +46,7 @@ test('a pin can only be changed with its edit code, and only a hash of the code 
 
 test('wrong codes count toward the per-connection limit', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
   await post(DB, {}, '9.9.9.9');
   let last;
   for (let i = 0; i < 6; i++) last = await post(DB, { editCode: 'ZZZZ-ZZZZ' }, '8.8.8.8');
@@ -54,7 +55,7 @@ test('wrong codes count toward the per-connection limit', async (t) => {
 
 test('hidden pins stay off the public list, also after their owner edits them', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
   const a = await post(DB, { name: 'Rude' });
   await post(DB, { email: 'b@example.org', name: 'Fine' }, '3.3.3.3');
   db.exec("UPDATE cm_participants SET hidden = 1 WHERE email = 'a@example.org'");
@@ -76,7 +77,7 @@ test('tools/edit-code.mjs makes a code that the sign-up API accepts', async (t) 
   const code = out.match(/Edit code for old@example\.org:\s+([A-Z2-9]{4}-[A-Z2-9]{4})/)[1];
   const update = out.match(/UPDATE cm_participants SET edit_hash = '[0-9a-f]{64}' WHERE email = 'old@example\.org';/)[0];
   const { db, DB } = d1(); t.after(() => db.close());
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'X' }] }));
   await post(DB, { email: 'other@example.org' }, '5.5.5.5'); // creates the table
   db.exec("INSERT INTO cm_participants (email, name, cc, lat, lng, created) VALUES ('old@example.org', 'Before codes', 'US', 40.7, -111.9, '2026-12-12T00:00:00Z')");
   assert.equal((await post(DB, { email: 'old@example.org', name: 'X' })).status, 403);
@@ -98,7 +99,7 @@ test('every edit-code character is about equally likely', () => {
 test('Discord alerts: public details for sign-ups, email only on code-needed alerts, none without a webhook', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
   const sent = [];
-  t.mock.method(globalThis, 'fetch', async (url, init) => {
+  mockFetch(t, async (url, init) => {
     if (String(url).startsWith('https://discord.test/')) { sent.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
     return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
   });
@@ -107,7 +108,7 @@ test('Discord alerts: public details for sign-ups, email only on code-needed ale
     const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(body(x)), headers: { 'cf-connecting-ip': ip } }), env, ctx: { waitUntil: (p) => waits.push(p) } });
     await Promise.all(waits); return { status: r.status, data: await r.json() };
   };
-  const env = { DB, DISCORD_WEBHOOK: 'https://discord.test/hook' };
+  const env = { ...HUMAN, DB, DISCORD_WEBHOOK: 'https://discord.test/hook' };
   const a = await call({ name: 'Pat @everyone', social_platform: 'x', social_handle: 'pat' }, '1.1.1.1', env);
   assert.equal(sent.length, 1);
   assert.match(sent[0].content, /^🥩 \*\*New pin:\*\* Pat \\@everyone · Utah, US · Strict carnivore · @pat on X$/);
@@ -117,44 +118,44 @@ test('Discord alerts: public details for sign-ups, email only on code-needed ale
   assert.match(sent[1].content, /Edit code needed\*\* for `a@example\.org` \(pin #\d+, no code entered\)/);
   await call({ name: 'Pat 2', editCode: a.data.editCode }, '1.1.1.1', env);
   assert.match(sent[2].content, /^✏️ \*\*Pin updated:\*\* Pat 2 /);
-  await call({ email: 'quiet@example.org' }, '3.3.3.3', { DB });
+  await call({ email: 'quiet@example.org' }, '3.3.3.3', { ...HUMAN, DB });
   assert.equal(sent.length, 3);
 });
 
 test('Request a new code: alerts only for pins on the map, same answer for any email, rate limited', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
   const sent = [];
-  t.mock.method(globalThis, 'fetch', async (url, init) => {
+  mockFetch(t, async (url, init) => {
     if (String(url).startsWith('https://discord.test/')) { sent.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
     return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
   });
   const waits = [];
-  const env = { DB, DISCORD_WEBHOOK: 'https://discord.test/hook' };
+  const env = { ...HUMAN, DB, DISCORD_WEBHOOK: 'https://discord.test/hook' };
   const call = async (x, ip) => {
     const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(x), headers: { 'cf-connecting-ip': ip } }), env, ctx: { waitUntil: (p) => waits.push(p) } });
     await Promise.all(waits); return { status: r.status, data: await r.json() };
   };
   await call(body({ email: 'have@example.org' }), '9.9.9.9');
   sent.length = 0;
-  const yes = await call({ action: 'requestCode', email: 'Have@Example.org' }, '1.1.1.1');
-  const no = await call({ action: 'requestCode', email: 'nobody@example.org' }, '1.1.1.1');
+  const yes = await call({ action: 'requestCode', turnstile: TOKEN, email: 'Have@Example.org' }, '1.1.1.1');
+  const no = await call({ action: 'requestCode', turnstile: TOKEN, email: 'nobody@example.org' }, '1.1.1.1');
   assert.equal(yes.status, 200);
   assert.deepEqual(yes.data, no.data); // can't be used to check whether someone is on the map
   assert.equal(sent.length, 1);
   assert.match(sent[0].content, /^🔁 \*\*New edit code requested\*\* for `have@example\.org` \(pin #\d+, asked for a new code\)/);
   assert.match(sent[0].content, /Make a Live Carnivore edit code for have@example\.org/);
-  assert.equal((await call({ action: 'requestCode', email: 'nope' }, '1.1.1.1')).status, 400);
-  for (let i = 0; i < 3; i++) await call({ action: 'requestCode', email: 'have@example.org' }, '1.1.1.1');
-  assert.equal((await call({ action: 'requestCode', email: 'have@example.org' }, '1.1.1.1')).status, 429);
+  assert.equal((await call({ action: 'requestCode', turnstile: TOKEN, email: 'nope' }, '1.1.1.1')).status, 400);
+  for (let i = 0; i < 3; i++) await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '1.1.1.1');
+  assert.equal((await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '1.1.1.1')).status, 429);
   db.prepare('UPDATE cm_participants SET hidden = 1').run();
   sent.length = 0;
-  await call({ action: 'requestCode', email: 'have@example.org' }, '4.4.4.4');
+  await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '4.4.4.4');
   assert.equal(sent.length, 0); // hidden pins: no alert
 });
 
 test('"Already carnivore" is a goal the sign-up API keeps', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] }));
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] }));
   const r = await post(DB, { email: 'vet@example.org', goal: 'already' });
   assert.equal(r.data.participant.goal, 'already');
 });
@@ -163,12 +164,12 @@ test('Request a new code with Resend: emails a new code only to the address on t
   const { db, DB } = d1(); t.after(() => db.close());
   const mails = [], alerts = [];
   let resendOk = true;
-  t.mock.method(globalThis, 'fetch', async (url, init) => {
+  mockFetch(t, async (url, init) => {
     if (String(url) === 'https://api.resend.com/emails') { mails.push({ auth: init.headers.authorization, ua: init.headers['user-agent'], ...JSON.parse(init.body) }); return new Response('{}', { status: resendOk ? 200 : 500 }); }
     if (String(url).startsWith('https://discord.test/')) { alerts.push(JSON.parse(init.body).content); return new Response(null, { status: 204 }); }
     return Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] });
   });
-  const env = { DB, DISCORD_WEBHOOK: 'https://discord.test/hook', RESEND_API_KEY: 're_test' };
+  const env = { ...HUMAN, DB, DISCORD_WEBHOOK: 'https://discord.test/hook', RESEND_API_KEY: 're_test' };
   const call = async (x, ip) => {
     const waits = [];
     const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(x), headers: { 'cf-connecting-ip': ip } }), env, ctx: { waitUntil: (p) => waits.push(p) } });
@@ -178,8 +179,8 @@ test('Request a new code with Resend: emails a new code only to the address on t
   const oldHash = db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash;
   alerts.length = 0;
 
-  const yes = await call({ action: 'requestCode', email: 'Have@Example.org' }, '1.1.1.1');
-  const no = await call({ action: 'requestCode', email: 'nobody@example.org' }, '2.2.2.2');
+  const yes = await call({ action: 'requestCode', turnstile: TOKEN, email: 'Have@Example.org' }, '1.1.1.1');
+  const no = await call({ action: 'requestCode', turnstile: TOKEN, email: 'nobody@example.org' }, '2.2.2.2');
   assert.deepEqual(yes.data, no.data);
   assert.equal(mails.length, 1);
   assert.deepEqual(mails[0].to, ['have@example.org']);
@@ -196,9 +197,9 @@ test('Request a new code with Resend: emails a new code only to the address on t
   assert.equal(ok.status, 200); assert.equal(ok.data.updated, true);
 
   // At most 3 code emails per address per hour, whichever connection asks.
-  await call({ action: 'requestCode', email: 'have@example.org' }, '4.4.4.4');
-  await call({ action: 'requestCode', email: 'have@example.org' }, '5.5.5.5');
-  await call({ action: 'requestCode', email: 'have@example.org' }, '6.6.6.6');
+  await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '4.4.4.4');
+  await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '5.5.5.5');
+  await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '6.6.6.6');
   assert.equal(mails.length, 3);
   assert.ok(!JSON.stringify(db.prepare('SELECT ip FROM cm_rate').all()).includes('have@'));
 
@@ -206,7 +207,7 @@ test('Request a new code with Resend: emails a new code only to the address on t
   db.prepare('DELETE FROM cm_rate').run();
   const before = db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash;
   resendOk = false; alerts.length = 0;
-  await call({ action: 'requestCode', email: 'have@example.org' }, '7.7.7.7');
+  await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '7.7.7.7');
   assert.equal(db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash, before);
   assert.equal(alerts.length, 1); assert.match(alerts[0], /have@example\.org.*automatic email failed, HTTP 500/);
 });
