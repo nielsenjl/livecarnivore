@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../src/api/carnivore.js';
+import { HUMAN, TOKEN, mockFetch } from './helpers.mjs';
 
 // Disposable database with the D1 method names the Worker uses.
 function d1() {
@@ -33,7 +34,7 @@ function services(t, calls) {
     'q:Example Harbour, Hong Kong|': { lat: 22.3, lon: 114.2, display_name: 'Example Harbour, Example District, Hong Kong, China',
       address: { city: 'Example Harbour', state: 'Example District', 'ISO3166-2-lvl3': 'CN-HK', country_code: 'cn' } }
   };
-  t.mock.method(globalThis, 'fetch', async url => {
+  mockFetch(t, async url => {
     const u = new URL(String(url));
     calls.push(u.hostname + u.pathname + u.search);
     if (u.hostname === 'api.zippopotam.us') {
@@ -49,9 +50,9 @@ function services(t, calls) {
 async function signUp(DB, body) {
   const request = new Request('https://example.org/api/carnivore', {
     method: 'POST',
-    body: JSON.stringify({ email: 'person' + Math.random() + '@example.org', consent: true, ...body })
+    body: JSON.stringify({ email: 'person' + Math.random() + '@example.org', consent: true, turnstile: TOKEN, ...body })
   });
-  const response = await onRequest({ request, env: { DB } });
+  const response = await onRequest({ request, env: { ...HUMAN, DB } });
   return { status: response.status, body: await response.json() };
 }
 
