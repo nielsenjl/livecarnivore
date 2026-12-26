@@ -255,5 +255,10 @@
  "Click a number to zoom in": "Clique em um número para aproximar",
  "Your logo here": "Seu logo aqui",
  "Sponsor": "Patrocinador",
- "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Prefere patrocinar? Empresas também podem patrocinar doando um produto, como um prêmio para um dos nossos sorteios."
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Prefere patrocinar? Empresas também podem patrocinar doando um produto, como um prêmio para um dos nossos sorteios.",
+ "Use it on your phone": "Use no seu celular",
+ "The community works in your phone's browser or in the free Discourse Hub app. In the app, add this address: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>": "A comunidade funciona no navegador do celular ou no aplicativo gratuito Discourse Hub. No aplicativo, adicione este endereço: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>",
+ "iPhone: App Store": "iPhone: App Store",
+ "Android: Google Play": "Android: Google Play",
+ "Discourse Hub is made by Discourse, the company that hosts our community. It is not a Live Carnivore app.": "O Discourse Hub é feito pela Discourse, a empresa que hospeda nossa comunidade. Não é um aplicativo da Live Carnivore."
 }

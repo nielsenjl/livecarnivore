@@ -255,5 +255,10 @@
  "Click a number to zoom in": "Klicka på en siffra för att zooma in",
  "Your logo here": "Din logga här",
  "Sponsor": "Sponsor",
- "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vill du hellre sponsra? Företag kan också sponsra genom att skänka en produkt, till exempel ett pris till någon av våra tävlingar."
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "Vill du hellre sponsra? Företag kan också sponsra genom att skänka en produkt, till exempel ett pris till någon av våra tävlingar.",
+ "Use it on your phone": "Använd den på mobilen",
+ "The community works in your phone's browser or in the free Discourse Hub app. In the app, add this address: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>": "Communityn fungerar i mobilens webbläsare eller i gratisappen Discourse Hub. Lägg till den här adressen i appen: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>",
+ "iPhone: App Store": "iPhone: App Store",
+ "Android: Google Play": "Android: Google Play",
+ "Discourse Hub is made by Discourse, the company that hosts our community. It is not a Live Carnivore app.": "Discourse Hub är gjord av Discourse, företaget som driftar vår community. Det är inte en app från Live Carnivore."
 }

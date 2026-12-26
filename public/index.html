@@ -121,8 +121,13 @@ p{margin:0 0 16px;max-width:66ch}
 .community{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;background:var(--fat);border:2px dashed var(--blood);border-radius:18px;padding:30px 34px}
 .community h2{margin-top:8px;margin-bottom:10px;font-size:clamp(32px,4vw,48px)}
 .community img{width:100%;height:auto;display:block}
+.app-row{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;column-gap:28px;align-items:center;border-top:1px solid var(--rule);padding-top:26px}
+.community .app-row img{width:120px}
+.app-row p{margin-bottom:12px}
+.app-row .site-address{font-weight:600;overflow-wrap:anywhere}
+.app-links{display:flex;flex-wrap:wrap;gap:12px}
 .community-note{font-size:15px;color:var(--ink-soft);margin:8px 0 0}
-@media (max-width:760px){.community{grid-template-columns:1fr;padding:22px}.community img{max-width:380px}}
+@media (max-width:760px){.community{grid-template-columns:1fr;padding:22px}.community img{max-width:380px}.app-row{grid-template-columns:84px 1fr;column-gap:18px;align-items:start}.community .app-row img{width:84px}.app-links,.app-row .community-note{grid-column:1/-1}.app-body{display:contents}.app-links .btn{flex:1 1 220px}}
 
 /* hero with globe */
 .hero{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;min-height:calc(100vh - 64px);border-bottom:1px solid var(--rule)}
@@ -668,6 +673,14 @@ LIVE CARNIVORE™</a>
 <p class="community-note">Free, for ages 18 and older. Joining is optional and separate from the map: nothing you enter on this site is shared with it. The community is in English.</p>
 </div>
 <img src="/community-bubbles.png" width="720" height="700" alt="" loading="lazy">
+<div class="app-row">
+<img src="/community-phone.png" width="378" height="678" alt="" loading="lazy">
+<div class="app-body">
+<div><h3>Use it on your phone</h3><p style="margin-top:8px">The community works in your phone's browser or in the free Discourse Hub app. In the app, add this address: <b class="site-address">livecarnivore.<wbr>discourse.group</b></p></div>
+<div class="app-links"><a class="btn ghost" href="https://apps.apple.com/app/discourse-hub/id1173672076" target="_blank" rel="noopener">iPhone: App Store</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.discourse" target="_blank" rel="noopener">Android: Google Play</a></div>
+<p class="community-note">Discourse Hub is made by Discourse, the company that hosts our community. It is not a Live Carnivore app.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
