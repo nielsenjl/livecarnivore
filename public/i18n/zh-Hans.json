@@ -255,5 +255,10 @@
  "Click a number to zoom in": "点击数字即可放大",
  "Your logo here": "你的标志放这里",
  "Sponsor": "赞助商",
- "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "想成为赞助商？商家也可以通过捐赠产品来赞助，比如为我们的抽奖活动提供奖品。"
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "想成为赞助商？商家也可以通过捐赠产品来赞助，比如为我们的抽奖活动提供奖品。",
+ "Use it on your phone": "在手机上使用",
+ "The community works in your phone's browser or in the free Discourse Hub app. In the app, add this address: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>": "你可以用手机浏览器访问社区，也可以使用免费的 Discourse Hub 应用。在应用中添加此地址：<b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>",
+ "iPhone: App Store": "iPhone：App Store",
+ "Android: Google Play": "Android：Google Play",
+ "Discourse Hub is made by Discourse, the company that hosts our community. It is not a Live Carnivore app.": "Discourse Hub 由托管我们社区的 Discourse 公司开发，并非 Live Carnivore 的应用。"
 }

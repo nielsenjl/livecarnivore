@@ -255,5 +255,10 @@
  "Click a number to zoom in": "数字をクリックで拡大",
  "Your logo here": "ここにあなたのロゴ",
  "Sponsor": "スポンサー",
- "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "スポンサーをご希望ですか？プレゼント企画の賞品など、商品の提供によるスポンサーも受け付けています。"
+ "Prefer to sponsor? Businesses can also sponsor by donating a product, like a prize for one of our giveaways.": "スポンサーをご希望ですか？プレゼント企画の賞品など、商品の提供によるスポンサーも受け付けています。",
+ "Use it on your phone": "スマートフォンでも使えます",
+ "The community works in your phone's browser or in the free Discourse Hub app. In the app, add this address: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>": "コミュニティは、スマートフォンのブラウザでも、無料アプリ Discourse Hub でも利用できます。アプリでは次のアドレスを追加してください：<b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>",
+ "iPhone: App Store": "iPhone：App Store",
+ "Android: Google Play": "Android：Google Play",
+ "Discourse Hub is made by Discourse, the company that hosts our community. It is not a Live Carnivore app.": "Discourse Hub は、このコミュニティをホストしている Discourse 社のアプリです。Live Carnivore のアプリではありません。"
 }
