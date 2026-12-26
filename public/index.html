@@ -121,7 +121,6 @@ p{margin:0 0 16px;max-width:66ch}
 .community{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;background:var(--fat);border:2px dashed var(--blood);border-radius:18px;padding:30px 34px}
 .community h2{margin-top:8px;margin-bottom:10px;font-size:clamp(32px,4vw,48px)}
 .community img{width:100%;height:auto;display:block}
-.soon-badge{display:inline-block;background:var(--ink);color:var(--fat);font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:3px 13px;border-radius:999px}
 .community-note{font-size:15px;color:var(--ink-soft);margin:8px 0 0}
 @media (max-width:760px){.community{grid-template-columns:1fr;padding:22px}.community img{max-width:380px}}
 
@@ -662,10 +661,10 @@ LIVE CARNIVORE™</a>
 <div class="wrap">
 <div class="community">
 <div>
-<span class="soon-badge">Coming soon</span>
 <h2>Live Carnivore Community</h2>
-<p class="lede">We're setting up a free online community where you can ask questions, share your meals and wins, and check in with others during January and all year round. It isn't open yet. Check back here for the link.</p>
-<p class="community-note">Free, for ages 16 and older. Joining will be optional and separate from the map: nothing you enter on this site is shared with it.</p>
+<p class="lede">Ask questions, share your meals and wins, and check in with others during January and all year round.</p>
+<p><a class="btn" href="https://forum.livecarnivore.org" target="_blank" rel="noopener">Join the community</a></p>
+<p class="community-note">Free, for ages 18 and older. Joining is optional and separate from the map: nothing you enter on this site is shared with it. The community is in English.</p>
 </div>
 <img src="/community-bubbles.png" width="720" height="700" alt="" loading="lazy">
 </div>
@@ -1260,6 +1259,9 @@ $('form').addEventListener('submit',function(e){
         var a=document.createElement('span');a.textContent=T('Your edit code');var k=document.createElement('strong');k.textContent=code;
         var z=document.createElement('span');z.textContent=T('Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.');
         box.appendChild(a);box.appendChild(k);box.appendChild(z);e.appendChild(box);}
+      var cm=document.createElement('p');cm.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;line-height:1.45;color:var(--ink);margin:14px 0 10px';
+      cm.textContent=T('Want company along the way? Our free online community is open. Joining is optional, for ages 18 and older, and uses a separate sign-in.');e.appendChild(cm);
+      var ca=document.createElement('a');ca.className='btn ghost';ca.href='https://forum.livecarnivore.org';ca.target='_blank';ca.rel='noopener';ca.textContent=T('Join the community');e.appendChild(ca);
       if(!fs.length)return;
       var list;try{list=new Intl.ListFormat(LOC(),{type:'conjunction'}).format(fs);}catch(e3){list=fs.join(', ');}
       var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--ink-soft);margin:8px 0 0';
