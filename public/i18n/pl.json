@@ -260,5 +260,10 @@
  "Cookie choice": "Wybór plików cookie",
  "No thanks": "Nie, dziękuję",
  "Some links on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you. <a href=\"#cookie-settings\" class=\"lc-cookie-open\">Cookie settings</a>": "Niektóre linki na tej stronie mogą być linkami partnerskimi. Jeśli kupisz coś przez taki link, możemy otrzymać niewielką prowizję, bez dodatkowych kosztów dla Ciebie. <a href=\"#cookie-settings\" class=\"lc-cookie-open\">Ustawienia plików cookie</a>",
- "We'd like to use a cookie from Impact, which runs the ThermoWorks affiliate program, to see whether a visit leads to a ThermoWorks purchase. It stays off unless you allow it. <a href=\"/privacy/#cookies\">Privacy Policy</a>": "Chcielibyśmy użyć pliku cookie od Impact, który prowadzi program partnerski ThermoWorks, aby sprawdzić, czy wizyta kończy się zakupem w ThermoWorks. Pozostaje wyłączony, dopóki na niego nie zezwolisz. <a href=\"/privacy/#cookies\">Polityka prywatności</a>"
+ "We'd like to use a cookie from Impact, which runs the ThermoWorks affiliate program, to see whether a visit leads to a ThermoWorks purchase. It stays off unless you allow it. <a href=\"/privacy/#cookies\">Privacy Policy</a>": "Chcielibyśmy użyć pliku cookie od Impact, który prowadzi program partnerski ThermoWorks, aby sprawdzić, czy wizyta kończy się zakupem w ThermoWorks. Pozostaje wyłączony, dopóki na niego nie zezwolisz. <a href=\"/privacy/#cookies\">Polityka prywatności</a>",
+ "Use it on your phone": "Korzystaj na telefonie",
+ "The community works in your phone's browser or in the free Discourse Hub app. In the app, add this address: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>": "Społeczność działa w przeglądarce telefonu lub w bezpłatnej aplikacji Discourse Hub. W aplikacji dodaj ten adres: <b class=\"site-address\">livecarnivore.<wbr>discourse.group</b>",
+ "iPhone: App Store": "iPhone: App Store",
+ "Android: Google Play": "Android: Google Play",
+ "Discourse Hub is made by Discourse, the company that hosts our community. It is not a Live Carnivore app.": "Aplikację Discourse Hub tworzy Discourse, firma, która hostuje naszą społeczność. To nie jest aplikacja Live Carnivore."
 }
