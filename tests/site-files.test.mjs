@@ -49,3 +49,7 @@ test('structured data (JSON-LD) on the homepage and About page is valid JSON and
     }
   }
 });
+
+test('no affiliate or ad tracking script on any page (removed 2026-12-27: ThermoWorks declined the affiliate application)', () => {
+  for (const p of PAGES) assert.doesNotMatch(read(p), /impactcdn|impactStat|affiliate tracking script|<b>Impact<\/b>/, p);
+});
