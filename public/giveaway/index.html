@@ -41,8 +41,13 @@ p,li{max-width:66ch}
 .prize{margin:52px 0 0;background:radial-gradient(120% 180% at 100% 0,var(--lc-forged-bronze),transparent 70%),var(--surface);border:1px solid var(--line);padding:32px 36px;border-radius:var(--radius);box-shadow:var(--shadow)}
 .page .prize h2{margin:0;font-family:var(--text);font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
 .prize b#prize{display:block;font-family:var(--display);font-size:clamp(28px,4.6vw,44px);line-height:1.12;margin:6px 0 12px;color:var(--accent);letter-spacing:-.012em;text-wrap:balance}
+.prize{display:grid;grid-template-columns:1fr 270px;gap:28px 36px;align-items:center}
+.prize figure{margin:0}
+.prize img{display:block;width:100%;height:auto;border-radius:var(--radius-s);border:1px solid var(--line)}
+.prize figcaption{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--soft)}
+@media (max-width:720px){.prize{grid-template-columns:1fr}.prize figure{max-width:320px}}
 .prize p{margin:0}
-.prize dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin:24px 0 20px;padding:20px 0 0;border-top:1px solid var(--rule)}
+.prize dl{display:grid;grid-template-columns:repeat(3,auto);gap:18px 28px;margin:24px 0 20px;padding:20px 0 0;border-top:1px solid var(--rule)}
 .prize dt{font-size:13px;color:var(--soft)}
 .prize dd{margin:2px 0 0;font-weight:700;font-size:18px;line-height:1.35}
 .prize .by{font-size:14px;color:var(--soft)}
@@ -109,11 +114,15 @@ label.check input{width:22px;height:22px;flex:none;margin:1px 0 0}
 </div>
 
 <section class="prize" aria-labelledby="prize-h">
+<div>
 <h2 id="prize-h">The prize</h2>
 <b id="prize">ThermoWorks RFX Starter Kit</b>
 <p>A wireless meat thermometer system. The probe stays in the meat while it cooks, and you follow the temperature in the ThermoWorks app.</p>
 <dl><div><dt>Approximate retail value</dt><dd>$179</dd></div><div><dt>Shipping</dt><dd>Free to the 50 United States</dd></div><div><dt>Winners</dt><dd>One</dd></div></dl>
 <p class="by">Live Carnivore bought the prize and pays for shipping. ThermoWorks isn't a sponsor and has no part in this giveaway.</p>
+</div>
+<figure><img src="/giveaway/rfx-kit-800.webp" srcset="/giveaway/rfx-kit-400.webp 400w, /giveaway/rfx-kit-800.webp 800w" sizes="(max-width:720px) min(320px,80vw), 270px" width="800" height="1120" loading="lazy" decoding="async" alt="A dark grey ThermoWorks RFX Gateway with a short antenna and a green light, next to the long charging block that holds the probe.">
+<figcaption>The gateway and probe charger from Jason's own RFX kit. The probe isn't in the photo.</figcaption></figure>
 </section>
 
 <div class="where">

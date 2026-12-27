@@ -54,7 +54,7 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 - Settings (prize, dates, goal, howToEnter switch) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.
   The Official Rules (`public/giveaway/rules/`) are static: update the prize and dates there too.
 - Prize (Jason, 2026-12-27): ThermoWorks RFX Starter Kit, approximate retail value $179 (manufacturer's regular price that day), bought by Live Carnivore, free shipping to the 50 states.
-  ThermoWorks is not a sponsor. Never publish what Live Carnivore paid. Don't state the number of probes, or show a product picture, until Jason confirms the kit / supplies a photo or ThermoWorks' permission.
+  ThermoWorks is not a sponsor. Never publish what Live Carnivore paid. Don't state the number of probes. No ThermoWorks pictures without their written permission; the photo on the page is Jason's own (`public/giveaway/rfx-kit-*.webp`).
   A new prize means changing: `GIVEAWAY.prize`, the giveaway page, Official Rules, the homepage goal box and `public/i18n/`, `llms.txt`, and `og-giveaway.png` (`node tools/make-og.mjs giveaway`). `tests/giveaway.test.mjs` checks they agree.
 - Never word 500 as "prize awarded": the count that matters is the one when entries close.
 - Goal (Jason, 2026-12-18): giveaway only happens if `GIVEAWAY.goal` (500) people are on the map when entries close. Homepage and giveaway page show the public map count.
