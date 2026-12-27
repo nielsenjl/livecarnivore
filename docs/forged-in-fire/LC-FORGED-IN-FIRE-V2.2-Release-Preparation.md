@@ -47,7 +47,7 @@ Release from **`claude/forged-in-fire`**, never from `staging`. The branch start
 | Difference | Why |
 |---|---|
 | Cookie notice, "Cookie settings" link and time-zone check for the Impact script | Older, unreleased preview (pull request 58) |
-| Affiliate disclosure line in the homepage and About page footers | Same preview |
+| Affiliate disclosure in the homepage and About page footers, and one line in the Terms | Same preview |
 | Matching Privacy Policy wording and 5 extra texts in each language | Same preview |
 | Orange "Staging" banner, spam-check test keys, giveaway test mode, blocked from search | Switched by web address or test settings. They do not appear on livecarnivore.org |
 
