@@ -158,8 +158,9 @@ p{margin:0 0 16px;max-width:66ch}
 /* hero with globe */
 .hero{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;min-height:calc(100vh - 68px);border-bottom:1px solid var(--rule)}
 .hero-text{padding:56px 40px 48px max(28px,calc((100vw - 1240px)/2 + 28px));display:flex;flex-direction:column;justify-content:center;gap:22px}
-.hero h1{font-size:clamp(56px,6.6vw,112px);line-height:.98;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.hero h1{font-size:clamp(56px,5.9vw,112px);line-height:.98;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .hero h1 span{display:block}
+@media (min-width:1500px){.hero{grid-template-columns:calc((100vw - 1240px)/2 + 588px) minmax(0,1fr)}}
 .when{font-size:17px;color:var(--soft);margin:0}
 .already-note{font-size:16px;color:var(--soft);margin:0;padding-left:16px;border-left:2px solid var(--line)}
 .clock{display:flex;gap:22px;align-items:flex-end;margin:4px 0 6px}

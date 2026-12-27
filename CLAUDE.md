@@ -16,6 +16,9 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
   - Cloudflare may open an automatic PR to change `"name"` in wrangler.jsonc to "livecarnivore-staging". Never merge it: it would break production.
   - Staging config: `TURNSTILE_SECRET` = Cloudflare's always-pass test secret, `TURNSTILE_HOSTNAMES` = "any" (test keys report example.com).
 - `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
+- `public/theme.css` = the one place for colours, fonts and shared styles on every page. Change a colour there, not in a page. Fonts are served from `public/fonts/` (no Google Fonts).
+- Opening animation: `public/forged-intro.js`. Switches are in `window.LC_INTRO` at the top of `public/index.html`: `enabled`, `onLiveSite` (false = off on livecarnivore.org) and `tagline`.
+  On the staging site `?intro=1` replays it and `?intro=off` skips it. Details: `docs/forged-in-fire/`.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
   Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
   If that secret is missing or wrong, every sign-up and giveaway entry is refused and the Worker logs an error (Observability). Each form's Turnstile `action` (`signup`, `giveaway`) must match the one passed to `human()`.
