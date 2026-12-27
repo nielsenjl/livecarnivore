@@ -1,0 +1,65 @@
+# LIVE CARNIVORE™ Forged in Fire V2: implementation
+
+**Status:** on the test site for review. Not released.
+
+| | |
+| --- | --- |
+| Test site | https://livecarnivore-staging.nielsenj.workers.dev |
+| Replay the entrance | add `?intro=1` |
+| Skip the entrance | add `?intro=off` |
+| See sample pins | add `?demo=1` (sample pins are labelled on the page) |
+| Development branch | `claude/forged-in-fire` |
+| Baseline commit | `2e41770d1bf8f1ff6d3ab6850a85cf646dfa4e8f` (production `main`) |
+| Final code commit | `f0edf48` (later commits on the branch change documents only) |
+
+## Isolation
+
+- Production builds only from `main`. The test site builds only from `staging`, as a separate Cloudflare Worker with its own test database and test spam-check keys, and it asks search engines not to index it.
+- The build record for this work shows only the `livecarnivore-staging` build.
+- `main` was not touched, and the live homepage does not contain the new files.
+- Nothing in `src/` or `wrangler.jsonc` changed: same API, same database, same settings.
+
+The test site also still carries the older, unreleased cookie-notice preview. That was there before. It was restyled there to match, but it is **not** in the development branch.
+
+## What changed
+
+- **Every page** (home, about, shop, giveaway, official rules, privacy, terms, not-found) uses the new colours and fonts.
+- **Homepage**: all sections, wording, order, folds and phone menu are the same. The headline now stays on two lines on desktop.
+- **Globe**: the same MapLibre globe, geography, pins, data, zoom, search and touch. New: bronze land, charcoal ocean, copper borders, ember pins and an outer glow. The engine's own sky haze is replaced by that glow. On desktop, the globe stays in view while the text beside it scrolls.
+- **Pins** come only from real sign-ups. No locations are invented.
+- **Forms and messages**: same fields, checks and consent wording, restyled.
+
+## The entrance
+
+The monogram is forged, cools, the name and tagline appear, then it burns to sparks that drift towards real pins as the homepage appears. It takes about 6.5 seconds on desktop and 4 on a phone.
+
+It is drawn in the browser. No video or paid library is used.
+
+- Plays once per visit, only when someone arrives on the homepage from outside.
+- Ends at once on click, tap, scroll, Escape, Tab, or the Skip button (translated into all 12 languages).
+- Never plays with reduced motion, data saver, a link to a section, or the back button.
+- If the logo or script fails to load, the page opens without it. A separate timer always clears it within 8 seconds (5 on phones).
+- The homepage loads underneath meanwhile, and search engines read it normally.
+
+Settings, in `window.LC_INTRO` at the top of `public/index.html`:
+
+| Setting | Now | Meaning |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch |
+| `onLiveSite` | `false` | Off on livecarnivore.org until Jason decides |
+| `tagline` | Live Carnivore. Live Bold.™ | The only place to change it |
+
+## Decisions that differ from the brief or prototype
+
+1. The V2 brief replaces the older "preserve palette" note in the attached specification.
+2. The brief says ".dev". The project's isolated test site is on workers.dev, and that is what was used.
+3. The entrance is off on the live site by default, so releasing the redesign and releasing the entrance are separate choices.
+4. The Privacy Policy changed: Google Fonts is removed, and a note covers the "already seen the entrance" marker kept in the browser tab. Its date is December 27, 2026 and should match the release date.
+
+## Files changed since the baseline
+
+New: `public/theme.css`, `public/forged-intro.js`, `public/forged-logo.webp`, `public/fonts/` (6 fonts, 2 licences), `docs/forged-in-fire/` (4 documents).
+
+Changed: `public/index.html`, `public/404.html`, `public/about/index.html`, `public/shop/index.html`, `public/giveaway/index.html`, `public/giveaway/rules/index.html`, `public/privacy/index.html`, `public/terms/index.html`, `public/site.webmanifest`, the 12 files in `public/i18n/`, `tools/i18n-extract.mjs`, `README.md`, `CLAUDE.md`.
+
+The full list: `git diff --stat 2e41770 claude/forged-in-fire`
