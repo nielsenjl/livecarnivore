@@ -14,16 +14,14 @@
   if (!cfg || !cfg.playing || !root.classList.contains('lc-forging')) return;
 
   var phone = cfg.phone, W = phone ? 600 : 900, H = Math.round(W * 498 / 900), S = W / 600;   // logo canvas; artwork units are 600 wide
-  // Three versions of the same scene. Times are in ms on the entrance's own clock: forging runs to HOLD, everything stands still while the
-  // globe starts (REST, at most REST_MAX), then it burns until END. In the short versions the forging, lettering and burning overlap more and
+  // Two versions of the same scene. Phones and computers share the short one (Jason, 2026-12-27: the faster phone one was too fast).
+  // Times are in ms on the entrance's own clock: forging runs to HOLD, everything stands still while the
+  // globe starts (REST, at most REST_MAX), then it burns until END. In the short version the forging, lettering and burning overlap more and
   // the still moment is shorter, but every spark and ember still flies at its natural speed.
   //   path: [start, pace] of the molten edge   letters: [start, pace]   cool: how long metal glows   burn: [start, pace, length of the flash]
   var full = !!cfg.full, P = full ? {
     path: [0, 1], letters: [2620, 1], cool: 1, light: [270, 2850, 360], tagIn: [3240, 720], still: [3750, 4020], HOLD: 4000, REST: phone ? 350 : 500, REST_MAX: phone ? 1300 : 1800,
     tagOut: [4080, 620], burn: [4330, 1, 150], cover: [4900, 1400], pull: 5100, gone: 6700, skipOut: 6500, LIFE: 1.8, END: 7600
-  } : phone ? {
-    path: [-94, .4], letters: [430, .78], cool: .6, light: [115, 1145, 310], tagIn: [680, 290], still: [1169, 1171], HOLD: 1170, REST: 150, REST_MAX: 300, WARM: 600,
-    tagOut: [1210, 310], burn: [1250, .35, 130], cover: [1390, 650], pull: 1590, gone: 2150, skipOut: 1760, LIFE: 1.05, END: 2580
   } : {
     path: [-116, .585], letters: [676, 1.17], cool: .8, light: [180, 1610, 360], tagIn: [1040, 420], still: [1819, 1821], HOLD: 1820, REST: 200, REST_MAX: 380, WARM: 700,
     tagOut: [1900, 400], burn: [1940, .52, 150], cover: [2160, 920], pull: 2450, gone: 3130, skipOut: 2750, LIFE: 1.4, END: 3800
