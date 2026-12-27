@@ -14,9 +14,9 @@ Tested December 27, 2026. There is no build step: the site is plain files plus t
 | Entrance, local copy | 29 of 29 pass |
 | Layout and accessibility, local copy | 28 of 28 pass |
 | Sign-up on the test site | Pass, with a made-up person in Nuuk, Greenland (no postal code), saved to the test database only |
-| Real map tiles on the test site | Pass by eye at 1440, 1024 and 390 wide |
+| Real map tiles on the test site | Pass by eye at 1920, 1440, 1024 and 390 wide |
 
-After those three local test groups ran, one small change was made: headings now move 10 px instead of 26 px while scrolling in. The repository tests and page screenshots were repeated after it, but the three groups were not.
+All of these ran on the final code (`f0edf48`), except the speed runs, which were done just before two small layout changes to the headline and heading movement.
 
 **Features covered:** sign-up with a ZIP and without a postal code, consent required, changing a pin with the edit code, asking for a new code, no email or ZIP in public data, pins rounded to the half-degree grid, counters, filters, search, drag, zoom, language switching, no map library, no 3D support, giveaway entry, shop products.
 
@@ -73,7 +73,6 @@ The two recordings are rendered frame by frame from the site's own code at 30 fr
 - Real iPhones and Android phones. Phone results are Chrome imitating a phone.
 - Smoothness of the entrance and globe on real graphics hardware.
 - Speed for real visitors (Core Web Vitals field data, including response to taps).
-- The map at 1920 wide with real tiles: still loading when captured in a background window.
 
 ## Repeat the checks
 
