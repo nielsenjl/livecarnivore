@@ -1,0 +1,109 @@
+/* LIVE CARNIVORE™ "Forged in Fire" design system. Every page loads this file first; page styles only add layout.
+   Change a colour or font here and it changes everywhere. Guide: docs/forged-in-fire/LC-FORGED-IN-FIRE-Design-System.md */
+
+/* ---------- fonts (local files, SIL Open Font License, see /fonts/LICENSE-*.txt) ---------- */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-latin-normal.woff2) format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-latin-ext-normal.woff2) format("woff2");
+  unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-latin-italic.woff2) format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-latin-ext-italic.woff2) format("woff2");
+  unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");
+  unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+/* Stand-ins sized like the real fonts, so text doesn't jump when they arrive. */
+@font-face{font-family:"Playfair Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:104%;ascent-override:104%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans");size-adjust:107%;ascent-override:90%;descent-override:22.5%;line-gap-override:0%}
+
+:root{
+  color-scheme:dark;
+  /* palette */
+  --lc-obsidian:#090808; --lc-carbon:#110E0D; --lc-charred-oak:#211712; --lc-forged-bronze:#432414; --lc-aged-copper:#8C4928;
+  --lc-deep-ember:#A83216; --lc-molten-copper:#E85D16; --lc-firelight:#FFAE67; --lc-golden-ember:#FFCA88; --lc-natural-bone:#F5F1E8; --lc-warm-sand:#D8C3AA;
+  /* what each colour is for */
+  --bg:var(--lc-obsidian);
+  --surface:#1A1310;                  /* cards, forms, pop-ups */
+  --surface-raised:var(--lc-charred-oak);
+  --field:#0D0B0A;                    /* inside form boxes */
+  --body:var(--lc-natural-bone);      /* main text: 17.6:1 on --bg */
+  --soft:var(--lc-warm-sand);         /* second-level text: 11.6:1 on --bg */
+  --accent:var(--lc-firelight);       /* links, emphasis: 10.7:1 on --bg */
+  --accent-hover:var(--lc-golden-ember);
+  --button:var(--lc-firelight); --button-hover:var(--lc-golden-ember); --on-button:#1E0E06;
+  --error:#FF9C7D;                    /* error text: lighter than Deep Ember, which is too dark to read on charcoal */
+  --rule:rgba(248,204,153,.17);       /* quiet dividers */
+  --line:var(--lc-aged-copper);       /* card edges */
+  --line-field:#A8663F;               /* form box edges: 4:1 on --field */
+  --shadow:0 24px 60px -28px rgba(0,0,0,.9);
+  --glow:0 0 0 1px rgba(255,174,103,.25),0 0 34px -4px rgba(232,93,22,.5);
+  --radius:8px; --radius-s:5px;
+  --ease:.25s cubic-bezier(.2,.7,.3,1);
+  /* type */
+  --display:"Playfair Display","Playfair Fallback",Georgia,"Times New Roman",serif;
+  --text:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+/* Japanese, Korean and Chinese: Playfair and Inter have no such letters, so each language gets its own system serif and sans. */
+:root:lang(ja){--display:"Playfair Display","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;--text:"Inter","Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif}
+:root:lang(ko){--display:"Playfair Display","AppleMyungjo","Batang","Noto Serif CJK KR","Noto Serif KR",serif;--text:"Inter","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif}
+:root:lang(zh){--display:"Playfair Display","Songti SC","STSong","SimSun","Noto Serif CJK SC","Noto Serif SC",serif;--text:"Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--body);font-family:var(--text);font-size:17px;line-height:1.65;
+  background:radial-gradient(1100px 760px at 82% 0,rgba(67,36,20,.62),transparent 70%) no-repeat,radial-gradient(900px 900px at -8% 900px,rgba(67,36,20,.34),transparent 70%) no-repeat,var(--bg)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;transition:color var(--ease)}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--lc-golden-ember);outline-offset:3px;border-radius:4px}
+::selection{background:var(--lc-deep-ember);color:var(--lc-natural-bone)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.012em;font-variant-numeric:lining-nums;text-wrap:balance;overflow-wrap:break-word}
+:lang(ja) :is(h1,h2,h3),:lang(ko) :is(h1,h2,h3),:lang(zh) :is(h1,h2,h3){letter-spacing:0}
+:lang(ko) :is(h1,h2,h3,p,li,summary,label){word-break:keep-all}
+h1 em,h1 span,h2 em{font-style:italic;color:var(--accent)}
+/* slanting Asian letters makes them hard to read: colour alone carries the emphasis */
+:lang(ja) h1 :is(em,span),:lang(ko) h1 :is(em,span),:lang(zh) h1 :is(em,span){font-style:normal}
+
+/* ---------- shared pieces ---------- */
+.bar{background:rgba(12,10,9,.92);border-bottom:1px solid var(--rule);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--text);font-weight:800;font-size:19px;letter-spacing:.01em;color:var(--body);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--body)}
+.back{font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-family:var(--text);font-weight:700;font-size:16px;line-height:1.25;text-align:center;
+  padding:11px 22px;border:1px solid var(--button);border-radius:var(--radius-s);background:var(--button);color:var(--on-button);text-decoration:none;cursor:pointer;
+  transition:background-color var(--ease),border-color var(--ease),color var(--ease),box-shadow var(--ease)}
+.btn:hover{background:var(--button-hover);border-color:var(--button-hover);color:var(--on-button);box-shadow:0 0 30px -6px rgba(232,93,22,.75)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.6;cursor:default;box-shadow:none}
+.btn.ghost,.btn.line{background:transparent;border-color:var(--line-field);color:var(--accent)}
+.btn.ghost:hover,.btn.line:hover{background:rgba(255,174,103,.1);border-color:var(--accent);color:var(--accent-hover);box-shadow:none}
+.care,.summary,.closed{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--lc-molten-copper);border-radius:var(--radius-s)}
+.staging{background:var(--lc-forged-bronze);color:var(--body);text-align:center;font-size:14px;font-weight:600;padding:7px 12px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--body);background-color:var(--field);border:1px solid var(--line-field);border-radius:var(--radius-s)}
+input::placeholder,textarea::placeholder{color:#B49C84;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+option{background:var(--surface);color:var(--body)}
+input[type=checkbox]{accent-color:var(--lc-firelight)}
+footer{border-top:1px solid var(--rule);padding:32px 0 52px;font-size:14px;line-height:1.7;color:var(--soft)}
+
+/* Pages other than the homepage: <main class="wrap page">; each page sets its own .page width. */
+.page{margin:0 auto;padding-left:24px;padding-right:24px}
+main.page{padding-top:clamp(40px,7vw,76px);padding-bottom:96px}
+.page h1{font-size:clamp(40px,7.2vw,76px);line-height:1.04;margin:0 0 18px}
+.page h2{font-size:clamp(28px,4.2vw,38px);line-height:1.14;margin:64px 0 14px}
+.page h3{font-size:21px;line-height:1.25;margin:0 0 6px}
+.page .lede{font-size:19px;line-height:1.6;margin:0;color:var(--soft)}
+.kicker{font-family:var(--text);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+@media (max-width:560px){.page{padding-left:18px;padding-right:18px}.page .lede{font-size:18px}}
+
+/* ---------- motion: all of it is optional ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .brand svg{transition:color var(--ease),filter var(--ease)}
+  .brand:hover svg,.brand:focus-visible svg{color:var(--lc-golden-ember);filter:drop-shadow(0 0 9px rgba(232,93,22,.8))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+/* Windows high-contrast mode keeps button edges */
+@media (forced-colors:active){.btn,.menu-btn{border:2px solid ButtonText}}
