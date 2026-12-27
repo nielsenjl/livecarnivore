@@ -92,7 +92,7 @@ function serve(pins) {
 
 function encoder(file, { width, height, scale }) {
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-',
-    '-vf', `scale=${Math.round(width * scale)}:${Math.round(height * scale)}:flags=lanczos:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1`,
+    '-vf', `scale=${Math.round(width * scale)}:${Math.round(height * scale)}:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1`,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-aq-mode', '3', '-profile:v', 'high', '-g', String(fps * 2),
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-an', '-map_metadata', '-1', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -118,7 +118,7 @@ async function film(browser, port, shape, mock) {
   // Get everything ready behind the curtain: fonts, pins and the globe with all its labels.
   await page.evaluate(async ({ shape, zoom, cta, credit, clean }) => {
     if (!LC_INTRO.playing) throw new Error('The entrance did not start. Check LC_INTRO in public/index.html.');
-    clearTimeout(LC_INTRO.timer);                         // its safety timer would end the entrance while the globe loads
+    clearTimeout(LC_INTRO.timer); clearTimeout(LC_INTRO.late);   // these would end the entrance while the globe loads
     LC_INTRO.phone = false;                               // always the full-length version, also in portrait
     document.documentElement.dataset.film = shape;
     if (clean) document.documentElement.dataset.clean = '';
