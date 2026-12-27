@@ -110,7 +110,8 @@ window.LC_INTRO={enabled:true,onLiveSite:false,
     c.timer=setTimeout(function(){if(c.end)c.end();var b=d.getElementById('lc-forge');if(b)b.remove();if(c.playing)c.stop();},c.phone?9000:12000);
     root.classList.add('lc-forging');
     c.logo=new Image();c.logo.src='/forged-logo.webp';
-    var s=d.createElement('script');s.src='/forged-intro.js';s.async=true;
+    // Raise ?v= whenever forged-intro.js changes, so nobody gets an old copy with a new page.
+    var s=d.createElement('script');s.src='/forged-intro.js?v=2';s.async=true;
     s.onerror=c.stop;d.head.appendChild(s);
   }catch(e){c.playing=false;root.classList.remove('lc-forging');}
 })();
