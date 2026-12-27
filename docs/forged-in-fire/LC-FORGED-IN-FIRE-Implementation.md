@@ -63,3 +63,25 @@ New: `public/theme.css`, `public/forged-intro.js`, `public/forged-logo.webp`, `p
 Changed: `public/index.html`, `public/404.html`, `public/about/index.html`, `public/shop/index.html`, `public/giveaway/index.html`, `public/giveaway/rules/index.html`, `public/privacy/index.html`, `public/terms/index.html`, `public/site.webmanifest`, the 12 files in `public/i18n/`, `tools/i18n-extract.mjs`, `README.md`, `CLAUDE.md`.
 
 The full list: `git diff --stat 2e41770 claude/forged-in-fire`
+
+## Outstanding issues
+
+1. Safari, Firefox, Edge and real phones are untested (see Build and Tests).
+2. The picture shown when the site is shared (`og.png`), the phone icons and the community pictures still use the old cream and red look.
+3. The shop storefront at shop.livecarnivore.org is run by Fourthwall. Its look is set in the Fourthwall dashboard, not here.
+4. On phones the globe still sits below the first screen, as before, so the sparks end near the text there.
+5. The cookie-notice preview exists only on the test site and would need its own approval.
+6. The tagline's trademark filing is in progress.
+7. Main content on a slow phone appears in about 2.7 seconds in the lab, against a 2.5 second target. It was 2.9 to 3.0 before.
+
+## Recommendations
+
+1. Open the test site on an iPhone in Safari and on an Android phone, and in Firefox, before release.
+2. Release the redesign first with the entrance off on the live site, then switch it on after a few quiet days.
+3. Redraw the share picture and icons in the new look as a follow-up.
+4. Choose a release time that keeps the homepage steady for the planned January 1, 2027 trademark screenshot.
+5. Set the Privacy Policy date to the release day.
+
+## Production readiness
+
+**Not ready to release yet, but close.** The code passes every check that could be run, and undoing it is simple. Three things stand between this and release: ChatGPT's independent review, a check in Safari and on real phones, and Jason's written approval.
