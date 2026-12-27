@@ -2,8 +2,10 @@
 
 Read [README.md](README.md) first for the shared workflow and privacy tests.
 
-World Carnivore Month: an interactive globe where people sign up and share an approximate pin,
+A year-round worldwide carnivore community: an interactive globe where people sign up any day and share an approximate pin,
 plus what to eat, common questions, links to carnivore doctors and creators, and partners.
+Positioning (Jason, 2026-12-27): speak first to people who already live carnivore, then beginners and the curious. World Carnivore Month is the yearly event, in its own section
+(`#month`), never the whole identity, and Live Carnivore doesn't own it. The map and the forum are separate sign-ups (16+ and 18+).
 
 ## How it's hosted
 - Two Cloudflare Workers, both built from this repo by Workers Builds (config in `wrangler.jsonc`):
@@ -38,7 +40,7 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
   Featured, partner and sponsor tiers scroll in the grey logo strip under the globe, always with a "Your logo here / Become a partner" spot.
   The code, API (`/api/sponsors`) and D1 table (`cm_sponsors`) keep the old "sponsor" names. `#sponsors` still scrolls to the section.
 - Partners are added by hand in the D1 console once Jason approves them (commands at the top of `src/api/sponsors.js`).
-- "Become a partner" stays "coming soon", email for details, until Jason says otherwise.
+- "Become a partner": new partners are welcome, email for details (no longer "coming soon", Jason 2026-12-27).
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
 - `?demo=1` shows clearly labelled sample pins and sponsors. Never mix sample data into real data.
 - Before adding a creator's social link, check the account exists and is active.
