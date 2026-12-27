@@ -1,6 +1,6 @@
 // Entry point for the livecarnivore Worker.
 // Static files (the page) are served from ./public; these routes run code.
-import { onRequest as participants, purgeRateLimit } from "./api/carnivore.js";
+import { onRequest as participants, purgeRateLimit, purgeExpired } from "./api/carnivore.js";
 import { onRequest as sponsors } from "./api/sponsors.js";
 import { onRequest as shop } from "./api/shop.js";
 import { onRequest as giveaway, purgeGiveaway } from "./api/giveaway.js";
@@ -29,9 +29,10 @@ export default {
     return env.ASSETS.fetch(request);
   },
   // Cron trigger (wrangler.jsonc): delete scrambled IPs older than one hour, even when nobody signs up,
-  // and giveaway entries 90 days after their giveaway ends.
+  // giveaway entries 90 days after their giveaway ends, and pins 24 months after the sign-up or last update.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(purgeRateLimit(env.DB));
     ctx.waitUntil(purgeGiveaway(env.DB));
+    ctx.waitUntil(purgeExpired(env.DB));
   },
 };

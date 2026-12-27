@@ -1,6 +1,6 @@
 # Live Carnivore
 
-[LiveCarnivore.org](https://livecarnivore.org) is a year-round carnivore resource and community map for World Carnivore Month. The public website lives in `public/`. This file is the shared working guide for Jason, Claude and ChatGPT.
+[LiveCarnivore.org](https://livecarnivore.org) is a year-round worldwide carnivore community with a map and resources. World Carnivore Month, every January, is its biggest event of the year. The public website lives in `public/`. This file is the shared working guide for Jason, Claude and ChatGPT.
 
 ## Working together
 
@@ -22,6 +22,8 @@
 | Area | Source |
 | --- | --- |
 | Homepage, map, signup, search and participant list | [public/index.html](public/index.html) |
+| Colours, fonts and shared styles for every page | [public/theme.css](public/theme.css), [design system](docs/forged-in-fire/LC-FORGED-IN-FIRE-Design-System.md) |
+| Opening animation | [public/forged-intro.js](public/forged-intro.js), switches in `window.LC_INTRO` at the top of `public/index.html` |
 | Worker routes and static assets | [src/worker.js](src/worker.js) |
 | Registration and public participant responses | [src/api/carnivore.js](src/api/carnivore.js) |
 | Partner data (shown as "Partners") | [src/api/sponsors.js](src/api/sponsors.js) |

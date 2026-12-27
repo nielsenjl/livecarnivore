@@ -2,8 +2,10 @@
 
 Read [README.md](README.md) first for the shared workflow and privacy tests.
 
-World Carnivore Month: an interactive globe where people sign up and share an approximate pin,
+A year-round worldwide carnivore community: an interactive globe where people sign up any day and share an approximate pin,
 plus what to eat, common questions, links to carnivore doctors and creators, and partners.
+Positioning (Jason, 2026-12-27): speak first to people who already live carnivore, then beginners and the curious. World Carnivore Month is the yearly event, in its own section
+(`#month`), never the whole identity, and Live Carnivore doesn't own it. The map and the forum are separate sign-ups (16+ and 18+).
 
 ## How it's hosted
 - Two Cloudflare Workers, both built from this repo by Workers Builds (config in `wrangler.jsonc`):
@@ -16,6 +18,10 @@ plus what to eat, common questions, links to carnivore doctors and creators, and
   - Cloudflare may open an automatic PR to change `"name"` in wrangler.jsonc to "livecarnivore-staging". Never merge it: it would break production.
   - Staging config: `TURNSTILE_SECRET` = Cloudflare's always-pass test secret, `TURNSTILE_HOSTNAMES` = "any" (test keys report example.com).
 - `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
+- `public/theme.css` = the one place for colours, fonts and shared styles on every page. Change a colour there, not in a page. Fonts are served from `public/fonts/` (no Google Fonts).
+- Opening animation: `public/forged-intro.js`. Switches are in `window.LC_INTRO` at the top of `public/index.html`: `enabled`, `onLiveSite` (false = off on livecarnivore.org), `version` (change it to show the entrance once more to everyone) and `tagline`.
+  A short version plays once per browser (localStorage `livecarnivore.intro`). "Replay intro" in the footer plays the full one.
+  On the staging site `?intro=1` plays the full one and `?intro=off` skips it. Details: `docs/forged-in-fire/`. Promotional videos: `tools/promo-video/`.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
   Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
   If that secret is missing or wrong, every sign-up and giveaway entry is refused and the Worker logs an error (Observability). Each form's Turnstile `action` (`signup`, `giveaway`) must match the one passed to `human()`.
@@ -35,13 +41,13 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
   Featured, partner and sponsor tiers scroll in the grey logo strip under the globe, always with a "Your logo here / Become a partner" spot.
   The code, API (`/api/sponsors`) and D1 table (`cm_sponsors`) keep the old "sponsor" names. `#sponsors` still scrolls to the section.
 - Partners are added by hand in the D1 console once Jason approves them (commands at the top of `src/api/sponsors.js`).
-- "Become a partner" stays "coming soon", email for details, until Jason says otherwise.
+- "Become a partner": new partners are welcome, email for details (no longer "coming soon", Jason 2026-12-27).
 - Health content stays balanced and points people to their doctor (diabetes / blood-pressure medicines, pregnancy, kidney disease, eating disorders, under 18).
 - `?demo=1` shows clearly labelled sample pins and sponsors. Never mix sample data into real data.
 - Before adding a creator's social link, check the account exists and is active.
 - `public/privacy/` and `public/terms/` must match what the site really does. Any change to what's collected, shown publicly,
   sent to a third-party service, or how long it's kept means updating the Privacy Policy (and its "Last updated" date) in the same commit.
-- Sign-up is 16+ (checkbox). Pins are kept until removal is requested, or at most two years after the person's last event.
+- Sign-up is 16+ (checkbox). Pins are kept for 24 months from sign-up or the person's last own update, then deleted by the cron job (`purgeExpired`), or sooner on request.
 
 ## Giveaway (/giveaway/)
 - Settings (prize, dates, goal, howToEnter switch) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.

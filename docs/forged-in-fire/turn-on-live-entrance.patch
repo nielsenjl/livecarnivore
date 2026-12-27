@@ -1,0 +1,28 @@
+diff --git a/public/index.html b/public/index.html
+index e613c86..bfe6500 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -86,7 +86,7 @@
+    A short version plays once per browser. The full one plays from "Replay intro" in the footer, or with ?intro=1 on the test copy.
+    To turn it on for livecarnivore.org, set onLiveSite to true. To turn it off everywhere, set enabled to false.
+    To show it once more to everyone, change version. */
+-window.LC_INTRO={enabled:true,onLiveSite:false,version:'1',
++window.LC_INTRO={enabled:true,onLiveSite:true,version:'1',
+   tagline:'Live Carnivore. Live Bold.\u2122'}; // provisional, trademark filing in progress: this is the only place to change it
+ (function(){
+   var c=window.LC_INTRO,d=document,root=d.documentElement,KEY='livecarnivore.intro';
+diff --git a/tests/homepage.test.mjs b/tests/homepage.test.mjs
+index 4201093..5e5fcd6 100644
+--- a/tests/homepage.test.mjs
++++ b/tests/homepage.test.mjs
+@@ -36,8 +36,8 @@ test('approved search title and description are the same everywhere', () => {
+   assert.match(html, /<link rel="canonical" href="https:\/\/livecarnivore\.org\/">/);
+ });
+ 
+-test('the entrance stays off on the live site and only the test copy is kept out of search', () => {
+-  assert.match(html, /onLiveSite:false/);
++test('the entrance is on for the live site and only the test copy is kept out of search', () => {
++  assert.match(html, /onLiveSite:true/);
+   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+   assert.match(headers, /\nhttps:\/\/livecarnivore-staging\.nielsenj\.workers\.dev\/\*\n  X-Robots-Tag: noindex/);
+   assert.equal(headers.split('X-Robots-Tag').length, 2);

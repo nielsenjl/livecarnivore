@@ -8,3 +8,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
   Strict-Transport-Security: max-age=300
+# The test copy stays out of search engines. This rule matches only its own address, never livecarnivore.org.
+https://livecarnivore-staging.nielsenj.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
