@@ -1,70 +1,55 @@
-// Builds public/og.png (the link preview image). Run from a folder with: npm i d3-geo world-atlas topojson-client @resvg/resvg-js
-// plus Big Shoulders Display (800, 900) and Source Serif 4 (400, 600) converted to TTF in ./fonts.
-import { geoOrthographic, geoPath, geoGraticule10 } from "d3-geo";
-import { feature, mesh } from "topojson-client";
-import { Resvg } from "@resvg/resvg-js";
-import { readFileSync, writeFileSync } from "node:fs";
+// Builds public/og.png (the link preview image) in the site's own colours and fonts.
+// Run from a folder with: npm i d3-geo world-atlas topojson-client playwright
+//   node <repo>/tools/make-og.mjs
+// One pin only, in Utah (pin #1, the founder's), as on the first version. Never draw made-up members.
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { join } from "node:path";
 
-const world = JSON.parse(readFileSync("node_modules/world-atlas/countries-110m.json", "utf8"));
+const require = createRequire(join(process.cwd(), "package.json"));
+const load = (name) => import(pathToFileURL(require.resolve(name)).href);
+const { geoOrthographic, geoPath, geoGraticule10 } = await load("d3-geo");
+const { feature, mesh } = await load("topojson-client");
+const { chromium } = require("playwright");
+
+const pub = new URL("../public/", import.meta.url);
+const font = (f) => `data:font/woff2;base64,${readFileSync(new URL("fonts/" + f, pub)).toString("base64")}`;
+const logo = readFileSync(new URL("index.html", pub), "utf8").match(/<svg viewBox="60 228 996 660"[\s\S]*?<\/svg>/)[0];
+const world = JSON.parse(readFileSync(require.resolve("world-atlas/countries-110m.json"), "utf8"));
 const land = feature(world, world.objects.land);
 const borders = mesh(world, world.objects.countries, (a, b) => a !== b);
 
-const W = 1200, H = 630;
-const C = { paper: "#E6D5BC", deep: "#D4BC98", fat: "#F3E9DC", ink: "#2A1D17", soft: "#5A4636", blood: "#7A1F1A", water: "#B9A58A", twine: "#9C7B5B" };
-
-// Globe on the right, centred on North America so Utah's pin is front and centre
-const R = 285, cx = 968, cy = 322;
-const proj = geoOrthographic().rotate([100, -28]).translate([cx, cy]).scale(R).clipAngle(90);
+const R = 268, cx = 905, cy = 322;
+const proj = geoOrthographic().rotate([92, -26]).translate([cx, cy]).scale(R).clipAngle(90);
 const path = geoPath(proj);
-const pin = proj([-111.85, 40.39]); // Lehi, Utah: pin #1
+const dots = [[-111.85, 40.39]].map((p) => proj(p))
+  .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="url(#ember)"/><circle cx="${x}" cy="${y}" r="11" fill="#FFB56E" stroke="#FFE6C2" stroke-width="2"/>`).join("");
 
-// subtle paper speckle
-let dots = "";
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-for (let i = 0; i < 900; i++) dots += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * H).toFixed(1)}" r="${(0.6 + rnd()).toFixed(2)}" fill="${rnd() > 0.5 ? C.blood : C.ink}" opacity="0.06"/>`;
+const html = `<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:400 900;src:url(${font("playfair-latin-normal.woff2")})}
+@font-face{font-family:P;font-style:italic;font-weight:400 900;src:url(${font("playfair-latin-italic.woff2")})}
+@font-face{font-family:I;font-weight:100 900;src:url(${font("inter-latin.woff2")})}
+body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;color:#F5F1E8;font-family:I;background:radial-gradient(760px 560px at 78% 50%,#432414,transparent 72%),#090808}
+svg.g{position:absolute;inset:0}
+.b{position:absolute;left:64px;top:58px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px}.b svg{width:70px;height:47px}
+h1{position:absolute;left:62px;top:158px;margin:0;font:700 100px/1.02 P;letter-spacing:-.03em}h1 em{display:block;color:#FFAE67}
+p{position:absolute;left:64px;top:396px;margin:0;font-size:28px;line-height:1.45;color:#D8C3AA}
+a{position:absolute;left:64px;top:520px;padding:14px 26px;border-radius:7px;background:#FFAE67;color:#1E0E06;font-weight:700;font-size:26px}
+</style><svg class="g" width="1200" height="630"><defs>
+<radialGradient id="ember"><stop offset="0" stop-color="#E85D16" stop-opacity=".8"/><stop offset="1" stop-color="#E85D16" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<circle cx="${cx}" cy="${cy}" r="${R + 4}" fill="none" stroke="#E85D16" stroke-width="22" opacity=".7" filter="url(#blur)"/>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="#120E0C"/>
+<path d="${path(geoGraticule10())}" fill="none" stroke="#C77B4C" stroke-opacity=".12"/>
+<path d="${path(land)}" fill="#5C351F"/><path d="${path(borders)}" fill="none" stroke="#C77B4C" stroke-width=".8" stroke-opacity=".7"/>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#FFAE67" stroke-opacity=".7" stroke-width="1.5"/>${dots}</svg>
+<div class="b">${logo}LIVE CARNIVORE™</div><h1>Put your pin<em>on the map.</em></h1>
+<p>A free worldwide carnivore<br>community, open all year.</p><a>livecarnivore.org</a>`;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<defs>
-  <radialGradient id="shade" cx="38%" cy="32%" r="75%">
-    <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
-    <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
-    <stop offset="1" stop-color="#2A1D17" stop-opacity="0.28"/>
-  </radialGradient>
-  <clipPath id="disc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>
-</defs>
-<rect width="${W}" height="${H}" fill="${C.paper}"/>
-${dots}
-<!-- globe -->
-<circle cx="${cx + 6}" cy="${cy + 14}" r="${R}" fill="${C.ink}" opacity="0.18"/>
-<circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.water}"/>
-<g clip-path="url(#disc)">
-  <path d="${path(geoGraticule10())}" fill="none" stroke="${C.fat}" stroke-opacity="0.25" stroke-width="1"/>
-  <path d="${path(land)}" fill="${C.fat}"/>
-  <path d="${path(borders)}" fill="none" stroke="${C.twine}" stroke-width="0.9" stroke-opacity="0.7"/>
-  <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#shade)"/>
-</g>
-<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.ink}" stroke-width="3"/>
-<!-- pin #1 -->
-<circle cx="${pin[0]}" cy="${pin[1]}" r="26" fill="${C.blood}" opacity="0.18"/>
-<circle cx="${pin[0]}" cy="${pin[1]}" r="13" fill="${C.blood}" stroke="${C.fat}" stroke-width="4"/>
-<!-- text -->
-<g font-family="Big Shoulders Display Thin Black">
-  <text x="64" y="100" font-size="38" font-family="Big Shoulders Display Thin ExtraBold" fill="${C.ink}">World Carnivore Month</text>
-  <text x="60" y="258" font-size="158" fill="${C.ink}">31 days.</text>
-  <text x="60" y="396" font-size="158" fill="${C.blood}">Just meat.</text>
-</g>
-<text x="64" y="462" font-family="Source Serif 4" font-size="32" fill="${C.soft}">Put your pin on the world map.</text>
-<text x="64" y="504" font-family="Source Serif 4" font-size="32" fill="${C.soft}">January 1–31, 2027.</text>
-<rect x="64" y="540" width="322" height="58" rx="29" fill="${C.blood}"/>
-<text x="225" y="580" text-anchor="middle" font-family="Big Shoulders Display Thin ExtraBold" font-size="34" fill="${C.fat}">livecarnivore.org</text>
-</svg>`;
-
-writeFileSync("og.svg", svg);
-const r = new Resvg(svg, {
-  font: { fontFiles: ["fonts/BSD900.ttf", "fonts/BSD800.ttf", "fonts/SS400.ttf", "fonts/SS600.ttf"], loadSystemFonts: false, defaultFontFamily: "Source Serif 4" },
-  fitTo: { mode: "width", value: W },
-});
-const png = r.render().asPng();
-writeFileSync("og.png", png);
-console.log("og.png", png.length, "bytes; pin at", pin.map((v) => v.toFixed(0)).join(","));
+const b = await chromium.launch();
+const page = await b.newPage({ viewport: { width: 1200, height: 630 } });
+await page.setContent(html);
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: fileURLToPath(new URL("og.png", pub)) });
+await b.close();

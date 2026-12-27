@@ -1,6 +1,6 @@
 # Live Carnivore
 
-[LiveCarnivore.org](https://livecarnivore.org) is a year-round carnivore resource and community map for World Carnivore Month. The public website lives in `public/`. This file is the shared working guide for Jason, Claude and ChatGPT.
+[LiveCarnivore.org](https://livecarnivore.org) is a year-round worldwide carnivore community with a map and resources. World Carnivore Month, every January, is its biggest event of the year. The public website lives in `public/`. This file is the shared working guide for Jason, Claude and ChatGPT.
 
 ## Working together
 
