@@ -29,6 +29,8 @@ labels('GOALS').forEach(k => keys.add(k));
 [...script.match(/T\(\{country:'Country'[^}]*\}/)[0].matchAll(/:'([^']*)'/g)].forEach(m => keys.add(m[1]));
 keys.add('Place');
 keys.add('Language');
+// The entrance animation's Skip button.
+for (const m of read('public/forged-intro.js').matchAll(/LC\.t\('([^']+)'\)/g)) keys.add(m[1]);
 for (const m of read('src/api/carnivore.js').matchAll(/error:\s*("(?:[^"\\]|\\.)*")/g)) keys.add(JSON.parse(m[1]));
 
 // Names and brands that are the same in every language.
