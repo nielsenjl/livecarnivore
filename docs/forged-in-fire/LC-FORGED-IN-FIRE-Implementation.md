@@ -91,3 +91,7 @@ The full list: `git diff --stat 2e41770 claude/forged-in-fire`
 ## Changes after the first review
 
 **December 27, 2026, Jason: the entrance stuttered, and the embers should be slower.** The globe was starting up in the middle of the forging, which froze the picture for about a quarter of a second. It now waits for the still moment, and the entrance pauses rather than skipping ahead if the browser is busy. The sparks and embers move about a third slower, last longer, and the burn itself is slower.
+
+## V2.1 (December 27, 2026)
+
+The homepage now leads with the year-round community, and World Carnivore Month has its own section. Changes, tests and open points are in `LC-FORGED-IN-FIRE-V2.1-Build-and-Tests.md`. Where this document describes the older headline, page order or sign-up form, the V2.1 report applies.

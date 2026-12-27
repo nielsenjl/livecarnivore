@@ -6,6 +6,7 @@ Reference points:
 
 - Production before this work: `2e41770d1bf8f1ff6d3ab6850a85cf646dfa4e8f`
 - Test site before this work: `32d0057`
+- V2, before the V2.1 wording update: test site `ba856ce`, feature branch `3134233`. To undo only V2.1 on the test site, use `ba856ce` in the steps below.
 
 ## Put the test site back
 
