@@ -278,5 +278,6 @@
  "{n} days to go": "{n} dagar kvar",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "{n} personer till på kartan låser upp en tävling värd 100 till 150 dollar.",
  "{n} people here": "{n} personer här",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alla rättigheter förbehållna. Inte knutet till någon av personerna eller sajterna som listas."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alla rättigheter förbehållna. Inte knutet till någon av personerna eller sajterna som listas.",
+ "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>Nytt om integritet.</b> Från och med den 10 januari 2027 raderas varje nål automatiskt 24 månader efter anmälan eller senaste uppdateringen. <a href=\"/privacy/#keep\">Läs mer</a>"
 }

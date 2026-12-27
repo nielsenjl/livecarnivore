@@ -372,6 +372,8 @@ a.voice.add:hover{background:rgba(67,36,20,.4)}
 
 /* sponsors */
 .supported{padding:28px 0;border-bottom:1px solid var(--rule);background:var(--lc-carbon)}
+.notice{max-width:1240px;margin:0 auto;padding:16px 28px;font-size:15px;line-height:1.5;color:var(--soft);text-align:center}
+.notice[hidden]{display:none}
 .supported .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .supported .lbl{font-size:14px;color:var(--soft);flex:none}
 .marquee{flex:1;min-width:0;align-self:stretch;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -636,6 +638,11 @@ LIVE CARNIVORE™</a>
 <div class="marquee" id="marquee"><div class="mq-track" id="mq-track"><div class="mq-set"><a class="mq-item add" href="#partners"><div class="logo">Your logo here</div><small>Become a partner</small></a></div></div></div>
 </div>
 </div>
+
+<!-- Notice of the 24-month rule (Jason, 2026-12-27). The date must match "How long we keep it" in the Privacy Policy and the Terms.
+     It hides itself from February 10, 2027; it can be removed after that. -->
+<p class="notice" id="keep-notice"><b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href="/privacy/#keep">Read the details</a></p>
+<script>if(Date.now()>=Date.UTC(2027,1,10,7))document.getElementById('keep-notice').hidden=true</script>
 
 <section class="block event" id="month">
 <div class="wrap event-grid">

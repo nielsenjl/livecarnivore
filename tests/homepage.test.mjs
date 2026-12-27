@@ -42,3 +42,10 @@ test('the entrance stays off on the live site and only the test copy is kept out
   assert.match(headers, /\nhttps:\/\/livecarnivore-staging\.nielsenj\.workers\.dev\/\*\n  X-Robots-Tag: noindex/);
   assert.equal(headers.split('X-Robots-Tag').length, 2);
 });
+
+test('the 24-month notice, Privacy Policy and Terms give the same start date', () => {
+  const page = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8');
+  assert.match(html, /id="keep-notice">.*From January 10, 2027, .*24 months.*href="\/privacy\/#keep"/);
+  assert.match(page('privacy/index.html'), /id="keep">[\s\S]*From January 10, 2027:<\/b> your sign-up is kept for 24 months[\s\S]*Until January 10, 2027:/);
+  assert.match(page('terms/index.html'), /after 24 months \(from January 10, 2027;/);
+});

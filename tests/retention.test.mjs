@@ -96,5 +96,7 @@ test('the Privacy Policy says what the code does', async () => {
   const { readFileSync } = await import('node:fs');
   const text = readFileSync(new URL('../public/privacy/index.html', import.meta.url), 'utf8');
   assert.match(text, /kept for 24 months from the day you join, or from the last time you update your pin yourself/);
-  assert.doesNotMatch(text, /two years/);
+  // The earlier two-year rule is mentioned once, as the one that ends on January 10, 2027.
+  assert.equal(text.split('two years').length, 2);
+  assert.match(text, /<b>Until January 10, 2027:<\/b> our earlier rule applies\.[^<]*two years/);
 });

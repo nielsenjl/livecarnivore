@@ -278,5 +278,6 @@
  "{n} days to go": "{n}일 남음",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "지도에 {n}명이 더 모이면 100~150달러 상당의 경품 이벤트가 열립니다.",
  "{n} people here": "이곳에 {n}명",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. 소개된 사람이나 사이트와는 관련이 없어요."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. 소개된 사람이나 사이트와는 관련이 없어요.",
+ "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>개인정보 안내.</b> 2027년 1월 10일부터 각 핀은 가입 또는 마지막 업데이트 후 24개월이 지나면 자동으로 삭제됩니다. <a href=\"/privacy/#keep\">자세히 보기</a>"
 }
