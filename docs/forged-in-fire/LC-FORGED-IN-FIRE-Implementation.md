@@ -10,7 +10,7 @@
 | See sample pins | add `?demo=1` (sample pins are labelled on the page) |
 | Development branch | `claude/forged-in-fire` |
 | Baseline commit | `2e41770d1bf8f1ff6d3ab6850a85cf646dfa4e8f` (production `main`) |
-| Final code commit | `f0edf48` (later commits on the branch change documents only) |
+| Final code commit | the newest commit on the branch that changes `public/` (first review version: `f0edf48`) |
 
 ## Isolation
 
@@ -31,14 +31,16 @@ The test site also still carries the older, unreleased cookie-notice preview. Th
 
 ## The entrance
 
-The monogram is forged, cools, the name and tagline appear, then it burns to sparks that drift towards real pins as the homepage appears. It takes about 6.5 seconds on desktop and 4 on a phone.
+The monogram is forged, cools, the name and tagline appear, then it burns to sparks that drift towards real pins as the homepage appears. It takes about 8.5 seconds on desktop and 5.5 on a phone, and the homepage starts to show through after about 6 and 4.
+
+The globe starts loading during the still moment when the full name and tagline are showing, because starting it freezes the page briefly. The burning begins once the globe is up. The globe starts turning when the entrance ends. If the entrance is skipped or doesn't play, the globe starts straight away.
 
 It is drawn in the browser. No video or paid library is used.
 
 - Plays once per visit, only when someone arrives on the homepage from outside.
 - Ends at once on click, tap, scroll, Escape, Tab, or the Skip button (translated into all 12 languages).
 - Never plays with reduced motion, data saver, a link to a section, or the back button.
-- If the logo or script fails to load, the page opens without it. A separate timer always clears it within 8 seconds (5 on phones).
+- If the logo or script fails to load, the page opens without it. A separate timer always clears it within 12 seconds (9 on phones).
 - The homepage loads underneath meanwhile, and search engines read it normally.
 
 Settings, in `window.LC_INTRO` at the top of `public/index.html`:
@@ -85,3 +87,7 @@ The full list: `git diff --stat 2e41770 claude/forged-in-fire`
 ## Production readiness
 
 **Not ready to release yet, but close.** The code passes every check that could be run, and undoing it is simple. Three things stand between this and release: ChatGPT's independent review, a check in Safari and on real phones, and Jason's written approval.
+
+## Changes after the first review
+
+**December 27, 2026, Jason: the entrance stuttered, and the embers should be slower.** The globe was starting up in the middle of the forging, which froze the picture for about a quarter of a second. It now waits for the still moment, and the entrance pauses rather than skipping ahead if the browser is busy. The sparks and embers move about a third slower, last longer, and the burn itself is slower.
