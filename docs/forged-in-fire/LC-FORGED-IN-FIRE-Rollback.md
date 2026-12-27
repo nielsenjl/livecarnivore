@@ -2,6 +2,8 @@
 
 Production needs no rollback today. Nothing was released. No database, setting, key or paid service changed, so undoing this never touches sign-ups.
 
+Release steps and the GO / NO-GO are in `LC-FORGED-IN-FIRE-V2.2-Release-Preparation.md`.
+
 Reference points:
 
 - Production before this work: `2e41770d1bf8f1ff6d3ab6850a85cf646dfa4e8f`
@@ -23,11 +25,13 @@ This adds a new commit and does not erase history. First check that nobody has a
 
 ## If it is released later and has to come back
 
-**Fastest, no code:** Cloudflare dashboard, Workers & Pages, `livecarnivore`, Deployments, choose the version before the release, Roll back. Then do the next step too, or the next push to `main` brings the design back.
+**Fastest, no code:** Cloudflare dashboard, Workers & Pages, `livecarnivore`, Deployments, three dots beside the version from before the release, Rollback. Then do the next step too, or the next push to `main` brings the design back.
 
 **Permanent:** open the merged pull request on GitHub, press Revert, and merge the new pull request.
 
-**Turn off only the entrance:** set `enabled:false` in `window.LC_INTRO` at the top of `public/index.html`.
+**Do not restore the database** to undo a design problem. That would erase every sign-up made since the release.
+
+**Turn off only the entrance:** set `onLiveSite:false` in `window.LC_INTRO` at the top of `public/index.html`.
 
 ## Afterwards, check
 
