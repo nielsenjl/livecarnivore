@@ -224,11 +224,12 @@ p{margin:0 0 16px;max-width:66ch}
 .goal{display:block;text-decoration:none;color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;max-width:540px;transition:border-color var(--ease),box-shadow var(--ease)}
 .goal:hover{color:var(--body);border-color:var(--accent);box-shadow:var(--glow)}
 .goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.goal-h{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.15}
+.goal-h{font-variant-numeric:lining-nums;font-family:var(--display);font-weight:700;font-size:23px;line-height:1.15}
 .goal-n{font-weight:700;font-size:22px;line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
 .goal-bar{display:block;height:10px;margin:14px 0 12px;background:var(--field);border:1px solid var(--line-field);border-radius:999px;overflow:hidden}
 .goal-bar span{display:block;height:100%;width:0;min-width:8px;border-radius:999px;background:linear-gradient(90deg,var(--lc-deep-ember),var(--lc-molten-copper) 55%,var(--lc-firelight));transition:width 1s}
 .goal-t{display:block;font-size:14px;line-height:1.5;color:var(--soft)}
+.goal-t+.goal-t{margin-top:8px}
 .goal-t u{color:var(--accent);font-weight:600;text-underline-offset:3px}
 
 .globe{position:relative;min-height:540px;overflow:hidden}
@@ -657,9 +658,10 @@ LIVE CARNIVORE™</a>
 <div class="event-side">
 <div id="clock" class="clock" role="timer"></div>
 <a class="goal" id="goal" href="/giveaway/" hidden>
-<span class="goal-top"><span class="goal-h">Goal to GIVEAWAY!</span><span class="goal-n" id="goal-n" translate="no">– / 500</span></span>
+<span class="goal-top"><span class="goal-h">500 carnivores. One winner.</span><span class="goal-n" id="goal-n" translate="no">– / 500</span></span>
 <span class="goal-bar" role="progressbar" aria-label="People on the map toward the giveaway goal" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="goal-bar"><span id="goal-fill"></span></span>
-<span class="goal-t"><span id="goal-t">When 500 people are on the map, we give away a prize worth $100 to $150.</span> <u>How to enter</u></span>
+<span class="goal-t"><span id="goal-t">If at least 500 people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.</span></span>
+<span class="goal-t goal-w"><span>Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States, 18 and older, can enter.</span> <u>How to enter</u></span>
 </a>
 </div>
 </div>
@@ -1063,7 +1065,7 @@ function tally(){
   $('goal').hidden=!giveaway||Date.now()>Date.parse(giveaway.ends);if(!giveaway)return note();
   $('goal-n').textContent=real.toLocaleString(LOC())+' / '+GOAL.toLocaleString(LOC());
   $('goal-fill').style.width=Math.min(100,real/GOAL*100)+'%';$('goal-bar').setAttribute('aria-valuenow',real);$('goal-bar').setAttribute('aria-valuemax',GOAL);
-  $('goal-t').textContent=real>=GOAL?T('We made it! The giveaway is on.'):T('{n} more people on the map unlocks a giveaway worth $100 to $150.',{n:(GOAL-real).toLocaleString(LOC())});
+  $('goal-t').textContent=real>=GOAL?T('We reached {goal}! If at least {goal} people are still on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.',{goal:GOAL.toLocaleString(LOC())}):T('{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.',{n:(GOAL-real).toLocaleString(LOC()),goal:GOAL.toLocaleString(LOC())});
   note();
 }
 function note(){
