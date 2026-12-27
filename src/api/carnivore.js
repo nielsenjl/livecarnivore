@@ -1,8 +1,8 @@
 // World Carnivore Month sign-ups for livecarnivore.org
 // Stored in Cloudflare D1 (binding name: DB), table cm_participants.
 //
-// GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,lat,lng,goal,joined,social}]}
-//                        (email is never returned)
+// GET  /api/carnivore -> {count, participants:[{id,name,cc,country,state,city,lat,lng,goal,joined,social}], giveaway:{goal,ends}}
+//                        (email is never returned; giveaway is the current one's public target and end, for the homepage box)
 // POST /api/carnivore  JSON {name,email,cc,zip,showCity,state,city,lat,lng,goal,social_platform,social_handle,consent,website,turnstile}
 //                       turnstile = Cloudflare Turnstile token, always checked; needs the TURNSTILE_SECRET secret on the Worker
 //                        -> {ok, participant, editCode}  (new sign-up: editCode is shown to the person once)
@@ -17,6 +17,8 @@
 //   Hide a pin:      UPDATE cm_participants SET hidden = 1 WHERE id = 123;   (off the map and list, not deleted)
 //   Show it again:   UPDATE cm_participants SET hidden = 0 WHERE id = 123;
 //   Remove someone:  DELETE FROM cm_participants WHERE email = 'person@example.com';
+
+import { GIVEAWAY } from "./giveaway.js";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -101,6 +103,29 @@ function where(a) {
 // scheduled job in src/worker.js (every 15 minutes), so none is kept longer than 75 minutes.
 export async function purgeRateLimit(db) {
   try { await db.prepare("DELETE FROM cm_rate WHERE ts < ?").bind(Date.now() - 3600e3).run(); } catch (e) {} // table not created yet
+}
+
+// Pins are kept for 24 months after the sign-up or the person's last own update, whichever is later (Jason, 2026-12-27).
+// Only a sign-up or an update with the edit code sets `updated`. Visits, code requests and hiding a pin don't, so they never extend it.
+export const KEEP_MONTHS = 24;
+export function retentionCutoff(now = Date.now()) {
+  const d = new Date(now), day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() - KEEP_MONTHS);
+  d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); // February 29
+  return d.toISOString();
+}
+// Run by the cron trigger. Rows without any date are left alone, for a person to look at.
+export async function purgeExpired(db, now = Date.now()) {
+  try {
+    const r = await db.prepare("DELETE FROM cm_participants WHERE COALESCE(NULLIF(updated, ''), NULLIF(created, '')) < ?").bind(retentionCutoff(now)).run();
+    const n = r && (r.meta ? r.meta.changes : r.changes);
+    if (n) console.log(`Retention: deleted ${n} pin(s) older than ${KEEP_MONTHS} months`);
+    return Number(n) || 0;
+  } catch (e) {
+    if (!/no such table/i.test(String(e && e.message))) console.error("Retention cleanup failed", e && e.message);
+    return 0;
+  }
 }
 
 async function nominatim(params) {
@@ -323,7 +348,7 @@ export async function onRequest({ request, env, ctx }) {
     const { results } = await db.prepare(
       "SELECT id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle FROM cm_participants WHERE hidden = 0 ORDER BY id DESC LIMIT 20000"
     ).all();
-    return json({ count: results.length, participants: results.map(publicRow) });
+    return json({ count: results.length, participants: results.map(publicRow), giveaway: { goal: GIVEAWAY.goal, ends: GIVEAWAY.ends } });
   }
 
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);

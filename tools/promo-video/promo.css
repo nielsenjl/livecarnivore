@@ -1,0 +1,43 @@
+/* Used only while the promotional video is rendered. Nothing here ships with the website. */
+
+/* Not part of the film: test banner, skip button, cookie notice, scrollbars, cursor, map controls and form fields */
+[aria-label="Staging"], #lc-forge button, #lc-cookie, #to-top, .top,
+.globe .search, .globe .reset, .map-hint, .map-note, .maplibregl-control-container, .supported, main > :not(.hero), footer { display: none !important }
+html { scrollbar-width: none; scroll-behavior: auto !important }
+::-webkit-scrollbar { display: none }
+* { cursor: none !important; caret-color: transparent !important }
+
+/* The opening section fills the whole picture */
+.hero { min-height: calc(100vh - 68px) !important; border: 0 !important }
+
+/* The entrance artwork at the size that suits each shape. The logo keeps its own proportions. */
+html[data-film] #lc-forge .mark-box { width: var(--mark) !important }
+html[data-film] #lc-forge p { font-size: var(--tag) !important }
+html[data-film=landscape] { --mark: 500px; --tag: 25px }
+html[data-film=square] { --mark: 640px; --tag: 32px }
+html[data-film=portrait] { --mark: 420px; --tag: 22px }
+
+/* Square and portrait: headline on top, globe underneath */
+html[data-film=square] .hero, html[data-film=portrait] .hero { display: flex !important; flex-direction: column; height: calc(100vh - 68px) }
+html[data-film=square] .hero-text, html[data-film=portrait] .hero-text { flex: none; align-items: center; text-align: center; padding: 34px 28px 0 !important; gap: 16px !important }
+html[data-film=square] .globe, html[data-film=portrait] .globe { flex: 1; min-height: 0 !important; height: auto !important; border: 0 !important }
+html[data-film=square] :is(.marks, .hero-more, .hero-lead, .hero-actions, .tally) { display: none !important }
+html[data-film=square] .hero h1 { font-size: 76px !important }
+html[data-film=portrait] :is(.marks, .hero-more, .hero-actions) { display: none !important }
+html[data-film=portrait] .hero-lead { font-size: 21px; max-width: 24em }
+html[data-film=portrait] .hero h1 { font-size: 70px !important }
+html[data-film=portrait] .tally { border: 0 !important; padding: 0 !important; justify-content: center }
+
+/* Closing card */
+#promo-end { position: fixed; inset: 0; z-index: 3000; opacity: var(--card, 0); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 50%, rgba(24, 15, 10, .86), rgba(9, 8, 8, .93) 75%); color: #F5F1E8; font-family: var(--display) }
+#promo-end b { font-weight: 700; letter-spacing: -.03em; line-height: 1; font-size: var(--end) }
+#promo-end b i { display: block; color: #FFAE67 }
+#promo-end span { margin-top: .9em; font: 700 calc(var(--end) * .42)/1.1 var(--text); color: #F5F1E8 }
+#promo-end small { position: absolute; bottom: 22px; font: 500 12px/1.3 var(--text); color: #A08C78 }
+html[data-film=landscape] { --end: 104px }
+html[data-film=square] { --end: 100px }
+html[data-film=portrait] { --end: 66px }
+html[data-film] :is(.bar, .hero-text) { opacity: calc(1 - var(--card, 0)) }
+/* --no-pins: a clean globe has no totals to show */
+html[data-clean] .tally { display: none !important }

@@ -19,8 +19,9 @@ Positioning (Jason, 2026-12-27): speak first to people who already live carnivor
   - Staging config: `TURNSTILE_SECRET` = Cloudflare's always-pass test secret, `TURNSTILE_HOSTNAMES` = "any" (test keys report example.com).
 - `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
 - `public/theme.css` = the one place for colours, fonts and shared styles on every page. Change a colour there, not in a page. Fonts are served from `public/fonts/` (no Google Fonts).
-- Opening animation: `public/forged-intro.js`. Switches are in `window.LC_INTRO` at the top of `public/index.html`: `enabled`, `onLiveSite` (false = off on livecarnivore.org) and `tagline`.
-  On the staging site `?intro=1` replays it and `?intro=off` skips it. Details: `docs/forged-in-fire/`.
+- Opening animation: `public/forged-intro.js`. Switches are in `window.LC_INTRO` at the top of `public/index.html`: `enabled`, `onLiveSite` (false = off on livecarnivore.org), `version` (change it to show the entrance once more to everyone) and `tagline`.
+  A short version plays once per browser (localStorage `livecarnivore.intro`). "Replay intro" in the footer plays the full one.
+  On the staging site `?intro=1` plays the full one and `?intro=off` skips it. Details: `docs/forged-in-fire/`. Promotional videos: `tools/promo-video/`.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
   Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
   If that secret is missing or wrong, every sign-up and giveaway entry is refused and the Worker logs an error (Observability). Each form's Turnstile `action` (`signup`, `giveaway`) must match the one passed to `human()`.
@@ -46,7 +47,7 @@ Never push untested changes straight to `main`. Never test sign-ups against the 
 - Before adding a creator's social link, check the account exists and is active.
 - `public/privacy/` and `public/terms/` must match what the site really does. Any change to what's collected, shown publicly,
   sent to a third-party service, or how long it's kept means updating the Privacy Policy (and its "Last updated" date) in the same commit.
-- Sign-up is 16+ (checkbox). Pins are kept until removal is requested, or at most two years after the person's last event.
+- Sign-up is 16+ (checkbox). Pins are kept for 24 months from sign-up or the person's last own update, then deleted by the cron job (`purgeExpired`), or sooner on request.
 
 ## Giveaway (/giveaway/)
 - Settings (prize, dates, goal, howToEnter switch) are in `GIVEAWAY` at the top of `src/api/giveaway.js`. The page reads them from /api/giveaway.
