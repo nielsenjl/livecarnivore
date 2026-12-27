@@ -16,7 +16,7 @@ Tested December 27, 2026. There is no build step: the site is plain files plus t
 | Sign-up on the test site | Pass, with a made-up person in Nuuk, Greenland (no postal code), saved to the test database only |
 | Real map tiles on the test site | Pass by eye at 1920, 1440, 1024 and 390 wide |
 
-All of these ran on the final code (`f0edf48`), except the speed runs, which were done just before two small layout changes to the headline and heading movement.
+The layout check and the speed runs are from the first review version (`f0edf48` and just before it). The repository, feature and entrance tests were run again after the entrance was smoothed.
 
 **Features covered:** sign-up with a ZIP and without a postal code, consent required, changing a pin with the edit code, asking for a new code, no email or ZIP in public data, pins rounded to the half-degree grid, counters, filters, search, drag, zoom, language switching, no map library, no 3D support, giveaway entry, shop products.
 
@@ -59,7 +59,15 @@ Lighthouse on the local copy, with 3D turned off because the test machine has no
 | Extra download | 47 KB | 0 |
 | Layout movement | same | same |
 
-With a slowed network and processor, the entrance shortened itself and the page was clear 4.4 seconds after opening.
+### Entrance smoothness
+
+Longest freeze while something was moving, on a test machine without a graphics card:
+
+| | First version | Now |
+| --- | --- | --- |
+| Normal speed | 0.25 s, during the forging | under 0.07 s |
+
+The globe's start still takes about a quarter of a second, but now happens while the picture stands still. Smoothness on real devices has to be judged by eye.
 
 ## Screens
 

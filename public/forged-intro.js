@@ -2,7 +2,8 @@
  *
  * - Draws the original logo (forged-logo.webp) as hot metal that cools to cream, then burns it away over the live homepage.
  * - Self-contained: one fixed overlay, Canvas 2D only, no sound, no libraries, no requests besides the logo.
- * - It never touches the globe. The last sparks may ask window.LCPins() where the real pins are on screen (read-only).
+ * - It never changes the globe, only when it starts: LC_INTRO.startMap() is called in the still moment between forging and burning,
+ *   because starting the globe freezes the page briefly. The last sparks may ask window.LCPins() where the real pins are (read-only).
  * - Fails open: any problem here just calls end(), and the gate's own timer removes everything even if this file breaks.
  * Settings (on/off, tagline, timings) live in LC_INTRO in index.html.
  */
@@ -12,10 +13,12 @@
   if (!cfg || !cfg.playing || !root.classList.contains('lc-forging')) return;
 
   var phone = cfg.phone, W = phone ? 600 : 900, H = Math.round(W * 498 / 900), S = W / 600;   // logo canvas; artwork units are 600 wide
-  var SPEED = phone ? 1.8 : 1, END = 7000, DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2);
+  // Times are in ms on the entrance's own clock. Forging runs to HOLD, everything stands still while the globe starts, then it burns until END.
+  var FORGE = phone ? 1.8 : 1, BURN = phone ? 1.35 : 1, HOLD = 4000, END = 7600, LIFE = 1.8;
+  var REST = phone ? 350 : 500, REST_MAX = phone ? 1300 : 1800, DPR = 1;
   var SPARKS = phone ? 110 : 245, DUST = phone ? 700 : 2600;
-  var box, cover, wrap, logo, fx, tag, skip, g, f, raf = 0, start = 0, done = false, ready = false, seed = 7, vw = 0, vh = 0, timers = [];
-  var px, arrive, burn, frame, buf, dust = [], sparks = [], pins = [], pinsAt = -1e9, rect;
+  var box, cover, wrap, logo, fx, tag, skip, g, f, raf = 0, last = 0, t = 0, held = 0, calm = 0, busy = 0, still = 0, done = false, ready = false, seed = 7, vw = 0, vh = 0, timers = [];
+  var px, arrive, burn, frame, buf, dust = [], sparks = [], pins = null, rect;
 
   function rand() { return (seed = seed * 16807 % 2147483647) / 2147483647; }
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -70,6 +73,8 @@
   function size() {
     if (done || !box) return;
     vw = window.innerWidth; vh = window.innerHeight;
+    // sharp on dense screens, but never more than about 4 million dots, which slows large monitors down
+    DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2, Math.max(1, Math.sqrt(4e6 / (vw * vh)))); pins = null;
     fx.width = Math.round(vw * DPR); fx.height = Math.round(vh * DPR);
     rect = logo.getBoundingClientRect();     // measured here only, never inside the drawing loop
   }
@@ -90,8 +95,8 @@
         if (!(k & 255) && performance.now() > stop) { timers.push(setTimeout(slice, 0)); return; }
         i = px[k]; alpha[k] = src[i * 4 + 3];
         var x = i % W / S, y = Math.floor(i / W) / S;
-        burn[k] = 4750 + (510 - x) * 1.97 + y * 1.18 + 35 * Math.sin(y * .12 + x * .06) + 18 * Math.cos(x * .25) + rand() * 72;
-        if (rand() < keep) dust.push([x, y, burn[k], rand() * 170 - 45, 50 + rand() * 230, rand() * 2 + .55, rand()]);
+        burn[k] = 4330 + (510 - x) * 2.45 + y * 1.45 + 35 * Math.sin(y * .12 + x * .06) + 18 * Math.cos(x * .25) + rand() * 72;
+        if (rand() < keep) dust.push([x, y, burn[k], rand() * 112 - 30, 34 + rand() * 150, rand() * 2 + .55, rand()]);
         if (y > 270) { arrive[k] = 2620 + x * .65 + y * .35; continue; }     // the LIVE CARNIVORE™ lettering, left to right
         var best = Infinity;
         for (var p = 0; p < 2; p++) for (var j = 1; j < PATHS[p].length; j++) {
@@ -103,13 +108,16 @@
       }
       for (i = 0; i < SPARKS; i++) {
         var birth = i < SPARKS * .8 ? 280 + rand() * 2200 : 2480 + rand() * 75;
-        sparks.push({ b: birth, p: edge(birth), vx: (rand() - .45) * 150, vy: -35 - rand() * 180, life: .22 + rand() * .98, r: .35 + rand() * 1.25 });
+        sparks.push({ b: birth, p: edge(birth), vx: (rand() - .45) * 105, vy: -26 - rand() * 125, life: .3 + rand() * 1.25, r: .35 + rand() * 1.25 });
       }
       px.alpha = alpha; next();
     })();
   }
 
   function metal(t) {
+    // nothing left to change: fully cooled and not yet burning, or burnt away
+    var now = t > 3750 && t < 4020 ? 1 : t > 6700 ? 2 : 0;
+    if (now && now === still) return; still = now;
     var a = px.alpha;
     for (var n = 0; n < px.length; n++) {
       var k = px[n] * 4, age = t - arrive[n];
@@ -130,8 +138,8 @@
   }
 
   // Where the last sparks drift: real pins if the globe can say, otherwise the visible globe itself, otherwise nowhere in particular.
-  function aim(t) {
-    if (t - pinsAt < 400) return; pinsAt = t;
+  // Asked once, as the burning starts: the globe is standing still then.
+  function aim() {
     var p = []; try { p = window.LCPins ? LCPins() : []; } catch (e) {}
     p = p.filter(function (q) { return q[0] > 0 && q[0] < vw && q[1] > 0 && q[1] < vh; });
     if (!p.length) {
@@ -144,20 +152,20 @@
   function draw(t) {
     var s = rect.width / 600;
     metal(t);
-    tag.style.opacity = smooth((t - 3240) / 720) * (1 - smooth((t - 4750) / 520));
-    cover.style.opacity = 1 - smooth((t - 5240) / 1100);
-    if (t > 5000) aim(t);
+    tag.style.opacity = smooth((t - 3240) / 720) * (1 - smooth((t - 4080) / 620));
+    cover.style.opacity = 1 - smooth((t - 4900) / 1400);
+    if (t > HOLD && !pins) aim();
     f.setTransform(DPR, 0, 0, DPR, 0, 0); f.globalAlpha = 1; f.clearRect(0, 0, vw, vh);
     f.setTransform(DPR * s, 0, 0, DPR * s, DPR * rect.left, DPR * rect.top); f.globalCompositeOperation = 'lighter';
     var n, u, x, y;
-    if (t > 4650) for (n = 0; n < dust.length; n++) {
-      var d = dust[n]; u = (t - d[2]) / 1000; if (u < 0 || u > 1.32) continue;
-      x = d[0] + d[3] * u + Math.sin(u * 6 + d[3]) * u * 26; y = d[1] - d[4] * u + 45 * u * u;
+    if (t > HOLD) for (n = 0; n < dust.length; n++) {
+      var d = dust[n]; u = (t - d[2]) / 1000; if (u < 0 || u > LIFE) continue;
+      x = d[0] + d[3] * u + Math.sin(u * 3.6 + d[3]) * u * 18; y = d[1] - d[4] * u + 20 * u * u;
       if (d[6] > .965 && pins.length) {
-        var q = pins[n % pins.length], from = Math.max(d[2], 5300), w = smooth((t - from) / (6770 - from));
+        var q = pins[n % pins.length], from = Math.max(d[2], 5100), w = smooth((t - from) / (END - 250 - from));
         x += w * ((q[0] - rect.left) / s - x); y += w * ((q[1] - rect.top) / s - y);
       }
-      f.globalAlpha = clamp(1 - u / 1.32) * clamp((END - t) / 350);
+      f.globalAlpha = clamp(1 - u / LIFE) * clamp((END - t) / 500);
       f.fillStyle = d[6] < .28 ? '#eedac2' : d[6] < .8 ? '#ee5612' : '#ffbb48'; f.fillRect(x, y, d[5], d[5] * .75);
       if (d[6] > .85) glow(EMBER, x, y, 5 * d[5]);
     }
@@ -165,19 +173,29 @@
       var e = edge(Math.max(280, t)); f.globalAlpha = smooth(t / 270) * smooth((2850 - t) / 360);
       glow(HALO, e[0], e[1], 126); glow(HOT, e[0], e[1], 34); glow(CORE, e[0], e[1], 9);
     }
-    if (t < 3800) for (n = 0; n < sparks.length; n++) {
+    if (t < HOLD) for (n = 0; n < sparks.length; n++) {
       var a = sparks[n]; u = (t - a.b) / 1000; if (u < 0 || u > a.life) continue;
-      x = a.p[0] + a.vx * u; y = a.p[1] + a.vy * u + 50 * u * u; f.globalAlpha = Math.pow(1 - u / a.life, 1.4);
+      x = a.p[0] + a.vx * u; y = a.p[1] + a.vy * u + 34 * u * u; f.globalAlpha = Math.pow(1 - u / a.life, 1.4);
       glow(EMBER, x, y, 6 * a.r); f.strokeStyle = '#ffb458'; f.lineWidth = a.r;
-      f.beginPath(); f.moveTo(x, y); f.lineTo(x - a.vx * .018, y - (a.vy + 100 * u) * .018); f.stroke();
+      f.beginPath(); f.moveTo(x, y); f.lineTo(x - a.vx * .026, y - (a.vy + 68 * u) * .026); f.stroke();
     }
     f.globalCompositeOperation = 'source-over';
-    if (t > 5900) skip.style.opacity = 1 - smooth((t - 5900) / 400);
+    if (t > 6500) skip.style.opacity = 1 - smooth((t - 6500) / 400);
   }
+  // The globe is on screen, or can't be shown at all.
+  function globeReady() { var m = document.getElementById('globe'); return !m || /ready|no-map/.test(m.className); }
   function tick(now) {
     if (done) return;
-    if (!start) start = now;
-    var t = (now - start) * SPEED;
+    // If the browser is busy for a moment the entrance waits with it, instead of skipping ahead.
+    var gap = last ? now - last : 0, step = Math.min(gap, 50); last = now;
+    if (gap > 40) busy = now;
+    if (t < HOLD) t = Math.min(HOLD, t + step * FORGE);
+    else {
+      // Burning starts once the globe is up and the browser has been smooth for a moment, or after REST_MAX whatever happens.
+      if (!held) { held = now; if (cfg.startMap) timers.push(setTimeout(cfg.startMap, 0)); }
+      else if (!calm && (now - held > REST_MAX || (now - held > REST && now - busy > 220 && globeReady()))) calm = now;
+      if (calm) t += step * BURN;
+    }
     if (t >= END) return end();
     try { draw(t); } catch (e) { return end(); }
     raf = requestAnimationFrame(tick);
@@ -202,11 +220,11 @@
     cancelAnimationFrame(raf); timers.forEach(clearTimeout);
     ON.forEach(function (l) { l[0].removeEventListener(l[1], l[2], l[3]); });
     if (mq.removeEventListener) mq.removeEventListener('change', motion);
-    root.classList.remove('lc-forging'); cfg.playing = false; clearTimeout(cfg.timer);
-    var b = box; box = null; px = arrive = burn = frame = buf = null; dust = sparks = pins = []; skip = null;
-    if (!b) return;
-    if (!fade) { b.remove(); return; }
-    b.removeEventListener('click', tap); b.className = 'leaving'; setTimeout(function () { b.remove(); }, 260);
+    var b = box; box = null; px = arrive = burn = frame = buf = null; dust = sparks = []; pins = null; skip = null;
+    root.classList.remove('lc-forging'); clearTimeout(cfg.timer);
+    // cfg.stop() starts the globe if it hasn't started, so it comes after the fade
+    if (!b || !fade) { if (b) b.remove(); cfg.stop(); return; }
+    b.removeEventListener('click', tap); b.className = 'leaving'; setTimeout(function () { b.remove(); cfg.stop(); }, 260);
   }
   cfg.end = end;     // the gate's own timer calls this
 
