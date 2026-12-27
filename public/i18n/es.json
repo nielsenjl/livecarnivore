@@ -273,5 +273,6 @@
  "{n} days to go": "Faltan {n} días",
  "{n} more people on the map unlocks a giveaway worth $100 to $150.": "Faltan {n} personas en el mapa para desbloquear un sorteo de 100 a 150 dólares.",
  "{n} people here": "{n} personas aquí",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Todos los derechos reservados. Sin relación con ninguna de las personas o sitios que aparecen."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Todos los derechos reservados. Sin relación con ninguna de las personas o sitios que aparecen.",
+ "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>Novedad de privacidad.</b> A partir del 10 de enero de 2027, cada marcador se borra automáticamente 24 meses después de la inscripción o de la última actualización. <a href=\"/privacy/#keep\">Leer los detalles</a>"
 }
