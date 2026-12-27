@@ -132,7 +132,7 @@ test('giveaway pages: free, no social requirement, run independently, rules link
 });
 
 // ---------- the prize (V2.3) ----------
-const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const text = (h) => (h.includes('<main') ? h.slice(h.indexOf('<main'), h.lastIndexOf('</main>')) : h).split('<').map((x) => x.slice(x.indexOf('>') + 1)).join(' ').replace(/\s+/g, ' ');
 const LANGS = ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'sv', 'zh-Hans'];
 
 test('the prize has the same name on the API, giveaway page, Official Rules, homepage and in all 12 languages', () => {
