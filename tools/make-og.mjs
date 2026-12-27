@@ -1,6 +1,7 @@
-// Builds public/og.png (the link preview image) in the site's own colours and fonts.
+// Builds the link preview images in the site's own colours and fonts: public/og.png, and public/og-giveaway.png (words only, no product picture).
 // Run from a folder with: npm i d3-geo world-atlas topojson-client playwright
-//   node <repo>/tools/make-og.mjs
+//   node <repo>/tools/make-og.mjs            both
+//   node <repo>/tools/make-og.mjs giveaway   only the giveaway one
 // One pin only, in Utah (pin #1, the founder's), as on the first version. Never draw made-up members.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -47,9 +48,20 @@ a{position:absolute;left:64px;top:520px;padding:14px 26px;border-radius:7px;back
 <div class="b">${logo}LIVE CARNIVORE™</div><h1>Put your pin<em>on the map.</em></h1>
 <p>A free worldwide carnivore<br>community, open all year.</p><a>livecarnivore.org</a>`;
 
+// The giveaway: keep the prize and the conditions the same as GIVEAWAY.prize and the Official Rules.
+const giveaway = html.slice(0, html.indexOf("<h1>")) + `<style>h1{font-variant-numeric:lining-nums;top:134px;font-size:92px;line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+svg.g{opacity:.5}p.w{font-variant-numeric:lining-nums;top:352px;font:700 42px/1.15 P;color:#F5F1E8}p.d{top:420px;font-size:26px}.f{position:absolute;left:64px;top:528px;display:flex;gap:12px}
+.f span{padding:11px 18px;border:1.5px solid #A8663F;border-radius:7px;background:#1A1310;font-weight:700;font-size:19px;letter-spacing:.07em;text-transform:uppercase}</style>
+<h1>500 carnivores.<em style="font-style:normal">One winner.</em></h1><p class="w">Win a ThermoWorks RFX Starter Kit!</p>
+<p class="d">Drawing if 500 people are on the map when entries close.<br>Open to residents of the 50 United States, 18 and older.</p>
+<div class="f"><span>Free to enter</span><span>No purchase necessary</span><span>Free U.S. shipping</span></div>`;
+
 const b = await chromium.launch();
 const page = await b.newPage({ viewport: { width: 1200, height: 630 } });
-await page.setContent(html);
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: fileURLToPath(new URL("og.png", pub)) });
+for (const [name, body] of [["og.png", html], ["og-giveaway.png", giveaway]]) {
+  if (process.argv[2] === "giveaway" && name === "og.png") continue;
+  await page.setContent(body);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: fileURLToPath(new URL(name, pub)) });
+}
 await b.close();

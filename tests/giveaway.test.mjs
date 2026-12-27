@@ -130,3 +130,60 @@ test('giveaway pages: free, no social requirement, run independently, rules link
   assert.match(page, /href="\/giveaway\/rules\/"/);
   assert.match(read('public/privacy/index.html'), /Giveaway entries are deleted automatically 90 days/);
 });
+
+// ---------- the prize (V2.3) ----------
+const text = (h) => (h.includes('<main') ? h.slice(h.indexOf('<main'), h.lastIndexOf('</main>')) : h).split('<').map((x) => x.slice(x.indexOf('>') + 1)).join(' ').replace(/\s+/g, ' ');
+const LANGS = ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'sv', 'zh-Hans'];
+
+test('the prize has the same name on the API, giveaway page, Official Rules, homepage and in all 12 languages', () => {
+  assert.equal(GIVEAWAY.prize, 'ThermoWorks RFX Starter Kit');
+  for (const p of ['public/giveaway/index.html', 'public/giveaway/rules/index.html', 'public/index.html', 'public/llms.txt'])
+    assert.ok(text(read(p)).includes(GIVEAWAY.prize), p);
+  for (const l of LANGS) {
+    const goal = Object.entries(JSON.parse(read(`public/i18n/${l}.json`))).filter(([k]) => k.includes('RFX'));
+    assert.equal(goal.length, 3, l);
+    for (const [k, v] of goal) assert.ok(v.includes(GIVEAWAY.prize), `${l}: ${k}`);
+  }
+});
+
+test('no placeholder prize, old value or internal purchase cost anywhere', () => {
+  const files = ['public/giveaway/index.html', 'public/giveaway/rules/index.html', 'public/index.html', 'public/llms.txt', 'src/api/giveaway.js', ...LANGS.map((l) => `public/i18n/${l}.json`)];
+  for (const p of files) {
+    const s = read(p);
+    assert.doesNotMatch(s, /\$1[0-5]\d\b|100 (a|à|bis|tot|do|till|to|至) 150|100[〜~]150/, p);
+    assert.doesNotMatch(s, /Prize announced soon|prize that we will name/, p);
+  }
+});
+
+test('value, shipping and eligibility read the same on the giveaway page and in the Official Rules', () => {
+  const page = text(read('public/giveaway/index.html')), rules = text(read('public/giveaway/rules/index.html'));
+  for (const s of [page, rules]) {
+    assert.match(s, /Approximate retail value:? \$179/i);
+    assert.match(s, /50 United States/);
+    assert.match(s, /18 (and|or) older/);
+    assert.match(s, /January 31, 2027/);
+    assert.match(s, /ThermoWorks/);
+  }
+  assert.match(page, /Free U\.S\. shipping/i);
+  assert.match(rules, /ship the prize to the winner at no charge/);
+  assert.match(rules, /not?\b[^.]*sponsored, endorsed or administered by[^.]*X Corp[\s\S]*ThermoWorks \(the maker of the prize\)/);
+  assert.match(page, /ThermoWorks doesn't sponsor, endorse or administer it/);
+  assert.doesNotMatch(page + rules, /\b(one|two|four|six|[1246])[- ]probes?\b/i); // probe count isn't confirmed
+});
+
+test('reaching 500 early never reads as the prize being awarded', () => {
+  const page = read('public/giveaway/index.html'), en = JSON.parse(read('public/i18n/en.json'));
+  assert.doesNotMatch(page + JSON.stringify(en), /The giveaway is on|unlocks a giveaway/);
+  for (const k of Object.keys(en).filter((x) => x.includes('RFX'))) assert.match(k, /when entries close/);
+  assert.match(page, /We reached '\+T\+'! The drawing happens if at least/);
+  assert.match(text(page), /Joining the map doesn't enter you in the giveaway/);
+});
+
+test('sharing previews name the prize and use an image that exists', () => {
+  const page = read('public/giveaway/index.html');
+  assert.match(page, /<title>[^<]*ThermoWorks RFX Starter Kit/);
+  assert.match(page, /og:title" content="[^"]*ThermoWorks RFX Starter Kit/);
+  assert.match(page, /og:image" content="https:\/\/livecarnivore\.org\/og-giveaway\.png"/);
+  const png = readFileSync(new URL('../public/og-giveaway.png', import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+});

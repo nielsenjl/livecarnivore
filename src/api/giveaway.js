@@ -27,7 +27,7 @@ export const GIVEAWAY = {
   // Entries open now (Jason, 2026-12-18) until 11:59 PM Mountain Time (Utah), January 31, 2027. Stored in UTC.
   starts: "2026-12-18T07:00:00Z",
   ends: "2027-02-01T06:59:59Z",
-  prize: "",     // e.g. "ThermoWorks Thermapen ONE". Empty = "Prize announced soon".
+  prize: "ThermoWorks RFX Starter Kit", // named by Jason, 2026-12-27. Also in the giveaway page, Official Rules, homepage box, i18n and og-giveaway.png.
   // The giveaway only happens if the map has at least this many people when entries close (Jason, 2026-12-18).
   goal: 500,
   // true = the page shows the steps and form (Jason opened it, 2026-12-18); false = "How to enter: coming soon"
