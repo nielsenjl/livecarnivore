@@ -1,6 +1,6 @@
 // Sponsors for World Carnivore Month, stored in Cloudflare D1 (binding name: DB), table cm_sponsors.
 //
-// GET /api/sponsors -> {sponsors:[{id,business,website,tier,blurb,logo}]}  (approved sponsors only)
+// GET /api/sponsors -> {sponsors:[{id,business,website,tier,blurb,logo,social:[urls]}]}  (approved sponsors only)
 //
 // Sponsors contact you by email. Once Jason approves one, add them in the Cloudflare dashboard:
 // D1 > your database > Console
@@ -14,7 +14,10 @@
 //   Change level:      UPDATE cm_sponsors SET tier='featured' WHERE id=1;
 //   Take one down:     UPDATE cm_sponsors SET status='ended' WHERE id=1;
 //   Order within a level (lower shows first): UPDATE cm_sponsors SET sort=1 WHERE id=1;
-//   (Visit /api/sponsors once first so the table gets created.)
+//   Social links (full https addresses with a space between; check each account is real first):
+//     UPDATE cm_sponsors SET social='https://www.facebook.com/Example https://www.instagram.com/example/' WHERE id=1;
+//     Shown for Facebook, Instagram, TikTok, YouTube and X. Anything else is ignored.
+//   (Visit /api/sponsors once first so the table and its columns get created.)
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -36,6 +39,9 @@ const url = (v) => {
   }
 };
 
+const SOCIAL_HOST = /^https:\/\/(www\.)?(facebook|instagram|tiktok|youtube|x)\.com\/[^\s"'<>]+$/i;
+const socialLinks = (v) => String(v || "").split(/\s+/).filter((u) => SOCIAL_HOST.test(u));
+
 async function schema(db) {
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS cm_sponsors (
@@ -44,6 +50,7 @@ async function schema(db) {
       created TEXT, updated TEXT)`),
     db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)"),
   ]);
+  try { await db.prepare("ALTER TABLE cm_sponsors ADD COLUMN social TEXT").run(); } catch (e) {} // already there
 }
 
 async function ipHash(request) {
@@ -59,10 +66,10 @@ export async function onRequest({ request, env }) {
 
   if (request.method === "GET") {
     const { results } = await db.prepare(
-      `SELECT id,business,website,tier,blurb,logo FROM cm_sponsors WHERE status='approved'
+      `SELECT id,business,website,tier,blurb,logo,social FROM cm_sponsors WHERE status='approved'
        ORDER BY CASE tier WHEN 'featured' THEN 0 WHEN 'partner' THEN 1 WHEN 'sponsor' THEN 2 ELSE 3 END, sort, id`
     ).all();
-    return json({ sponsors: results });
+    return json({ sponsors: results.map((s) => ({ ...s, social: socialLinks(s.social) })) });
   }
 
   return json({ error: "method not allowed" }, 405);
