@@ -70,3 +70,17 @@ Done in the Claude app's browser on Jason's computer and by reading the public p
 1. Cloudflare > Workers & Pages > `livecarnivore` > Deployments > three dots beside version `592bdc78` > Rollback.
 2. On GitHub, open pull request 64, press Revert, and merge the new pull request.
 3. Do not restore the database. That would erase sign-ups made since the release.
+
+## Second release: the entrance is on
+
+December 27, 2026, 1:23 AM Mountain Time (08:23:19 UTC). Authorized by Jason through pull request 65.
+
+| | |
+|---|---|
+| Previous commit | `dcd8b067f1ca489938edc3a39d2094cad6bd6da7` |
+| New commit | `dd3af0dcb4da2ead8092d0ab50e22480d300b7d0` ([pull request 65](https://github.com/nielsenjl/livecarnivore/pull/65)) |
+| New Cloudflare version | `09ce05cf-08b5-4d36-8619-cfda18e5024b` |
+| **Rollback target, entrance off** | `5cd38d91-6d94-4b2c-9545-60033c28b9d9`, then revert pull request 65 |
+| Members before / after | 114 / 114 |
+
+Only `onLiveSite` and its matching test changed. Tests: 82 of 82. On the live site, in a test browser at computer and phone size, the short entrance played on the first visit, ended by itself and did not play again after a reload. "Replay intro" played the full version and Escape skipped it. It stayed off for visitors who ask for reduced motion and on direct links to sign-up. Real phones were not checked.
