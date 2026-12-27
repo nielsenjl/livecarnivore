@@ -83,21 +83,24 @@
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <script>
 /* "Forged in Fire" entrance: settings and gate. The animation itself is /forged-intro.js, downloaded only when it will play.
-   A short version plays once per browser. The full one plays from "Replay intro" in the footer, or with ?intro=1 on the test copy.
-   To turn it on for livecarnivore.org, set onLiveSite to true. To turn it off everywhere, set enabled to false.
-   To show it once more to everyone, change version. */
-window.LC_INTRO={enabled:true,onLiveSite:true,version:'1',
+   A short version plays by itself. The full one plays from "Replay intro" in the footer, or with ?intro=1 on the test copy.
+   To turn it off on livecarnivore.org, set onLiveSite to false. To turn it off everywhere, set enabled to false.
+   playbackMode: "every-visit" = on every fresh visit to the homepage, refreshes included. Nothing is saved in the browser.
+                 "once-per-browser" = saves a note in the browser; change version to show it once more to everyone.
+                 Going back to that mode means changing the Privacy Policy too. */
+window.LC_INTRO={enabled:true,onLiveSite:true,playbackMode:"every-visit",version:'1',
   tagline:'Live Carnivore. Live Bold.\u2122'}; // provisional, trademark filing in progress: this is the only place to change it
 (function(){
   var c=window.LC_INTRO,d=document,root=d.documentElement,KEY='livecarnivore.intro';
   var live=/(^|\.)livecarnivore\.org$/.test(location.hostname);
   c.allowed=c.enabled&&(!live||c.onLiveSite);
+  function keepScroll(v){try{history.scrollRestoration=v;}catch(e){}}
   // full: the whole cinematic version (true) or the short one (false)
   c.play=function(full){
     if(!c.allowed||c.playing||!d.createElement('canvas').getContext('2d'))return;
     c.full=full;c.phone=innerWidth<650||innerHeight<450;c.began=false;c.playing=true;
     // The globe waits while this plays (see startMap). Whatever goes wrong, this puts the page back and lets the globe start.
-    c.stop=function(){clearTimeout(c.timer);clearTimeout(c.late);c.playing=false;root.classList.remove('lc-forging');if(c.over)c.over();};
+    c.stop=function(){clearTimeout(c.timer);clearTimeout(c.late);c.playing=false;root.classList.remove('lc-forging');keepScroll('auto');if(c.over)c.over();};
     function clear(){if(c.end)c.end();var b=d.getElementById('lc-forge');if(b)b.remove();if(c.playing)c.stop();}
     // Independent safety nets, set before anything is covered. Slow connection: if it can't start soon, the page opens without it.
     c.timer=setTimeout(clear,full?12000:6000);
@@ -111,17 +114,33 @@ window.LC_INTRO={enabled:true,onLiveSite:true,version:'1',
   try{
     var q=location.search,force=!live&&/[?&]intro=1\b/.test(q);    // test copy only: ?intro=1 plays the full version,
     if(!c.allowed||(!live&&/[?&]intro=off\b/.test(q)))return;      // ?intro=off skips it
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.hidden||location.hash)return;
-    if(navigator.connection&&navigator.connection.saveData)return;
-    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+    var once=c.playbackMode==='once-per-browser';
+    if(!once)try{localStorage.removeItem(KEY);}catch(e){}          // the note earlier versions saved
+    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],type=nav?nav.type:'navigate';
     if(!force){
-      if(localStorage.getItem(KEY)===c.version)return;             // once per browser
-      if(nav&&nav.type==='back_forward')return;
-      if(d.referrer&&new URL(d.referrer).origin===location.origin)return; // came from another page here
+      if(type==='back_forward')return;
+      // Came from another page here. A refresh keeps the old referrer, so it doesn't count.
+      if(type!=='reload'&&d.referrer&&new URL(d.referrer).origin===location.origin)return;
     }
-    localStorage.setItem(KEY,c.version);                           // storage blocked: this throws, and the page simply opens
-    c.play(force);
-  }catch(e){c.playing=false;root.classList.remove('lc-forging');}
+    var start=function(){
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)return;   // links to a section or the sign-up form
+      if(navigator.connection&&navigator.connection.saveData)return;
+      if(once){
+        if(!force&&localStorage.getItem(KEY)===c.version)return;
+        localStorage.setItem(KEY,c.version);                       // storage blocked: this throws, and the page simply opens
+      }
+      // A refresh opens at the top, where the globe is. Otherwise the browser's jump back down the page would count as a skip.
+      if(type==='reload')keepScroll('manual');
+      c.play(force);
+      if(!c.playing)keepScroll('auto');
+    };
+    if(!d.hidden)start();
+    else d.addEventListener('visibilitychange',function seen(){    // opened in a background tab: plays when the visitor first looks at it
+      if(d.hidden)return;
+      d.removeEventListener('visibilitychange',seen);
+      try{start();}catch(e){}
+    });
+  }catch(e){c.playing=false;root.classList.remove('lc-forging');keepScroll('auto');}
 })();
 </script>
 <style>

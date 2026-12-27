@@ -19,8 +19,9 @@ Positioning (Jason, 2026-12-27): speak first to people who already live carnivor
   - Staging config: `TURNSTILE_SECRET` = Cloudflare's always-pass test secret, `TURNSTILE_HOSTNAMES` = "any" (test keys report example.com).
 - `public/index.html` is the whole page (markup, styles and script in one file). The page picks the Turnstile site key by hostname.
 - `public/theme.css` = the one place for colours, fonts and shared styles on every page. Change a colour there, not in a page. Fonts are served from `public/fonts/` (no Google Fonts).
-- Opening animation: `public/forged-intro.js`. Switches are in `window.LC_INTRO` at the top of `public/index.html`: `enabled`, `onLiveSite` (true since 2026-12-27; false = off on livecarnivore.org), `version` (change it to show the entrance once more to everyone) and `tagline`.
-  A short version plays once per browser (localStorage `livecarnivore.intro`). "Replay intro" in the footer plays the full one.
+- Opening animation: `public/forged-intro.js`. Switches are in `window.LC_INTRO` at the top of `public/index.html`: `enabled`, `onLiveSite` (true since 2026-12-27; false = off on livecarnivore.org), `playbackMode` and `tagline`.
+  `playbackMode:"every-visit"` (Jason, 2026-12-27): a short version plays on every fresh homepage visit, refreshes included, and nothing is saved in the browser.
+  Not on links from our other pages, back/forward, links to a section or `#join`, reduced motion or data saver. "Replay intro" in the footer plays the full one.
   On the staging site `?intro=1` plays the full one and `?intro=off` skips it. Details: `docs/forged-in-fire/`. Promotional videos: `tools/promo-video/`.
 - `src/api/carnivore.js` = sign-ups, `src/api/sponsors.js` = sponsor list, routed from `src/worker.js`.
   Tables are created on first request. Production's `TURNSTILE_SECRET` is a Worker secret set in the dashboard (never in the repo).
