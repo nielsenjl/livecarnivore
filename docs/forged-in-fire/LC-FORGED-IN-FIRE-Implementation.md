@@ -95,3 +95,7 @@ The full list: `git diff --stat 2e41770 claude/forged-in-fire`
 ## V2.1 (December 27, 2026)
 
 The homepage now leads with the year-round community, and World Carnivore Month has its own section. Changes, tests and open points are in `LC-FORGED-IN-FIRE-V2.1-Build-and-Tests.md`. Where this document describes the older headline, page order or sign-up form, the V2.1 report applies.
+
+## V2.2 (December 27, 2026)
+
+Short entrance once per browser, footer replay, 24-month retention, new search title and January states. See `LC-FORGED-IN-FIRE-V2.2-Build-and-Tests.md`. Where this document describes entrance timings or `sessionStorage`, the V2.2 report applies.
