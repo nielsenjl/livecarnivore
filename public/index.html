@@ -100,15 +100,15 @@ window.LC_INTRO={enabled:true,onLiveSite:true,playbackMode:"every-visit",version
     if(!c.allowed||c.playing||!d.createElement('canvas').getContext('2d'))return;
     c.full=full;c.phone=innerWidth<650||innerHeight<450;c.began=false;c.playing=true;
     // The globe waits while this plays (see startMap). Whatever goes wrong, this puts the page back and lets the globe start.
-    c.stop=function(){clearTimeout(c.timer);clearTimeout(c.late);c.playing=false;root.classList.remove('lc-forging');keepScroll('auto');if(c.over)c.over();};
+    c.stop=function(){clearTimeout(c.timer);clearTimeout(c.late);c.playing=c.top=false;root.classList.remove('lc-forging');keepScroll('auto');if(c.over)c.over();};
     function clear(){if(c.end)c.end();var b=d.getElementById('lc-forge');if(b)b.remove();if(c.playing)c.stop();}
     // Independent safety nets, set before anything is covered. Slow connection: if it can't start soon, the page opens without it.
-    c.timer=setTimeout(clear,full?12000:6000);
+    c.timer=setTimeout(clear,full?12000:8000);
     c.late=setTimeout(function(){if(!c.began)clear();},full?4000:1500);
     root.classList.add('lc-forging');
     c.logo=new Image();c.logo.src='/forged-logo.webp';
     // Raise ?v= whenever forged-intro.js changes, so nobody gets an old copy with a new page.
-    var s=d.createElement('script');s.src='/forged-intro.js?v=4';s.async=true;
+    var s=d.createElement('script');s.src='/forged-intro.js?v=5';s.async=true;
     s.onerror=c.stop;d.head.appendChild(s);
   };
   try{
@@ -130,7 +130,8 @@ window.LC_INTRO={enabled:true,onLiveSite:true,playbackMode:"every-visit",version
         localStorage.setItem(KEY,c.version);                       // storage blocked: this throws, and the page simply opens
       }
       // A refresh opens at the top, where the globe is. Otherwise the browser's jump back down the page would count as a skip.
-      if(type==='reload')keepScroll('manual');
+      c.top=type==='reload';
+      if(c.top)keepScroll('manual');
       c.play(force);
       if(!c.playing)keepScroll('auto');
     };
