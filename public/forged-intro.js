@@ -5,7 +5,7 @@
  * - It never changes the globe, only when it starts: LC_INTRO.startMap() is called in the still moment between forging and burning,
  *   because starting the globe freezes the page briefly. The last sparks may ask window.LCPins() where the real pins are (read-only).
  * - Fails open: any problem here just calls end(), and the gate's own timer removes everything even if this file breaks.
- * Settings (on/off, tagline, version) live in LC_INTRO in index.html. The short version plays by itself; the full one plays on request.
+ * Settings (on/off, tagline, version) live in LC_INTRO in index.html. When it plays: LC_INTRO.playbackMode. The short version plays by itself; the full one plays on request.
  */
 (function () {
   'use strict';
