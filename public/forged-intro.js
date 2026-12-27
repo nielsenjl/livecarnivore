@@ -2,7 +2,8 @@
  *
  * - Draws the original logo (forged-logo.webp) as hot metal that cools to cream, then burns it away over the live homepage.
  * - Self-contained: one fixed overlay, Canvas 2D only, no sound, no libraries, no requests besides the logo.
- * - It never changes the globe, only when it starts: LC_INTRO.startMap() is called in the still moment between forging and burning,
+ * - It never changes the globe, only when it starts. Short version: behind the dark curtain, before the first spark (see warm).
+ *   Full version: LC_INTRO.startMap() is called in the still moment between forging and burning,
  *   because starting the globe freezes the page briefly. The last sparks may ask window.LCPins() where the real pins are (read-only).
  * - Fails open: any problem here just calls end(), and the gate's own timer removes everything even if this file breaks.
  * Settings (on/off, tagline, version) live in LC_INTRO in index.html. When it plays: LC_INTRO.playbackMode. The short version plays by itself; the full one plays on request.
@@ -21,10 +22,10 @@
     path: [0, 1], letters: [2620, 1], cool: 1, light: [270, 2850, 360], tagIn: [3240, 720], still: [3750, 4020], HOLD: 4000, REST: phone ? 350 : 500, REST_MAX: phone ? 1300 : 1800,
     tagOut: [4080, 620], burn: [4330, 1, 150], cover: [4900, 1400], pull: 5100, gone: 6700, skipOut: 6500, LIFE: 1.8, END: 7600
   } : phone ? {
-    path: [-72, .31], letters: [330, .6], cool: .47, light: [90, 880, 240], tagIn: [520, 220], still: [899, 901], HOLD: 900, REST: 180, REST_MAX: 320,
+    path: [-72, .31], letters: [330, .6], cool: .47, light: [90, 880, 240], tagIn: [520, 220], still: [899, 901], HOLD: 900, REST: 90, REST_MAX: 240, WARM: 600,
     tagOut: [930, 240], burn: [960, .27, 100], cover: [1070, 500], pull: 1220, gone: 1650, skipOut: 1350, LIFE: .9, END: 1980
   } : {
-    path: [-89, .45], letters: [520, .9], cool: .65, light: [140, 1240, 280], tagIn: [800, 320], still: [1399, 1401], HOLD: 1400, REST: 260, REST_MAX: 460,
+    path: [-89, .45], letters: [520, .9], cool: .65, light: [140, 1240, 280], tagIn: [800, 320], still: [1399, 1401], HOLD: 1400, REST: 120, REST_MAX: 300, WARM: 700,
     tagOut: [1440, 300], burn: [1480, .4, 130], cover: [1650, 720], pull: 1880, gone: 2400, skipOut: 2100, LIFE: 1.2, END: 2900
   };
   var HOLD = P.HOLD, END = P.END, LIFE = P.LIFE, FLASH = P.burn[2], DPR = 1;
@@ -127,6 +128,18 @@
     })();
   }
 
+  // Short version: starting the globe freezes the browser for a moment, so it happens behind the dark curtain, before anything moves.
+  // If the globe isn't up within WARM ms (slow connection), it stops drawing until the entrance is over and appears right after it.
+  function warm(from, next) {
+    if (done) return;
+    var now = performance.now(), late = now - from > P.WARM;
+    if (cfg.startMap) cfg.startMap();
+    if (globeReady() || late) {
+      if (!globeReady() && cfg.quietMap) cfg.quietMap(true);
+      requestAnimationFrame(function () { requestAnimationFrame(next); });   // let the globe's own first picture finish
+    } else timers.push(setTimeout(function () { warm(from, next); }, 30));
+  }
+
   function metal(t) {
     // nothing left to change: fully cooled and not yet burning, or burnt away
     var now = t > P.still[0] && t < P.still[1] ? 1 : t > P.gone ? 2 : 0;
@@ -207,7 +220,7 @@
     if (t < HOLD) t = Math.min(HOLD, t + step);
     else {
       // Burning starts once the globe is up and the browser has been smooth for a moment, or after REST_MAX whatever happens.
-      if (!held) { held = now; if (cfg.startMap) timers.push(setTimeout(cfg.startMap, 0)); }
+      if (!held) { held = now; if (full && cfg.startMap) timers.push(setTimeout(cfg.startMap, 0)); }
       else if (!calm && (now - held > P.REST_MAX || (now - held > P.REST && now - busy > (full ? 220 : 60) && (!full || globeReady())))) calm = now;
       if (calm) t += step;
     }
@@ -245,6 +258,7 @@
 
   function begin() {
     if (done) return;
+    var born = performance.now();
     try {
       build();
       root.classList.add('lc-forge-on');
@@ -254,7 +268,7 @@
       var img = cfg.logo;
       var go = function () {
         if (done || ready) return; ready = true;
-        try { prepare(img, function () { if (done) return; cfg.began = true; if (!full) t = 100; raf = requestAnimationFrame(tick); }); } catch (e) { end(true); }
+        try { prepare(img, function () { if (done) return; cfg.began = true; if (full) raf = requestAnimationFrame(tick); else warm(born, function () { if (done) return; t = 100; raf = requestAnimationFrame(tick); }); }); } catch (e) { end(true); }
       };
       if (img.complete) { if (img.naturalWidth) go(); else end(true); }
       else { img.onload = go; img.onerror = quick; }

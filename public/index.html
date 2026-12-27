@@ -108,7 +108,7 @@ window.LC_INTRO={enabled:true,onLiveSite:true,playbackMode:"every-visit",version
     root.classList.add('lc-forging');
     c.logo=new Image();c.logo.src='/forged-logo.webp';
     // Raise ?v= whenever forged-intro.js changes, so nobody gets an old copy with a new page.
-    var s=d.createElement('script');s.src='/forged-intro.js?v=3';s.async=true;
+    var s=d.createElement('script');s.src='/forged-intro.js?v=4';s.async=true;
     s.onerror=c.stop;d.head.appendChild(s);
   };
   try{
@@ -1552,7 +1552,13 @@ function startMap(){
 }
 // Starting the globe freezes the page for a moment. While the entrance plays, it starts during the entrance's still moment instead.
 LC_INTRO.startMap=startMap;
-LC_INTRO.over=function(){startMap();if(resume){var go=resume;resume=null;go();}};
+// On a slow connection the globe holds off drawing until the entrance is over, so it can't interrupt it.
+LC_INTRO.quietMap=function(on){
+  if(!map)return;
+  if(on)map.triggerRepaint=function(){};
+  else if(Object.prototype.hasOwnProperty.call(map,'triggerRepaint')){delete map.triggerRepaint;map.triggerRepaint();}
+};
+LC_INTRO.over=function(){startMap();LC_INTRO.quietMap(false);if(resume){var go=resume;resume=null;go();}};
 if(LC_INTRO.playing&&window.maplibregl){
   try{fetch(MAP_STYLE).catch(function(){});}catch(e){}   // have the map's recipe ready
 }else startMap();
