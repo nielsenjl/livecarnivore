@@ -36,8 +36,8 @@ test('approved search title and description are the same everywhere', () => {
   assert.match(html, /<link rel="canonical" href="https:\/\/livecarnivore\.org\/">/);
 });
 
-test('the entrance stays off on the live site and only the test copy is kept out of search', () => {
-  assert.match(html, /onLiveSite:false/);
+test('the entrance is on for the live site and only the test copy is kept out of search', () => {
+  assert.match(html, /onLiveSite:true/);
   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
   assert.match(headers, /\nhttps:\/\/livecarnivore-staging\.nielsenj\.workers\.dev\/\*\n  X-Robots-Tag: noindex/);
   assert.equal(headers.split('X-Robots-Tag').length, 2);
