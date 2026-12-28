@@ -275,5 +275,15 @@
  "{n} days to go": "{n}일 남음",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "{goal}명까지 {n}명 남았습니다. 응모 마감 시점에 지도에 {goal}명 이상이 있으면 한 분께 ThermoWorks RFX Starter Kit을 드립니다.",
  "{n} people here": "이곳에 {n}명",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. 소개된 사람이나 사이트와는 관련이 없어요."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. 소개된 사람이나 사이트와는 관련이 없어요.",
+ "View my pin on the globe": "지구본에서 내 핀 보기",
+ "Copy code": "코드 복사",
+ "Code copied": "코드를 복사했습니다",
+ "Couldn’t copy. Select the code and copy it.": "복사하지 못했습니다. 코드를 선택해 직접 복사하세요.",
+ "We can’t load the map right now.": "지금은 지도를 불러올 수 없습니다.",
+ "Try again": "다시 시도",
+ "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "사람 확인에 실패했습니다. 다시 시도를 누르거나 contact@livecarnivore.org로 이메일을 보내 주세요.",
+ "You’re on the map, but you haven’t entered the giveaway yet.": "지도에는 등록되었지만 경품 행사에는 아직 응모하지 않았습니다.",
+ "For U.S. residents only. See the Official Rules for who can enter.": "미국 거주자만 해당됩니다. 응모 자격은 공식 규정을 확인하세요.",
+ "Enter the giveaway": "경품 행사 응모하기"
 }

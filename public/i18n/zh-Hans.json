@@ -275,5 +275,15 @@
  "{n} days to go": "还剩 {n} 天",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "距离 {goal} 人还差 {n} 人。报名截止时，如果地图上至少有 {goal} 人，一位幸运得主将获得 ThermoWorks RFX Starter Kit。",
  "{n} people here": "这里有 {n} 人",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. 保留所有权利。与所列人物和网站无关联。"
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. 保留所有权利。与所列人物和网站无关联。",
+ "View my pin on the globe": "在地球仪上查看我的图钉",
+ "Copy code": "复制代码",
+ "Code copied": "代码已复制",
+ "Couldn’t copy. Select the code and copy it.": "无法复制。请选中代码后手动复制。",
+ "We can’t load the map right now.": "暂时无法加载地图。",
+ "Try again": "重试",
+ "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "人机验证未成功。请点击“重试”，或发邮件至 contact@livecarnivore.org。",
+ "You’re on the map, but you haven’t entered the giveaway yet.": "你已出现在地图上，但尚未参加抽奖。",
+ "For U.S. residents only. See the Official Rules for who can enter.": "仅限美国居民。参加资格请见官方规则。",
+ "Enter the giveaway": "参加抽奖"
 }

@@ -275,5 +275,15 @@
  "{n} days to go": "Pozostało dni: {n}",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "Do {goal} brakuje jeszcze: {n}. Jeśli w chwili zamknięcia zgłoszeń na mapie będzie co najmniej {goal} osób, jedna osoba wygra ThermoWorks RFX Starter Kit.",
  "{n} people here": "Osoby tutaj: {n}",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Wszelkie prawa zastrzeżone. Brak powiązań z wymienionymi osobami i stronami."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Wszelkie prawa zastrzeżone. Brak powiązań z wymienionymi osobami i stronami.",
+ "View my pin on the globe": "Zobacz moją pinezkę na globie",
+ "Copy code": "Kopiuj kod",
+ "Code copied": "Skopiowano kod",
+ "Couldn’t copy. Select the code and copy it.": "Nie udało się skopiować. Zaznacz kod i skopiuj go.",
+ "We can’t load the map right now.": "Nie możemy teraz wczytać mapy.",
+ "Try again": "Spróbuj ponownie",
+ "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "Weryfikacja nie zadziałała. Naciśnij Spróbuj ponownie lub napisz na contact@livecarnivore.org.",
+ "You’re on the map, but you haven’t entered the giveaway yet.": "Jesteś na mapie, ale jeszcze nie bierzesz udziału w losowaniu.",
+ "For U.S. residents only. See the Official Rules for who can enter.": "Tylko dla mieszkańców USA. Kto może wziąć udział, opisuje oficjalny regulamin.",
+ "Enter the giveaway": "Weź udział w losowaniu"
 }
