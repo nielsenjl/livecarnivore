@@ -275,5 +275,15 @@
  "{n} days to go": "{n} dagar kvar",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "{n} kvar till {goal}. Om minst {goal} personer finns på kartan när anmälan stänger vinner en person ett ThermoWorks RFX Starter Kit.",
  "{n} people here": "{n} personer här",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alla rättigheter förbehållna. Inte knutet till någon av personerna eller sajterna som listas."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alla rättigheter förbehållna. Inte knutet till någon av personerna eller sajterna som listas.",
+ "View my pin on the globe": "Visa min nål på jordgloben",
+ "Copy code": "Kopiera koden",
+ "Code copied": "Koden kopierad",
+ "Couldn’t copy. Select the code and copy it.": "Det gick inte att kopiera. Markera koden och kopiera den.",
+ "We can’t load the map right now.": "Vi kan inte ladda kartan just nu.",
+ "Try again": "Försök igen",
+ "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "Människokontrollen fungerade inte. Tryck på Försök igen eller mejla contact@livecarnivore.org.",
+ "You’re on the map, but you haven’t entered the giveaway yet.": "Du är med på kartan, men du har inte anmält dig till utlottningen än.",
+ "For U.S. residents only. See the Official Rules for who can enter.": "Endast för bosatta i USA. Se de officiella reglerna för vem som får delta.",
+ "Enter the giveaway": "Delta i utlottningen"
 }

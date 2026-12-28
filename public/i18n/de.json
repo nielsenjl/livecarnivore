@@ -275,5 +275,15 @@
  "{n} days to go": "Noch {n} Tage",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "Noch {n} bis {goal}. Sind bei Teilnahmeschluss mindestens {goal} Menschen auf der Karte, gewinnt eine Person ein ThermoWorks RFX Starter Kit.",
  "{n} people here": "{n} Personen hier",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alle Rechte vorbehalten. Nicht verbunden mit den genannten Personen oder Websites."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alle Rechte vorbehalten. Nicht verbunden mit den genannten Personen oder Websites.",
+ "View my pin on the globe": "Meinen Pin auf dem Globus ansehen",
+ "Copy code": "Code kopieren",
+ "Code copied": "Code kopiert",
+ "Couldn’t copy. Select the code and copy it.": "Kopieren nicht möglich. Markiere den Code und kopiere ihn.",
+ "We can’t load the map right now.": "Die Karte kann gerade nicht geladen werden.",
+ "Try again": "Erneut versuchen",
+ "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "Die Sicherheitsprüfung hat nicht funktioniert. Tippe auf Erneut versuchen oder schreibe an contact@livecarnivore.org.",
+ "You’re on the map, but you haven’t entered the giveaway yet.": "Du bist auf der Karte, nimmst aber noch nicht am Gewinnspiel teil.",
+ "For U.S. residents only. See the Official Rules for who can enter.": "Nur für Einwohner der USA. Wer teilnehmen darf, steht in den offiziellen Teilnahmebedingungen.",
+ "Enter the giveaway": "Am Gewinnspiel teilnehmen"
 }

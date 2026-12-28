@@ -942,7 +942,6 @@ LIVE CARNIVORE™</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile" async defer></script>
 <script>
 (function(){
 "use strict";
@@ -986,7 +985,8 @@ LIVE CARNIVORE™</a>
 })();
 var API='/api/carnivore';
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var DEMO=/[?&]demo=1\b/.test(location.search);
+// Sample data is for the test copy and local work only, never livecarnivore.org.
+var DEMO=/[?&]demo=1\b/.test(location.search)&&!/(^|\.)livecarnivore\.org$/.test(location.hostname);
 var GOALS={strict:'Strict carnivore',lion:'Lion diet',ketovore:'Ketovore',animal:'Animal-based',already:'Already carnivore',curious:'Just curious'};
 var ZIPPO='AD AR AS AT AU BD BE BG BR CA CH CZ DE DK DO ES FI FO FR GB GF GG GL GP GT GU GY HR HU IM IN IS IT JE JP LI LK LT LU MC MD MH MK MP MQ MX MY NL NO NZ PH PK PL PM PR PT RE RU SE SI SJ SK SM TH TR US VA VI YT ZA'.split(' ');
 var CODES='AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
@@ -1036,10 +1036,15 @@ function sample(){
   var N=['Sam','Alex','Jordan','Casey','Riley','Morgan','Taylor','Jamie','Chris','Pat'];
   return S.map(function(s,i){return {id:-1-i,name:'Sample '+N[i%N.length],city:s[0],state:s[1],cc:s[2],country:cname(s[2]),lat:Math.round(s[3]),lng:Math.round(s[4]),goal:Object.keys(GOALS)[i%5],joined:new Date(Date.now()-i*36e5*7).toISOString(),sample:true};});
 }
+// A list that failed to load is not an empty list: say so, offer a retry, and never show it as zero.
+var loadFailed=false;
 function load(){
-  return fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():{participants:[]};}).catch(function(){return {participants:[]};})
-  .then(function(d){giveaway=d.giveaway||null;people=(d.participants||[]).concat(DEMO?sample():[]);refresh();});
+  function show(d){loadFailed=false;giveaway=d.giveaway||null;people=(d.participants||[]).concat(DEMO?sample():[]);refresh();}
+  return fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!Array.isArray(d.participants))throw 0;return d;})
+  .then(show,function(){if(DEMO)return show({});loadFailed=true;refresh();});
 }
+function loadError(){return T('We can’t load the map right now.')+' <button class="btn ghost" type="button" data-retry>'+T('Try again')+'</button>';}
+document.addEventListener('click',function(e){if(e.target.closest('[data-retry]'))load();});
 
 /* ---------- tallies, ledger, country bars ---------- */
 // Numbers climb once to the real total, then stay exact. Screen readers hear only the final numbers (aria-busy).
@@ -1055,6 +1060,7 @@ function count(id,n){
   el.__t=setTimeout(function(){cancelAnimationFrame(el.__f);put(n);box.removeAttribute('aria-busy');},1200);
 }
 function tally(){
+  if(loadFailed){['t-people','t-countries','t-regions'].forEach(function(id){var el=$(id);clearTimeout(el.__t);cancelAnimationFrame(el.__f);el.textContent='–';el.closest('.tally').removeAttribute('aria-busy');counted[id]=0;});$('goal').hidden=true;return note();}
   var cs={},rs={};
   people.forEach(function(p){cs[p.cc]=1;if(p.state)rs[p.cc+'|'+p.state]=1;});
   count('t-people',people.length);count('t-countries',Object.keys(cs).length);count('t-regions',Object.keys(rs).length);
@@ -1067,6 +1073,7 @@ function tally(){
   note();
 }
 function note(){
+  if(loadFailed){$('map-note').innerHTML=loadError();return;}
   $('map-note').textContent=DEMO?T('Showing sample pins for this demo. Remove ?demo=1 from the address to see real sign-ups only.'):(people.length?'':T('No pins yet. Be the first one on the map.'));
 }
 var shown=60;
@@ -1080,6 +1087,7 @@ function filtered(){
 }
 function ledger(){
   var list=filtered(),tb=$('ledger');
+  if(loadFailed){tb.innerHTML='';$('ledger-empty').hidden=false;$('ledger-empty').innerHTML=loadError();$('more').hidden=true;return;}
   tb.innerHTML=list.slice(0,shown).map(function(p){
     var d=p.joined?new Date(String(p.joined).slice(0,10)+'T00:00:00Z').toLocaleDateString(LOC(),{month:'short',day:'numeric',timeZone:'UTC'}):'';
     return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+(place(p)?esc(place(p))+'<div class="muted">'+esc(cname(p.cc))+'</div>':esc(cname(p.cc)))+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
@@ -1090,6 +1098,7 @@ function ledger(){
   $('more').hidden=list.length<=shown;
 }
 function bars(){
+  if(loadFailed){$('cbars').innerHTML='';return;}
   var c={};people.forEach(function(p){c[p.cc]=(c[p.cc]||0)+1;});
   var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,8),max=top.length?c[top[0]]:1;
   $('cbars').innerHTML=top.length?top.map(function(cc){return '<button class="cbar" type="button" data-cc="'+cc+'"><span>'+flag(cc)+' '+esc(cname(cc))+'</span><span>'+c[cc]+'</span><i style="width:'+Math.max(4,c[cc]/max*100)+'%"></i></button>';}).join(''):'<p class="muted">'+T('Countries appear here as people join.')+'</p>';
@@ -1315,10 +1324,22 @@ if(!LIVE){
 }
 
 /* ---------- "are you human" check (Cloudflare Turnstile) ---------- */
-var tsToken='',tsId=null;
+var tsToken='',tsId=null,tsFailed=false;
+function tsError(){
+  say($('form-msg'),'form-msg err',function(e){
+    e.textContent=T('The human check didn’t work. Press Try again, or email contact@livecarnivore.org.')+' ';
+    var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=T('Try again');b.onclick=tsRetry;e.appendChild(b);
+  });
+}
+// Reset the widget, or load Cloudflare's script again if it never arrived.
+function tsRetry(){
+  var m=$('form-msg');m.className='form-msg';m.textContent='';m.__lc=null;tsFailed=false;
+  if(window.turnstile&&tsId!==null)return tsReset();
+  var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile';s.async=true;s.onerror=tsError;document.body.appendChild(s);
+}
 window.onTurnstile=function(){
   tsId=turnstile.render('#cf-turnstile',{sitekey:LIVE?'0x4AAAAAAGsc7WaAc1Pbrqlq':'1x00000000000000000000AA',appearance:'interaction-only',theme:'dark',action:'signup',
-    callback:function(t){tsToken=t;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';}});
+    callback:function(t){tsToken=t;tsFailed=false;},'expired-callback':function(){tsToken='';},'error-callback':function(){tsToken='';tsFailed=true;tsError();}});
 };
 function tsReset(){tsToken='';if(window.turnstile&&tsId!==null)try{turnstile.reset(tsId);}catch(e){}}
 
@@ -1396,7 +1417,8 @@ $('req-code').addEventListener('click',function(){
   var b=this,m=$('req-msg'),email=$('f-email').value.trim();
   function show(t,bad){m.textContent=t;m.style.color=bad?'var(--error)':'';}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){show(T('Enter the email you signed up with above, then press Request a new code.'),1);$('f-email').focus();return;}
-  if(window.turnstile&&!tsToken)return show(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'),1);
+  if(!tsToken&&(tsFailed||!window.turnstile))return tsError();
+  if(!tsToken)return show(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'),1);
   b.disabled=true;show(T('Sending\u2026'));
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'requestCode',email:email,website:$('form').website.value,turnstile:tsToken})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
@@ -1420,7 +1442,8 @@ $('form').addEventListener('submit',function(e){
   if($('f-sh').value.trim()&&!$('f-sp').value)return err('Pick which app your handle is on, or clear the handle.',$('f-sp'));
   if(!$('f-goal').value)return err('Choose the answer that fits you best.',$('f-goal'));
   if(!$('f-consent').checked)return err('Tick the box to confirm you\u2019re 16 or older and want your pin on the public map.',$('f-consent'));
-  if(window.turnstile&&!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
+  if(!tsToken&&(tsFailed||!window.turnstile))return tsError();
+  if(!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
   btn.disabled=true;btn.textContent=T('Adding your pin…');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
     name:$('f-name').value.trim(),email:email,cc:cc,country:cnameEn(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
@@ -1433,12 +1456,24 @@ $('form').addEventListener('submit',function(e){
     var p=x.d.participant;
     people=people.filter(function(o){return o.id!==p.id;});people.unshift(p);refresh();
     var fs=sponsors.filter(function(s){return s.tier==='featured';}).map(function(s){return s.business;});
+    // Moves to the globe. With a new edit code this waits for the button, so the code isn't scrolled away.
+    function viewPin(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);if(!x.d.updated&&map)map.once('moveend',function(){ignite(p);});}
+    if(loadFailed)load();
     say(msg,'form-msg ok',function(e){
       e.textContent=x.d.updated?T('Your pin is updated, {name}.',{name:p.name}):T('You’re on the map, {name}.',{name:p.name});
       if(code){var box=document.createElement('div');box.className='code-box';
         var a=document.createElement('span');a.textContent=T('Your edit code');var k=document.createElement('strong');k.textContent=code;
         var z=document.createElement('span');z.textContent=T('Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.');
-        box.appendChild(a);box.appendChild(k);box.appendChild(z);e.appendChild(box);}
+        var cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.textContent=T('Copy code');
+        cp.onclick=function(){function no(){cp.textContent=T('Couldn’t copy. Select the code and copy it.');}
+          if(!navigator.clipboard)return no();navigator.clipboard.writeText(code).then(function(){cp.textContent=T('Code copied');},no);};
+        box.appendChild(a);box.appendChild(k);box.appendChild(z);box.appendChild(document.createElement('br'));box.appendChild(cp);
+        if(map){var v=document.createElement('button');v.type='button';v.className='btn';v.textContent=T('View my pin on the globe');v.onclick=viewPin;box.appendChild(document.createTextNode(' '));box.appendChild(v);}
+        e.appendChild(box);}
+      if(!x.d.updated&&giveaway&&Date.now()<=Date.parse(giveaway.ends)){
+        var gp=document.createElement('p');gp.style.cssText='font-family:var(--text);font-size:17px;font-weight:600;line-height:1.5;margin:14px 0 10px';
+        gp.textContent=T('You’re on the map, but you haven’t entered the giveaway yet.')+' '+T('For U.S. residents only. See the Official Rules for who can enter.');e.appendChild(gp);
+        var ga=document.createElement('a');ga.className='btn';ga.href='/giveaway/#enter';ga.textContent=T('Enter the giveaway');e.appendChild(ga);}
       var cm=document.createElement('p');cm.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;line-height:1.5;margin:14px 0 10px';
       cm.textContent=T('Want company along the way? Our free online community is open. Joining is optional, for ages 18 and older, and uses a separate sign-in.');e.appendChild(cm);
       var ca=document.createElement('a');ca.className='btn ghost';ca.href='https://forum.livecarnivore.org';ca.target='_blank';ca.rel='noopener';ca.textContent=T('Join the forum');e.appendChild(ca);
@@ -1447,7 +1482,8 @@ $('form').addEventListener('submit',function(e){
       var n=document.createElement('p');n.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;color:var(--soft);margin:8px 0 0';
       n.textContent=T('Live Carnivore’s featured partners: {sponsors}.',{sponsors:list});e.appendChild(n);
     });
-    setTimeout(function(){$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});goTo(p);if(!x.d.updated&&map)map.once('moveend',function(){ignite(p);});},reduce?0:900);
+    if(code)msg.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+    else setTimeout(viewPin,reduce?0:900);
   })
   .catch(function(e2){err(e2.message||'Your sign-up didn’t go through. Check your connection and try again.');})
   .then(function(){btn.disabled=false;btn.textContent=btnLabel();tsReset();});
@@ -1526,5 +1562,6 @@ if(LC_INTRO.allowed&&!reduce){
 }
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile" async defer></script>
 </body>
 </html>
