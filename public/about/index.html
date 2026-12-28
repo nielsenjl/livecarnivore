@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About Live Carnivore and the tools I use</title>
-<meta name="description" content="Jason (J the Carnivore, @jthecarnivore) on why he eats carnivore, what changed, a normal day of eating, and the thermometers, smokers and gear he cooks with.">
+<meta name="description" content="Jason (@jthecarnivore) on why he eats carnivore, what changed, a normal day of eating, and the thermometers, smokers and gear he cooks with.">
 <link rel="canonical" href="https://livecarnivore.org/about/">
 <script type="application/ld+json">
 {
@@ -19,11 +19,11 @@
   "@type": "Person",
   "@id": "https://livecarnivore.org/about/#jason",
   "name": "Jason",
-  "alternateName": "J the Carnivore",
+  "alternateName": "jthecarnivore",
   "sameAs": [
    "https://x.com/jthecarnivore"
   ],
-  "image": "https://livecarnivore.org/about/jason.jpg"
+  "image": "https://livecarnivore.org/about/jason-portrait.jpg"
  }
 }
 </script>
@@ -48,7 +48,11 @@ p,li{max-width:68ch}
 
 /* Intro: photo beside the name, the one big moment on the page */
 .intro{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:48px;align-items:center}
-.intro img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 0 90px -18px rgba(232,93,22,.5)}
+.intro img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;
+  /* ember ring: a dark gap, then a gradient edge lit from the lower left */
+  padding:7px;border:3px solid transparent;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(35deg,var(--lc-molten-copper),var(--lc-firelight) 45%,var(--lc-forged-bronze)) border-box;
+  box-shadow:0 0 90px -14px rgba(232,93,22,.55)}
 .who{font-size:18px;color:var(--soft);margin:0 0 20px}
 .who a{font-weight:600}
 .reach{display:flex;align-items:baseline;gap:18px;margin:48px 0 0;padding:26px 0 0;border-top:1px solid var(--rule)}
@@ -83,7 +87,7 @@ blockquote{margin:20px 0 0;padding:0;font-family:var(--display);font-size:clamp(
 @media (max-width:760px){
   .lab dl{grid-template-columns:1fr 1fr}
   .intro{grid-template-columns:1fr;gap:28px}
-  .intro img{max-width:300px}
+  .intro img{max-width:280px;margin:0 auto}
   .reach{flex-direction:column;gap:12px}
   .tools,.facts{grid-template-columns:1fr}
   .day li{grid-template-columns:1fr;gap:2px}
@@ -95,10 +99,10 @@ blockquote{margin:20px 0 0;padding:0;font-family:var(--display);font-size:clamp(
 <main class="wrap page">
 
 <div class="intro">
-<img src="/about/jason.jpg" width="600" height="600" alt="Jason, J the Carnivore, at his desk">
+<img src="/about/jason-portrait.jpg" width="640" height="640" alt="Jason, jthecarnivore on X">
 <div>
 <h1>Hi, I'm Jason.</h1>
-<p class="who">J the Carnivore on X, <a href="https://x.com/jthecarnivore" target="_blank" rel="noopener">@jthecarnivore</a>. Utah.</p>
+<p class="who"><a href="https://x.com/jthecarnivore" target="_blank" rel="noopener">@jthecarnivore</a> on X. Utah.</p>
 <p class="lede">I've eaten carnivore since March 24, 2025. I built Live Carnivore™ so the next person has one good place to start.</p>
 </div>
 </div>
