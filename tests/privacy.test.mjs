@@ -77,7 +77,7 @@ test('participant list, filter and popup do not publish postal codes', async () 
   const pin = {id:1, name:'Test', cc:'US', city:'', state:'Utah', zip:'84001'};
   const fields = {};
   const $ = id => fields[id] ??= {value:''};
-  const context = {people:[pin], shown:10, $, social:()=>'', flag:()=>''};
+  const context = {people:[pin], shown:10, loadFailed:false, $, social:()=>'', flag:()=>''};
   for (const [start, end] of [['cname','social'], ['filtered','bars'], ['card','showPop']]) {
     const from = js.indexOf('function '+start+'(');
     const to = js.indexOf('function '+end+'(', from);
