@@ -34,7 +34,7 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;color:#F5F1E8;font-family:I;background:radial-gradient(760px 560px at 78% 50%,#432414,transparent 72%),#090808}
 svg.g{position:absolute;inset:0}
 .b{position:absolute;left:64px;top:58px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px}.b svg{width:70px;height:47px}
-h1{position:absolute;left:62px;top:158px;margin:0;font:700 100px/1.02 P;letter-spacing:-.03em}h1 em{display:block;color:#FFAE67}
+h1{position:absolute;left:62px;top:158px;margin:0;font:700 66px/1.08 P;letter-spacing:-.03em}h1 em{display:block;color:#FFAE67}
 p{position:absolute;left:64px;top:396px;margin:0;font-size:28px;line-height:1.45;color:#D8C3AA}
 a{position:absolute;left:64px;top:520px;padding:14px 26px;border-radius:7px;background:#FFAE67;color:#1E0E06;font-weight:700;font-size:26px}
 </style><svg class="g" width="1200" height="630"><defs>
@@ -45,7 +45,7 @@ a{position:absolute;left:64px;top:520px;padding:14px 26px;border-radius:7px;back
 <path d="${path(geoGraticule10())}" fill="none" stroke="#C77B4C" stroke-opacity=".12"/>
 <path d="${path(land)}" fill="#5C351F"/><path d="${path(borders)}" fill="none" stroke="#C77B4C" stroke-width=".8" stroke-opacity=".7"/>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#FFAE67" stroke-opacity=".7" stroke-width="1.5"/>${dots}</svg>
-<div class="b">${logo}LIVE CARNIVORE™</div><h1>Put your pin<em>on the map.</em></h1>
+<div class="b">${logo}LIVE CARNIVORE™</div><h1>Join the worldwide<em>carnivore</em><em>community map.</em></h1>
 <p>A free worldwide carnivore<br>community, open all year.</p><a>livecarnivore.org</a>`;
 
 // The giveaway: keep the prize and the conditions the same as GIVEAWAY.prize and the Official Rules.
