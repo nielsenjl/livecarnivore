@@ -6,7 +6,6 @@
  "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">概要</a> · <a href=\"/giveaway/\">プレゼント企画</a> · <a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名前は任意です</b>名前やニックネームを入力するか、空欄のままにすると「匿名のカーニボア」と表示されます。",
  "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>いつでも削除できます</b>登録したメールアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> にメールをいただければ、ピンを削除します。削除の依頼がない場合も、登録または最後の更新から24か月後に自動的に削除されます。",
- "<b>No ads, your data stays yours</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>あなたの情報を販売したり共有したりすることは一切ありません。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>パスワードも支払いもなし</b>このサイトには乗っ取られるアカウントも、カード情報もありません。すべてのページはCloudflareを通じた安全な暗号化通信（HTTPS）を使い、ボット対策で偽の登録を防いでいます。",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>ピンを変更できるのはあなただけ</b>編集コードは暗号化した形でのみ保存し、コードそのものは保存しません。新しいコードは、ピンに登録済みのメールアドレスにだけ送られます。",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>プライバシーに関するお知らせ</b> 2027年1月10日から、各ピンは登録または最後の更新から24か月後に自動的に削除されます。<a href=\"/privacy/#keep\">詳しく見る</a>",
@@ -285,5 +284,7 @@
  "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "認証確認がうまくいきませんでした。「もう一度試す」を押すか、contact@livecarnivore.org までご連絡ください。",
  "You’re on the map, but you haven’t entered the giveaway yet.": "地図には登録されましたが、プレゼント企画にはまだ応募していません。",
  "For U.S. residents only. See the Official Rules for who can enter.": "米国居住者限定です。応募資格は公式ルールをご確認ください。",
- "Enter the giveaway": "プレゼント企画に応募する"
+ "Enter the giveaway": "プレゼント企画に応募する",
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>お客様の情報を販売することも、広告主と共有することもありません。サイトの運営にはいくつかのサービスを利用しています。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "ピンはおおよそのエリアを示すもので、正確な位置ではないため、お住まいの都市の真上に表示されないことがあります。"
 }

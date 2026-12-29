@@ -6,7 +6,6 @@
  "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">关于</a> · <a href=\"/giveaway/\">抽奖活动</a> · <a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名字可以不填</b>可以填名字、昵称，或者留空，这样会显示为“匿名食肉者”。",
  "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>随时可以退出</b>用你报名时的邮箱发邮件到 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>，我们就会撤下你的标记。否则，图钉会在你加入或最后一次更新 24 个月后自动删除。",
- "<b>No ads, your data stays yours</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售或分享你的信息。<a href=\"/privacy/\">阅读隐私政策</a>。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>无需密码，无需付款</b>本网站没有可被盗用的账户，也不涉及银行卡信息。每个页面都通过 Cloudflare 使用安全的加密连接（HTTPS），人机验证会拦截虚假报名。",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>只有你能修改你的标记</b>我们只保存修改码的加密形式，从不保存修改码本身。新的修改码只会发送到该标记上已登记的邮箱。",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>隐私更新。</b>自 2027 年 1 月 10 日起，每个图钉会在加入或最后一次更新 24 个月后自动删除。<a href=\"/privacy/#keep\">查看详情</a>",
@@ -285,5 +284,7 @@
  "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "人机验证未成功。请点击“重试”，或发邮件至 contact@livecarnivore.org。",
  "You’re on the map, but you haven’t entered the giveaway yet.": "你已出现在地图上，但尚未参加抽奖。",
  "For U.S. residents only. See the Official Rules for who can enter.": "仅限美国居民。参加资格请见官方规则。",
- "Enter the giveaway": "参加抽奖"
+ "Enter the giveaway": "参加抽奖",
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售你的信息，也不会与广告商分享。网站运营会借助少数几项服务。<a href=\"/privacy/\">阅读隐私政策</a>。",
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "图钉显示的是一个大致范围，而不是你的确切位置，因此可能不会正好落在你所在的城市上。"
 }
