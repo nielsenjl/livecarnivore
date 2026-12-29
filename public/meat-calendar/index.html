@@ -32,12 +32,21 @@
 .count span{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
 .today{font-family:var(--display);font-style:italic;font-weight:700;font-size:44px;color:var(--accent);margin:12px 0 0}
 .now{margin:16px 0 0;color:var(--soft)}
+.cap{margin:6px 0 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+#nextActions .who{margin:16px 0 0;font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .item+.item{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}
 .filters{display:flex;flex-wrap:wrap;gap:14px;margin:40px 0 0;align-items:flex-end}
 .filters label{display:block;font-size:14px;font-weight:600}
 .filters select{display:block;margin-top:5px;padding:10px 12px;min-width:150px}
-.result{margin:16px 0 0;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 0}
+.result{margin:0;color:var(--soft)}
+.months{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;margin:16px 0 0}
+.months button{flex:1 0 auto;min-width:48px;min-height:40px;border:1px solid var(--line-field);border-radius:999px;background:transparent;color:var(--accent);font:600 14px var(--text);cursor:pointer}
+.months button:disabled{opacity:.35;cursor:default}
+.page h2.month{margin-top:36px;scroll-margin-top:12px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0}
+.foot .actions,.foot p{margin:0}
 .ev{display:grid;grid-template-columns:84px 1fr;gap:18px;margin:14px 0 0;padding:20px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);scroll-margin-top:16px}
 .ev.past{opacity:.55}
 .ev.soon{border-color:var(--lc-molten-copper);box-shadow:var(--glow)}
@@ -68,6 +77,8 @@
 <p class="kicker" id="next-label">Next Meat Day</p>
 <div id="next"><p>Loading the calendar…</p></div>
 <div id="count" hidden></div>
+<p class="cap" id="cap" hidden>until it starts, your local time</p>
+<div id="nextActions"></div>
 <div id="nowline"></div>
 <p class="vh" id="announce" aria-live="polite"></p>
 </section>
@@ -75,13 +86,12 @@
 
 <div class="filters" role="group" aria-label="Filter the calendar">
 <label>Month<select id="month"></select></label>
-<label>Region<select id="region"></select></label>
 <label>Category<select id="category"></select></label>
-<label>Country<select id="country"></select></label>
-<button class="btn ghost" type="button" id="clear">Clear filters</button>
+<label>Country / Region<select id="place"></select></label>
+<button class="btn ghost" type="button" id="clear" hidden>Clear filters</button>
 </div>
-<p class="result" id="result" role="status"></p>
-<div class="actions"><button class="btn ghost" type="button" id="all">Download full 2027 calendar</button></div>
+<div class="tools"><p class="result" id="result" role="status"></p><button class="btn ghost" type="button" id="all">Download full 2027 calendar</button></div>
+<nav class="months" id="months" aria-label="Jump to a month"></nav>
 <div id="list"></div>
 
 <div class="cta">
@@ -140,7 +150,7 @@ function local(e){var s=el('span','local',e.local_name);if(e.country_code==='JP'
 // ---------- the countdown ----------
 var events=[],shown=[],drawnFor='',target=null;
 function drawNext(){
-  var t=today(),box=$('next'),now=$('nowline');box.textContent='';now.textContent='';target=null;$('count').hidden=true;
+  var t=today(),box=$('next'),now=$('nowline');box.textContent='';now.textContent='';target=null;$('count').hidden=true;$('cap').hidden=true;$('nextActions').textContent='';
   // The next day that starts today or later; week and month events already running are listed underneath.
   var upcoming=events.filter(function(e){return day(e.date_2027)>=t;});
   var running=events.filter(function(e){return day(e.date_2027)<t&&day(end(e))>=t;});
@@ -152,9 +162,11 @@ function drawNext(){
     i.appendChild(el('p','meta',when(e)+' · '+country(e.country_code)+(e.country_code==='GLOBAL'||e.country_code==='INTL'?'':' · '+e.region)));
     if(!next.length)i.appendChild(el('p','today','Happening now'));
     else if(day(e.date_2027)-t===0)i.appendChild(el('p','today','Today!'));
-    i.appendChild(buttons(e));box.appendChild(i);
+    box.appendChild(i);
+    if(list.length>1)$('nextActions').appendChild(el('p','who',e.name));
+    $('nextActions').appendChild(buttons(e));
   });
-  if(next.length&&day(next[0].date_2027)>t){target=day(next[0].date_2027);$('count').hidden=false;}
+  if(next.length&&day(next[0].date_2027)>t){target=day(next[0].date_2027);$('count').hidden=false;$('cap').hidden=false;}
   if(next.length)running.forEach(function(e){now.appendChild(el('p','now','Happening now: '+e.name+', through '+short(end(e))+'.'));});
   $('announce').textContent='Next Meat Day: '+list.map(function(e){return e.name+', '+when(e);}).join('; ');
 }
@@ -164,37 +176,44 @@ function tick(){
   var s=Math.max(0,Math.floor((target-new Date())/1000)),c=$('count');c.className='count';c.textContent='';
   [[Math.floor(s/86400),'days'],[Math.floor(s/3600)%24,'hours'],[Math.floor(s/60)%60,'minutes'],[s%60,'seconds']].forEach(function(p){
     var d=el('div');d.appendChild(el('b','',p[0]));d.appendChild(el('span','',p[1]));c.appendChild(d);});
-  c.appendChild(el('span','','until it starts, your local time'));
 }
 
 // ---------- filters and list ----------
-var F=['month','region','category','country'];
+var F=['month','category','place'];
 function option(sel,value,label){var o=el('option','',label);o.value=value;$(sel).appendChild(o);}
 function distinct(key){return events.map(function(e){return e[key];}).filter(function(v,i,a){return a.indexOf(v)===i;});}
 function setup(){
   option('month','','All months');MONTHS.forEach(function(m,i){option('month',i+1,m);});
-  option('region','','All regions');distinct('region').sort().forEach(function(r){option('region',r,r);});
   option('category','','All categories');Object.keys(CATS).forEach(function(c){option('category',c,CATS[c]);});
-  option('country','','All countries');distinct('country_code').sort(function(a,b){return country(a).localeCompare(country(b));}).forEach(function(c){option('country',c,country(c));});
+  option('place','','Everywhere');
+  function group(label,key,values,text){var g=el('optgroup');g.label=label;values.forEach(function(v){var o=el('option','',text(v));o.value=key+':'+v;g.appendChild(o);});$('place').appendChild(g);}
+  group('Regions','region',distinct('region').sort(),function(r){return r;});
+  group('Countries','country',distinct('country_code').filter(function(c){return c!=='GLOBAL'&&c!=='INTL';}).sort(function(a,b){return country(a).localeCompare(country(b));}),country);
   var q=new URLSearchParams(location.search);
-  F.forEach(function(f){var v=q.get(f)||'';$(f).value=v;if($(f).value!==v)$(f).value='';$(f).addEventListener('change',changed);});
+  F.forEach(function(f){var v=q.get(f)||'';if(f==='place')v=q.get('country')?'country:'+q.get('country'):q.get('region')?'region:'+q.get('region'):'';$(f).value=v;if($(f).value!==v)$(f).value='';$(f).addEventListener('change',changed);});
   $('clear').onclick=function(){F.forEach(function(f){$(f).value='';});changed();};
   $('all').onclick=function(){save(shown,'livecarnivore-meat-calendar-2027.ics');};
 }
 function changed(){
-  var q=new URLSearchParams();F.forEach(function(f){if($(f).value)q.set(f,$(f).value);});
+  var q=new URLSearchParams();F.forEach(function(f){var v=$(f).value;if(!v)return;if(f==='place'){var a=v.split(':');q.set(a[0],a[1]);}else q.set(f,v);});
   history.replaceState(null,'',location.pathname+(String(q)?'?'+q:'')+location.hash);drawList();
 }
 function drawList(){
   var t=today(),list=$('list'),v={};F.forEach(function(f){v[f]=$(f).value;});
-  shown=events.filter(function(e){return(!v.month||day(e.date_2027).getMonth()+1===+v.month)&&(!v.region||e.region===v.region)&&(!v.category||e.category===v.category)&&(!v.country||e.country_code===v.country);});
-  var filtered=F.some(function(f){return v[f];});
+  shown=events.filter(function(e){return(!v.month||day(e.date_2027).getMonth()+1===+v.month)&&(!v.place||(v.place.indexOf('region:')===0?'region:'+e.region:'country:'+e.country_code)===v.place)&&(!v.category||e.category===v.category);});
+  var filtered=F.some(function(f){return v[f];});$('clear').hidden=!filtered;
   $('result').textContent='Showing '+shown.length+' of '+events.length+' events.';
   $('all').textContent=filtered?(shown.length===1?'Download this event':'Download these '+shown.length+' events'):'Download full 2027 calendar';$('all').disabled=!shown.length;
   list.textContent='';var month=-1;
+  var bar=$('months');bar.textContent='';
+  MONTHS.forEach(function(name,i){
+    var b=el('button','',name.slice(0,3));b.type='button';b.setAttribute('aria-label','Jump to '+name);
+    b.disabled=!shown.some(function(e){return day(e.date_2027).getMonth()===i;});
+    b.onclick=function(){$('m-'+(i+1)).scrollIntoView();};bar.appendChild(b);
+  });
   shown.forEach(function(e){
     var d=day(e.date_2027);
-    if(d.getMonth()!==month){month=d.getMonth();list.appendChild(el('h2','',MONTHS[month]));}
+    if(d.getMonth()!==month){month=d.getMonth();var h=el('h2','month',MONTHS[month]);h.id='m-'+(month+1);list.appendChild(h);}
     var lead=day(e.lead_in_date_2027)<=t&&t<d,past=day(end(e))<t;
     var a=el('article','ev'+(past?' past':'')+(lead?' soon':''));a.id=e.id;
     var left=el('div','date');left.appendChild(el('b','',d.getDate()));left.appendChild(el('span','',e.day_of_week.slice(0,3)));a.appendChild(left);
@@ -206,7 +225,7 @@ function drawList(){
     r.appendChild(el('p','',e.description));
     var rule=el('p','meta',e.recurrence_rule+' · ');
     if(/^https?:\/\//.test(e.source_url)){var s=el('a','','Source');s.href=e.source_url;s.target='_blank';s.rel='noopener noreferrer';s.setAttribute('aria-label','Source for '+e.name);rule.appendChild(s);}
-    r.appendChild(rule);r.appendChild(buttons(e));a.appendChild(r);list.appendChild(a);
+    var foot=el('div','foot');foot.appendChild(buttons(e));foot.appendChild(rule);r.appendChild(foot);a.appendChild(r);list.appendChild(a);
   });
 }
 // Event details for search engines, built from the same data as the page.
