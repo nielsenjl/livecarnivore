@@ -1,0 +1,8 @@
+# Permanent (301) instead of the default temporary redirect.
+/about /about/ 301
+/shop /shop/ 301
+/giveaway /giveaway/ 301
+/privacy /privacy/ 301
+/terms /terms/ 301
+/world-carnivore-month /world-carnivore-month/ 301
+/meat-calendar /meat-calendar/ 301
