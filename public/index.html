@@ -679,7 +679,7 @@ LIVE CARNIVORE™</a>
 <li><b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.</li>
 <li><b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.</li>
 <li><b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as "Anonymous carnivore".</li>
-<li><b>No ads, your data stays yours</b>We never sell or share your information. <a href="/privacy/">Read the Privacy Policy</a>.</li>
+<li><b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href="/privacy/">Read the Privacy Policy</a>.</li>
 <li><b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.</li>
 <li><b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.</li>
 <li><b>Leave any time</b>Email <a href="mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.</li>
@@ -1269,7 +1269,7 @@ function render(){
   q.setAttribute('aria-activedescendant',sel>-1?'r'+sel:'');
 }
 function choose(it){
-  if(it.enter)return placeSearch(q.value);
+  if(it.enter)return findPlaces(q.value);
   items=[];sel=-1;render();q.blur();
   if(!map){if(it.person)showInList(it.person);return;}
   if(it.person)goTo(it.person);
@@ -1281,7 +1281,11 @@ function search(text){
   if(t.length<2){items=[];render();return;}
   var local=people.filter(function(p){return [p.name,p.city,p.state,cname(p.cc),p.social&&p.social.handle].join(' ').toLowerCase().indexOf(t)>-1;}).slice(0,5).map(function(p){
     return {person:p,html:'<span>'+flag(p.cc)+' <b>'+esc(p.name)+'</b> <small>'+esc(place(p))+'</small></span><span class="kind">'+T('Person')+'</span>'};});
-  items=local;sel=items.length?0:-1;render();
+  // Members are matched here on the page. What's typed goes to a map service only if the person picks the place search.
+  items=local.concat([{enter:true,html:'<span>'+T('Search for places named <b>{text}</b>',{text:esc(text.trim())})+'</span><span class="kind">'+T('Enter')+'</span>'}]);sel=0;render();
+}
+function findPlaces(text){
+  var t=text.trim(),my=++seq,local=items.filter(function(it){return it.person;});if(!t)return;
   fetch('https://photon.komoot.io/api/?limit=5&lang=en&q='+encodeURIComponent(text.trim())).then(function(r){return r.json();}).then(function(d){
     if(my!==seq)return;
     var places=(d.features||[]).map(function(f){var p=f.properties||{};
@@ -1289,10 +1293,10 @@ function search(text){
       var kind=T({country:'Country',state:'State',city:'City',town:'Town',village:'Village',postcode:'ZIP code',district:'Area',county:'County'}[p.type]||'Place');
       return {bbox:p.extent?[p.extent[0],p.extent[3],p.extent[2],p.extent[1]]:null,ll:f.geometry.coordinates,zoom:p.type==='country'?4:p.type==='state'?6:11,
         html:'<span>'+esc(label[0]||'')+' <small>'+esc(label.slice(1).join(', '))+'</small></span><span class="kind">'+kind+'</span>'};});
-    items=local.concat(places);if(sel<0&&items.length)sel=0;render();
+    if(!places.length)return placeSearch(t);
+    items=local.concat(places);sel=local.length;render();
   }).catch(function(){
-    if(my!==seq)return;
-    items=local.concat([{enter:true,html:'<span>'+T('Search for places named <b>{text}</b>',{text:esc(text.trim())})+'</span><span class="kind">'+T('Enter')+'</span>'}]);if(sel<0)sel=local.length;render();
+    if(my===seq)placeSearch(t);
   });
 }
 function placeSearch(text){

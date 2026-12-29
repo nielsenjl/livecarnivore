@@ -6,7 +6,6 @@
  "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">소개</a> · <a href=\"/giveaway/\">경품 이벤트</a> · <a href=\"/privacy/\">개인정보 처리방침</a> · <a href=\"/terms/\">이용약관</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>이름은 선택 사항이에요</b>이름이나 별명을 쓰거나, 비워 두면 '익명의 카니보어'로 표시돼요.",
  "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>언제든 나갈 수 있어요</b>참여할 때 쓴 이메일로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>에 메일을 보내 주시면 핀을 내려 드려요. 요청하지 않아도 가입 또는 마지막 업데이트 후 24개월이 지나면 자동으로 삭제됩니다.",
- "<b>No ads, your data stays yours</b>We never sell or share your information. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>광고 없이, 내 정보는 내 것</b>여러분의 정보를 팔거나 공유하지 않아요. <a href=\"/privacy/\">개인정보 처리방침 보기</a>.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>비밀번호도 결제도 없어요</b>이 사이트에는 해킹당할 계정도, 카드 정보도 없어요. 모든 페이지는 Cloudflare를 통한 안전한 암호화 연결(HTTPS)을 쓰고, 봇 확인으로 가짜 참여를 막아요.",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>핀은 본인만 바꿀 수 있어요</b>수정 코드는 암호화된 형태로만 저장하고, 코드 자체는 저장하지 않아요. 새 코드는 핀에 등록된 이메일 주소로만 보내요.",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>개인정보 안내.</b> 2027년 1월 10일부터 각 핀은 가입 또는 마지막 업데이트 후 24개월이 지나면 자동으로 삭제됩니다. <a href=\"/privacy/#keep\">자세히 보기</a>",
@@ -285,5 +284,6 @@
  "The human check didn’t work. Press Try again, or email contact@livecarnivore.org.": "사람 확인에 실패했습니다. 다시 시도를 누르거나 contact@livecarnivore.org로 이메일을 보내 주세요.",
  "You’re on the map, but you haven’t entered the giveaway yet.": "지도에는 등록되었지만 경품 행사에는 아직 응모하지 않았습니다.",
  "For U.S. residents only. See the Official Rules for who can enter.": "미국 거주자만 해당됩니다. 응모 자격은 공식 규정을 확인하세요.",
- "Enter the giveaway": "경품 행사 응모하기"
+ "Enter the giveaway": "경품 행사 응모하기",
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>광고 없이, 내 정보는 내 것</b>회원님의 정보를 판매하거나 광고주와 공유하지 않습니다. 사이트 운영에는 몇 가지 서비스의 도움을 받습니다. <a href=\"/privacy/\">개인정보 처리방침 보기</a>."
 }
