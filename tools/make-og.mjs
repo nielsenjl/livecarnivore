@@ -50,10 +50,10 @@ a{position:absolute;left:64px;top:520px;padding:14px 26px;border-radius:7px;back
 
 // The giveaway: keep the prize and the conditions the same as GIVEAWAY.prize and the Official Rules.
 const giveaway = html.slice(0, html.indexOf("<h1>")) + `<style>h1{font-variant-numeric:lining-nums;top:134px;font-size:92px;line-height:1;text-transform:uppercase;letter-spacing:-.02em}
-svg.g{opacity:.5}p.w{font-variant-numeric:lining-nums;top:352px;font:700 42px/1.15 P;color:#F5F1E8}p.d{top:420px;font-size:26px}.f{position:absolute;left:64px;top:528px;display:flex;gap:12px}
+svg.g{opacity:.5}p.w{font-variant-numeric:lining-nums;top:352px;font:700 42px/1.15 P;color:#F5F1E8}p.d{top:418px;font-size:26px;line-height:1.3}.f{position:absolute;left:64px;top:528px;display:flex;gap:12px}
 .f span{padding:11px 18px;border:1.5px solid #A8663F;border-radius:7px;background:#1A1310;font-weight:700;font-size:19px;letter-spacing:.07em;text-transform:uppercase}</style>
 <h1>500 carnivores.<em style="font-style:normal">One winner.</em></h1><p class="w">Win a ThermoWorks RFX Starter Kit!</p>
-<p class="d">Drawing if 500 people are on the map when entries close.<br>Open to residents of the 50 United States, 18 and older.</p>
+<p class="d">Drawing if 500 people are on the map when entries close.<br>Open to residents of the 50 United States, 18 or older<br>(or the age of majority where you live, if higher).</p>
 <div class="f"><span>Free to enter</span><span>No purchase necessary</span><span>Free U.S. shipping</span></div>`;
 
 const b = await chromium.launch();

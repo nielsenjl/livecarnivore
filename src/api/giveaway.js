@@ -101,7 +101,7 @@ export async function onRequest({ request, env, ctx }) {
   const x = xHandle(given);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter the email you used to join the map." }, 400);
   if (given && !x) return json({ error: "That X handle doesn't look right. Enter just the name, like @yourname, or leave it blank." }, 400);
-  if (b.adult !== true) return json({ error: "Please confirm you're 18 or older and live where the giveaway is open." }, 400);
+  if (b.adult !== true) return json({ error: "Please confirm you're 18 or older (or the age of majority where you live, if higher) and live where the giveaway is open." }, 400);
   if (b.rules !== true) return json({ error: "Please tick the box to agree to the Official Rules." }, 400);
   if (!(await human(env, b.turnstile, request, "giveaway")))
     return json({ error: "We couldn't confirm you're human. Wait for the check above the button to finish, then try again." }, 403);
