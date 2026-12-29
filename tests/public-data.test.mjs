@@ -31,10 +31,10 @@ test('the public list shows only the join date, newest first', async t => {
 
 test('the page shows the join date the same in every time zone', () => {
   const page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.match(page, /slice\(0,10\)\+'T00:00:00Z'\)\.toLocaleDateString\(LOC\(\),\{month:'short',day:'numeric',timeZone:'UTC'\}\)/);
-  const show = (joined, lang) => new Date(String(joined).slice(0, 10) + 'T00:00:00Z').toLocaleDateString(lang, { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  assert.equal(show('2026-12-12', 'en'), 'Dec 12');
-  assert.equal(show('2026-12-12', 'de'), '12. Dez.');
+  assert.match(page, /slice\(0,10\)\+'T00:00:00Z'\)\.toLocaleDateString\(LOC\(\),\{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'\}\)/);
+  const show = (joined, lang) => new Date(String(joined).slice(0, 10) + 'T00:00:00Z').toLocaleDateString(lang, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  assert.equal(show('2026-12-12', 'en'), 'Dec 12, 2026');
+  assert.equal(show('2026-12-12', 'de'), '12. Dez. 2026');
 });
 
 test('scrambled IPs older than an hour are deleted by the scheduled job', async t => {
