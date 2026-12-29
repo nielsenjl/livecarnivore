@@ -47,6 +47,7 @@
 .page h2.month{margin-top:36px;scroll-margin-top:12px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0}
 .foot .actions,.foot p{margin:0}
+.ev>.foot{grid-column:2}
 .ev{display:grid;grid-template-columns:84px 1fr;gap:18px;margin:14px 0 0;padding:20px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);scroll-margin-top:16px}
 .ev.past{opacity:.55}
 .ev.soon{border-color:var(--lc-molten-copper);box-shadow:var(--glow)}
@@ -63,7 +64,7 @@
 .motto{font-family:var(--display);font-style:italic;font-weight:700;font-size:24px;color:var(--accent)}
 .note{color:var(--soft);font-size:15px;margin-top:32px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (max-width:560px){.ev{grid-template-columns:54px 1fr;gap:12px;padding:16px}.date b{font-size:30px}.next{padding:20px}.count b{font-size:34px}.filters label,.filters select{width:100%}}
+@media (max-width:560px){.ev{grid-template-columns:54px 1fr;gap:12px;padding:16px}.date b{font-size:30px}.next{padding:20px}.count b{font-size:34px}.filters label,.filters select{width:100%}.ev>.foot{grid-column:1/-1}.actions{gap:8px;flex-wrap:nowrap}.foot .actions{width:100%}.actions .btn,.ev .actions .lnk{flex:1 1 0;font-size:13px;padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -225,7 +226,7 @@ function drawList(){
     r.appendChild(el('p','',e.description));
     var rule=el('p','meta',e.recurrence_rule+' · ');
     if(/^https?:\/\//.test(e.source_url)){var s=el('a','','Source');s.href=e.source_url;s.target='_blank';s.rel='noopener noreferrer';s.setAttribute('aria-label','Source for '+e.name);rule.appendChild(s);}
-    var foot=el('div','foot');foot.appendChild(buttons(e));foot.appendChild(rule);r.appendChild(foot);a.appendChild(r);list.appendChild(a);
+    var foot=el('div','foot');foot.appendChild(buttons(e));foot.appendChild(rule);a.appendChild(r);a.appendChild(foot);list.appendChild(a);
   });
 }
 // Event details for search engines, built from the same data as the page.
