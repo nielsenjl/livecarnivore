@@ -5,7 +5,6 @@
  "90-day challenge": "90일 챌린지",
  "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">소개</a> · <a href=\"/giveaway/\">경품 이벤트</a> · <a href=\"/privacy/\">개인정보 처리방침</a> · <a href=\"/terms/\">이용약관</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>이름은 선택 사항이에요</b>이름이나 별명을 쓰거나, 비워 두면 '익명의 카니보어'로 표시돼요.",
- "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>언제든 나갈 수 있어요</b>참여할 때 쓴 이메일로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>에 메일을 보내 주시면 핀을 내려 드려요. 요청하지 않아도 가입 또는 마지막 업데이트 후 24개월이 지나면 자동으로 삭제됩니다.",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>비밀번호도 결제도 없어요</b>이 사이트에는 해킹당할 계정도, 카드 정보도 없어요. 모든 페이지는 Cloudflare를 통한 안전한 암호화 연결(HTTPS)을 쓰고, 봇 확인으로 가짜 참여를 막아요.",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>핀은 본인만 바꿀 수 있어요</b>수정 코드는 암호화된 형태로만 저장하고, 코드 자체는 저장하지 않아요. 새 코드는 핀에 등록된 이메일 주소로만 보내요.",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>개인정보 안내.</b> 2027년 1월 10일부터 각 핀은 가입 또는 마지막 업데이트 후 24개월이 지나면 자동으로 삭제됩니다. <a href=\"/privacy/#keep\">자세히 보기</a>",
@@ -286,5 +285,14 @@
  "Enter the giveaway": "경품 행사 응모하기",
  "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>광고 없이, 내 정보는 내 것</b>회원님의 정보를 판매하거나 광고주와 공유하지 않습니다. 사이트 운영에는 몇 가지 서비스의 도움을 받습니다. <a href=\"/privacy/\">개인정보 처리방침 보기</a>.",
  "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "핀은 정확한 위치가 아닌 넓은 지역을 표시하므로, 도시 바로 위에 놓이지 않을 수 있습니다.",
- "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "무료 응모, 미국 내 무료 배송. 지도에 있는 모든 사람이 인원에 포함되지만, 응모는 만 18세 이상(거주지의 성년 연령이 더 높으면 그 연령 이상)인 미국 50개 주 거주자만 가능합니다."
+ "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "무료 응모, 미국 내 무료 배송. 지도에 있는 모든 사람이 인원에 포함되지만, 응모는 만 18세 이상(거주지의 성년 연령이 더 높으면 그 연령 이상)인 미국 50개 주 거주자만 가능합니다.",
+ "<b>Leave any time</b>Delete your pin in the sign-up form with your email and edit code, or email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>언제든 나갈 수 있어요</b>가입 양식에서 이메일과 편집 코드로 핀을 삭제할 수 있습니다. 참여할 때 쓴 이메일로 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>에 메일을 보내 주시면 핀을 내려 드려요. 요청하지 않아도 가입 또는 마지막 업데이트 후 24개월이 지나면 자동으로 삭제됩니다.",
+ "Load my saved details": "저장된 내 정보 불러오기",
+ "Delete my pin": "내 핀 삭제",
+ "Press again to delete your pin for good": "한 번 더 누르면 핀이 완전히 삭제됩니다",
+ "Your pin has been deleted.": "핀이 삭제되었습니다.",
+ "Enter your email and edit code first.": "먼저 이메일과 편집 코드를 입력하세요.",
+ "Your details are filled in. Change what you like, tick the box, then press Save my changes.": "정보를 채웠습니다. 원하는 항목을 바꾸고 확인란을 선택한 뒤 저장하세요.",
+ "That email and edit code don't match. Check both, or press “Request a new code”.": "이메일과 편집 코드가 일치하지 않습니다. 둘 다 확인하거나 새 코드를 요청하세요.",
+ "This pin can't be changed here. Email contact@livecarnivore.org.": "이 핀은 여기에서 변경할 수 없습니다. contact@livecarnivore.org로 이메일을 보내 주세요."
 }

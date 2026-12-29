@@ -33,6 +33,8 @@ export const GIVEAWAY = {
   // true = the page shows the steps and form (Jason opened it, 2026-12-18); false = "How to enter: coming soon"
   // and no entries are accepted. Entries are still only taken between starts and ends.
   howToEnter: true,
+  // Set to true after the winner has been picked and contacted (only changes the closing message).
+  winnerPicked: false,
 };
 const KEEP_DAYS = 90;
 
@@ -61,6 +63,19 @@ async function schema(db) {
   await db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)").run();
 }
 
+// The map count when entries closed, saved once so later sign-ups or removals can't change the result.
+// Taken by the cron trigger (every 15 minutes) or the first visit after closing, whichever comes first.
+export async function closingCount(db, g = GIVEAWAY, now = Date.now()) {
+  if (now <= Date.parse(g.ends)) return null;
+  try {
+    await db.prepare("CREATE TABLE IF NOT EXISTS cm_giveaway_result (giveaway TEXT PRIMARY KEY, count INTEGER NOT NULL, recorded TEXT)").run();
+    await db.prepare("INSERT OR IGNORE INTO cm_giveaway_result (giveaway, count, recorded) SELECT ?, COUNT(*), ? FROM cm_participants WHERE hidden = 0")
+      .bind(g.id, new Date(now).toISOString()).run();
+    const r = await db.prepare("SELECT count FROM cm_giveaway_result WHERE giveaway = ?").bind(g.id).first();
+    return r ? r.count : null;
+  } catch (e) { return null; } // no map yet
+}
+
 // Run by the cron trigger: entries go 90 days after their giveaway ends.
 export async function purgeGiveaway(db) {
   try { await db.prepare("DELETE FROM cm_giveaway_signups WHERE expires < ?").bind(new Date().toISOString()).run(); } catch (e) {} // no table yet
@@ -85,7 +100,8 @@ export async function onRequest({ request, env, ctx }) {
   if (request.method === "GET") {
     let count = null;
     try { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM cm_participants WHERE hidden = 0").first(); count = r ? r.n : 0; } catch (e) {} // no map yet
-    return json({ id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, goal: g.goal, count, howToEnter });
+    const finalCount = st === "closed" ? await closingCount(env.DB) : null;
+    return json({ finalCount, winnerPicked: g.winnerPicked, id: g.id, open: st === "open", status: st, starts: g.starts, ends: g.ends, prize: g.prize, goal: g.goal, count, howToEnter });
   }
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   if (!env.DB) return json({ error: "not configured" }, 503);

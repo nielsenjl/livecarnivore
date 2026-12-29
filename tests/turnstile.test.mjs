@@ -54,6 +54,6 @@ test("staging accepts Cloudflare's test keys, which report a dummy hostname and 
 test('each page names its form the way the Worker expects', () => {
   assert.match(read('public/index.html'), /turnstile\.render\([^)]*action:'signup'/);
   assert.match(read('public/giveaway/index.html'), /turnstile\.render\([^)]*action:'giveaway'/);
-  assert.equal(read('src/api/carnivore.js').match(/human\(env, b\.turnstile, request, "signup"\)/g).length, 2);
+  assert.equal(read('src/api/carnivore.js').match(/human\(env, b\.turnstile, request, "signup"\)/g).length, 3);
   assert.match(read('src/api/giveaway.js'), /human\(env, b\.turnstile, request, "giveaway"\)/);
 });

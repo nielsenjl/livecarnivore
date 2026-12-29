@@ -96,7 +96,7 @@ test('every edit-code character is about equally likely', () => {
   for (const v of n) assert.ok(Math.abs(v - mean) < mean * 0.2, 'skewed: ' + v);
 });
 
-test('Discord alerts: public details for sign-ups, email only on code-needed alerts, none without a webhook', async (t) => {
+test('Discord alerts: public details for sign-ups, never an email, none without a webhook', async (t) => {
   const { db, DB } = d1(); t.after(() => db.close());
   const sent = [];
   mockFetch(t, async (url, init) => {
@@ -115,7 +115,8 @@ test('Discord alerts: public details for sign-ups, email only on code-needed ale
   assert.deepEqual(sent[0].allowed_mentions, { parse: [] });
   assert.doesNotMatch(sent[0].content, /a@example\.org|84001/);
   await call({ name: 'X' }, '2.2.2.2', env);
-  assert.match(sent[1].content, /Edit code needed\*\* for `a@example\.org` \(pin #\d+, no code entered\)/);
+  assert.match(sent[1].content, /Edit code needed\*\* for pin #\d+ \(no code entered\)/);
+  assert.doesNotMatch(sent[1].content, /@example/);
   await call({ name: 'Pat 2', editCode: a.data.editCode }, '1.1.1.1', env);
   assert.match(sent[2].content, /^✏️ \*\*Pin updated:\*\* Pat 2 /);
   await call({ email: 'quiet@example.org' }, '3.3.3.3', { ...HUMAN, DB });
@@ -142,8 +143,8 @@ test('Request a new code: alerts only for pins on the map, same answer for any e
   assert.equal(yes.status, 200);
   assert.deepEqual(yes.data, no.data); // can't be used to check whether someone is on the map
   assert.equal(sent.length, 1);
-  assert.match(sent[0].content, /^🔁 \*\*New edit code requested\*\* for `have@example\.org` \(pin #\d+, asked for a new code\)/);
-  assert.match(sent[0].content, /Make a Live Carnivore edit code for have@example\.org/);
+  assert.match(sent[0].content, /^🔁 \*\*New edit code requested\*\* for pin #\d+ \(asked for a new code\)/);
+  assert.doesNotMatch(sent[0].content, /@example/);
   assert.equal((await call({ action: 'requestCode', turnstile: TOKEN, email: 'nope' }, '1.1.1.1')).status, 400);
   for (let i = 0; i < 3; i++) await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '1.1.1.1');
   assert.equal((await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '1.1.1.1')).status, 429);
@@ -209,5 +210,30 @@ test('Request a new code with Resend: emails a new code only to the address on t
   resendOk = false; alerts.length = 0;
   await call({ action: 'requestCode', turnstile: TOKEN, email: 'have@example.org' }, '7.7.7.7');
   assert.equal(db.prepare('SELECT edit_hash FROM cm_participants').get().edit_hash, before);
-  assert.equal(alerts.length, 1); assert.match(alerts[0], /have@example\.org.*automatic email failed, HTTP 500/);
+  assert.equal(alerts.length, 1); assert.match(alerts[0], /pin #\d+.*automatic email failed, HTTP 500/);
+  assert.doesNotMatch(alerts[0], /@example/);
+});
+
+test('owners can load and delete their own pin with the email and code, and nobody else can', async (t) => {
+  const { db, DB } = d1(); t.after(() => db.close());
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.7, longitude: -111.9, state: 'Utah', 'place name': 'Lehi' }] }));
+  const call = async (x, ip) => {
+    const r = await onRequest({ request: new Request('https://example.org/api/carnivore', { method: 'POST', body: JSON.stringify(x), headers: { 'cf-connecting-ip': ip } }), env: { ...HUMAN, DB } });
+    return { status: r.status, data: await r.json() };
+  };
+  const made = await call(body({ name: 'Pat', social_platform: 'x', social_handle: 'pat' }), '1.1.1.1');
+  const own = (action, x) => ({ action, email: 'a@example.org', editCode: made.data.editCode, turnstile: TOKEN, ...x });
+  const loaded = await call(own('load'), '2.2.2.2');
+  assert.deepEqual(loaded.data.details, { name: 'Pat', cc: 'US', zip: '84001', goal: 'strict', social_platform: 'x', social_handle: 'pat', showCity: false });
+  const wrong = await call(own('delete', { editCode: 'AAAA-AAAA' }), '3.3.3.3');
+  const unknown = await call(own('delete', { email: 'no@example.org' }), '3.3.3.3');
+  assert.equal(wrong.status, 403); assert.deepEqual(wrong.data, unknown.data);
+  assert.equal((await call(own('load', { turnstile: 'bad' }), '4.4.4.4')).status, 403);
+  db.exec('UPDATE cm_participants SET hidden = 1');
+  assert.equal((await call(own('delete'), '5.5.5.5')).status, 403);
+  db.exec('UPDATE cm_participants SET hidden = 0');
+  assert.equal((await call(own('delete'), '5.5.5.5')).data.deleted, true);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cm_participants').get().n, 0);
+  for (let i = 0; i < 5; i++) await call(own('load'), '6.6.6.6');
+  assert.equal((await call(own('load'), '6.6.6.6')).status, 429);
 });

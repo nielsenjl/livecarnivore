@@ -5,7 +5,6 @@
  "90-day challenge": "90天挑战",
  "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">关于</a> · <a href=\"/giveaway/\">抽奖活动</a> · <a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名字可以不填</b>可以填名字、昵称，或者留空，这样会显示为“匿名食肉者”。",
- "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>随时可以退出</b>用你报名时的邮箱发邮件到 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>，我们就会撤下你的标记。否则，图钉会在你加入或最后一次更新 24 个月后自动删除。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>无需密码，无需付款</b>本网站没有可被盗用的账户，也不涉及银行卡信息。每个页面都通过 Cloudflare 使用安全的加密连接（HTTPS），人机验证会拦截虚假报名。",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>只有你能修改你的标记</b>我们只保存修改码的加密形式，从不保存修改码本身。新的修改码只会发送到该标记上已登记的邮箱。",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>隐私更新。</b>自 2027 年 1 月 10 日起，每个图钉会在加入或最后一次更新 24 个月后自动删除。<a href=\"/privacy/#keep\">查看详情</a>",
@@ -286,5 +285,14 @@
  "Enter the giveaway": "参加抽奖",
  "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售你的信息，也不会与广告商分享。网站运营会借助少数几项服务。<a href=\"/privacy/\">阅读隐私政策</a>。",
  "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "图钉显示的是一个大致范围，而不是你的确切位置，因此可能不会正好落在你所在的城市上。",
- "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "免费参加，美国境内免运费。地图上的每个人都计入人数，但只有年满18岁（如居住地的成年年龄更高，则须达到该年龄）的美国50个州居民可以参加。"
+ "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "免费参加，美国境内免运费。地图上的每个人都计入人数，但只有年满18岁（如居住地的成年年龄更高，则须达到该年龄）的美国50个州居民可以参加。",
+ "<b>Leave any time</b>Delete your pin in the sign-up form with your email and edit code, or email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>随时可以退出</b>你可以在注册表单中用邮箱和编辑码删除图钉。用你报名时的邮箱发邮件到 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>，我们就会撤下你的标记。否则，图钉会在你加入或最后一次更新 24 个月后自动删除。",
+ "Load my saved details": "载入我保存的信息",
+ "Delete my pin": "删除我的图钉",
+ "Press again to delete your pin for good": "再按一次将永久删除你的图钉",
+ "Your pin has been deleted.": "你的图钉已删除。",
+ "Enter your email and edit code first.": "请先输入邮箱和编辑码。",
+ "Your details are filled in. Change what you like, tick the box, then press Save my changes.": "信息已填好。修改需要的内容，勾选方框后保存。",
+ "That email and edit code don't match. Check both, or press “Request a new code”.": "邮箱与编辑码不匹配。请检查两项，或申请新的编辑码。",
+ "This pin can't be changed here. Email contact@livecarnivore.org.": "此图钉无法在这里修改。请发邮件至 contact@livecarnivore.org。"
 }
