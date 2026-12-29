@@ -191,6 +191,8 @@ p{margin:0 0 16px;max-width:66ch}
 .hero-text{padding:56px 40px 48px max(28px,calc((100vw - 1240px)/2 + 28px));display:flex;flex-direction:column;justify-content:center;gap:22px}
 .hero h1{font-size:clamp(44px,4.2vw,72px);line-height:.98;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .hero h1 span{display:block}
+.cal-pill{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;margin-top:16px;padding:8px 20px;border:1px solid var(--lc-molten-copper);border-radius:999px;box-shadow:var(--glow);font-weight:700;font-size:16px;text-decoration:none}
+.cal-pill::after{content:"\2192";margin-left:10px}
 @media (min-width:1500px){.hero{grid-template-columns:calc((100vw - 1240px)/2 + 588px) minmax(0,1fr)}}
 .hero-lead{font-size:20px;line-height:1.5;font-weight:500;margin:0}
 .hero-more{color:var(--soft);margin:0}
@@ -588,6 +590,7 @@ LIVE CARNIVORE™</a>
 <a href="#resources">Resources</a>
 <a class="menu-only" href="#partners">Partners</a>
 <a href="/shop/">Shop</a>
+<a class="menu-only" href="/meat-calendar/">Meat calendar</a>
 <a class="menu-only" href="/giveaway/">Giveaway</a>
 <a class="menu-only" href="/about/">About</a>
 </nav>
@@ -611,6 +614,7 @@ LIVE CARNIVORE™</a>
 <a class="btn" href="#join">Put me on the map</a>
 <a class="btn ghost" href="#community">Explore the community</a>
 </div>
+<a class="cal-pill" href="/meat-calendar/">See the 2027 Meat Calendar</a>
 <div class="tally" aria-live="polite">
 <div><b id="t-people">–</b>people in</div>
 <div><b id="t-countries">–</b>countries</div>
