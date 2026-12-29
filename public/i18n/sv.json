@@ -158,7 +158,6 @@
  "Private lookup: {place}.": "Privat sökning: {place}.",
  "Processed meats with sugar or fillers": "Charkuterier med socker eller fyllnadsmedel",
  "Put me on the map": "Sätt mig på kartan",
- "Put your pin<span>on the map.</span>": "Sätt din nål<span>på kartan.</span>",
  "Questions": "Frågor",
  "Questions people ask": "Vanliga frågor",
  "Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.": "Gårdar, slakterier, ranchar och köttleveranser. Berätta var du levererar eller säljer.",
@@ -269,7 +268,6 @@
  "{n} days to go": "{n} dagar kvar",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "{n} kvar till {goal}. Om minst {goal} personer finns på kartan när anmälan stänger vinner en person ett ThermoWorks RFX Starter Kit.",
  "{n} people here": "{n} personer här",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alla rättigheter förbehållna. Inte knutet till någon av personerna eller sajterna som listas.",
  "View my pin on the globe": "Visa min nål på jordgloben",
  "Copy code": "Kopiera koden",
  "Code copied": "Koden kopierad",
@@ -294,5 +292,8 @@
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>Din nål visar aldrig din exakta plats</b>Vi flyttar nålen till närmaste punkt i ett rutnät, inom 8 km (5 miles) från mitten av postnumret eller orten du angav. I stora postnummerområden på landsbygden kan den mitten ligga längre från dig. Nålar sparade före 28 december 2026 behåller ett större område, upp till cirka 40 km (25 miles), tills du sparar dem igen. Ditt postnummer (eller ort) visas inte på den offentliga kartan.",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "Din nål visar en ungefärlig plats, inte din exakta position, så den kanske inte hamnar precis på din stad.",
  "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "Jag är 16 år eller äldre. Visa min ungefärliga nål (inom cirka 8 km från mitt postnummer eller min ort), mitt land, min delstat eller region, mitt kostmål, när jag gick med och det namn, den ort eller det användarnamn jag väljer att dela på den här offentliga kartan, enligt <a href=\"/privacy/\" target=\"_blank\">integritetspolicyn</a> och <a href=\"/terms/\" target=\"_blank\">användarvillkoren</a>.",
- "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "Inget postnummer där du bor? Skriv din ort eller stad. Vi skickar det till en karttjänst för att hitta ditt område."
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "Inget postnummer där du bor? Skriv din ort eller stad. Vi skickar det till en karttjänst för att hitta ditt område.",
+ "Join the worldwide<span>carnivore community map.</span>": "Gå med på världskartan<span>för carnivore-gemenskapen.</span>",
+ "<b>Take medicine, pregnant, or have a health condition?</b> Talk to your doctor first. <a href=\"#doctor\">Read the full warning.</a>": "<b>Tar du medicin, är gravid eller har en sjukdom?</b> Prata med din läkare först. <a href=\"#doctor\">Läs hela varningen.</a>",
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with the people or sites listed, except partners marked as such.": "© 2026 Live Carnivore LLC. Alla rättigheter förbehållna. Ingen koppling till de listade personerna eller webbplatserna, förutom partner som är markerade som sådana."
 }
