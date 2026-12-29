@@ -111,8 +111,8 @@ test('How to enter switch: off = coming soon and no entries; on = entries only d
   GIVEAWAY.howToEnter = true;
   assert.equal((await post({ ...HUMAN, DB }, {}, '1.1.1.1', handler)).status, 200);
   const page = read('public/giveaway/index.html');
-  assert.match(page, /<div id="enter-area" hidden>/);
-  assert.match(page, /Coming soon!/);
+  assert.match(page, /<div id="enter-area">/); // shown even if the status check fails
+  assert.match(page, /<div class="soon" id="soon" hidden>/);
 });
 
 test('giveaway pages: free, no social requirement, run independently, rules linked', () => {

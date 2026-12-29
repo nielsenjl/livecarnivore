@@ -158,7 +158,6 @@
  "Private lookup: {place}.": "Busca privada: {place}.",
  "Processed meats with sugar or fillers": "Carnes processadas com açúcar ou aditivos",
  "Put me on the map": "Me coloque no mapa",
- "Put your pin<span>on the map.</span>": "Coloque seu marcador<span>no mapa.</span>",
  "Questions": "Perguntas",
  "Questions people ask": "Perguntas frequentes",
  "Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.": "Fazendas, açougues, granjas e entrega de carne. Conte para onde você envia ou onde vende.",
@@ -269,7 +268,6 @@
  "{n} days to go": "Faltam {n} dias",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "Faltam {n} para chegar a {goal}. Se houver pelo menos {goal} pessoas no mapa quando as inscrições encerrarem, uma pessoa ganhará um ThermoWorks RFX Starter Kit.",
  "{n} people here": "{n} pessoas aqui",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Todos os direitos reservados. Sem vínculo com nenhuma das pessoas ou sites listados.",
  "View my pin on the globe": "Ver meu pin no globo",
  "Copy code": "Copiar código",
  "Code copied": "Código copiado",
@@ -294,5 +292,8 @@
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>Seu pin nunca marca o local exato</b>Movemos seu pin para o ponto mais próximo de uma grade, a até 8 km (5 milhas) do centro do CEP ou da cidade que você digitou. Em áreas rurais com CEPs grandes, esse centro pode ficar mais longe de você. Pins salvos antes de 28 de dezembro de 2026 mantêm uma área mais ampla, de até cerca de 40 km (25 milhas), até serem salvos de novo. Seu CEP (ou cidade) não aparece no mapa público.",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "Seu pin mostra um ponto aproximado, não sua localização exata, por isso pode não ficar bem em cima da sua cidade.",
  "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "Tenho 16 anos ou mais. Mostrar neste mapa público meu marcador aproximado (a cerca de 8 km ou 5 milhas do meu CEP ou cidade), país, estado ou região, objetivo alimentar, data de inscrição e o nome, a cidade ou o usuário de rede social que eu escolher compartilhar, conforme a <a href=\"/privacy/\" target=\"_blank\">Política de Privacidade</a> e os <a href=\"/terms/\" target=\"_blank\">Termos de Uso</a>.",
- "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "Não existe CEP onde você mora? Digite sua cidade. Enviamos isso a um serviço de mapas para encontrar sua região."
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "Não existe CEP onde você mora? Digite sua cidade. Enviamos isso a um serviço de mapas para encontrar sua região.",
+ "Join the worldwide<span>carnivore community map.</span>": "Entre no mapa mundial<span>da comunidade carnívora.</span>",
+ "<b>Take medicine, pregnant, or have a health condition?</b> Talk to your doctor first. <a href=\"#doctor\">Read the full warning.</a>": "<b>Toma remédios, está grávida ou tem algum problema de saúde?</b> Fale primeiro com seu médico. <a href=\"#doctor\">Leia o aviso completo.</a>",
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with the people or sites listed, except partners marked as such.": "© 2026 Live Carnivore LLC. Todos os direitos reservados. Sem afiliação com as pessoas ou sites listados, exceto os parceiros identificados como tal."
 }

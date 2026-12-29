@@ -132,14 +132,15 @@ label.check input{width:22px;height:22px;flex:none;margin:1px 0 0}
 </div>
 
 <div id="how">
-<div class="soon" id="soon">
+<div class="soon" id="soon" hidden>
 <h2>How to enter</h2>
 <p class="soon-b">Coming soon!</p>
 <p>We'll share how to enter here and on X before the giveaway starts. The best way to get ready: <a href="/#join">put your pin on the map</a> and invite your carnivore friends, so we reach the goal.</p>
 </div>
-<p class="fine" id="soon-fine">This giveaway is run by Live Carnivore LLC. No purchase will ever be needed to enter. Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
-<div id="enter-area" hidden>
+<p class="fine" id="soon-fine" hidden>This giveaway is run by Live Carnivore LLC. No purchase will ever be needed to enter. Live Carnivore content is for community and educational purposes only. It is not medical advice.</p>
+<div id="enter-area">
 <h2>How to enter</h2>
+<p class="msg bad" id="load-err" role="status" hidden>We couldn't load the latest giveaway details. <button class="btn ghost" type="button" id="load-retry">Try again</button></p>
 <p>There are two separate steps. Joining the map doesn't enter you in the giveaway: you also need to fill in the entry form.</p>
 <ol class="steps">
 <li><h3>Join the map</h3>
@@ -221,8 +222,15 @@ function closedText(g){
   return g.winnerPicked?'Entries are closed. The winner has been drawn and contacted by email. Thanks to everyone who took part!'
     :'Entries are closed. We reached '+T+'! One winner will be drawn from the eligible entries and contacted by email.';
 }
+// The page shows the steps and form as written; this fills in the live count and closes entries.
+// If the check fails after the closing time, the form is still taken down.
+function load(){
 fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(g){
-  if(!g)return;
+  $('load-err').hidden=!!g;
+  if(!g){
+    if(LIVE&&Date.now()>Date.parse('2027-02-01T06:59:59Z')){form.hidden=true;$('closed').hidden=false;$('closed').textContent='Entries are closed.';}
+    return;
+  }
   if(g.prize)$('prize').textContent=g.prize;
   $('when').textContent=day(g.starts)+' to '+day(g.ends);
   if(g.goal&&typeof g.count==='number'){
@@ -236,12 +244,15 @@ fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(funct
   }
   document.querySelectorAll('.end').forEach(function(e){e.textContent=day(g.ends);});
   if(g.howToEnter){$('soon').hidden=true;$('soon-fine').hidden=true;$('enter-area').hidden=false;if(location.hash==='#enter')$('enter').scrollIntoView();}
-  else return;
+  else{$('soon').hidden=false;$('soon-fine').hidden=false;$('enter-area').hidden=true;return;}
   if(!g.open){
     form.hidden=true;var c=$('closed');c.hidden=false;
     c.textContent=g.status==='soon'?'Entries open on '+day(g.starts)+' (Mountain Time). Join the map now so you\u2019re ready.':closedText(g);
   }
 });
+}
+$('load-retry').addEventListener('click',load);
+load();
 form.addEventListener('submit',function(e){
   e.preventDefault();
   var f=form;

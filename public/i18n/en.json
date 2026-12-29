@@ -10,6 +10,7 @@
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>",
+ "<b>Take medicine, pregnant, or have a health condition?</b> Talk to your doctor first. <a href=\"#doctor\">Read the full warning.</a>": "<b>Take medicine, pregnant, or have a health condition?</b> Talk to your doctor first. <a href=\"#doctor\">Read the full warning.</a>",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.",
  "<b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.",
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.",
@@ -118,6 +119,7 @@
  "Join the map": "Join the map",
  "Join the map (header button)": "Join the map (header button)",
  "Join the worldwide carnivore diet community. Put your pin on the map, discover resources and celebrate World Carnivore Month every January.": "Join the worldwide carnivore diet community. Put your pin on the map, discover resources and celebrate World Carnivore Month every January.",
+ "Join the worldwide<span>carnivore community map.</span>": "Join the worldwide<span>carnivore community map.</span>",
  "Joined": "Joined",
  "Just curious": "Just curious",
  "Just curious for now": "Just curious for now",
@@ -173,7 +175,6 @@
  "Private lookup: {place}.": "Private lookup: {place}.",
  "Processed meats with sugar or fillers": "Processed meats with sugar or fillers",
  "Put me on the map": "Put me on the map",
- "Put your pin<span>on the map.</span>": "Put your pin<span>on the map.</span>",
  "Questions": "Questions",
  "Questions people ask": "Questions people ask",
  "Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.": "Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.",
@@ -294,5 +295,5 @@
  "{n} days to go": "{n} days to go",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.",
  "{n} people here": "{n} people here",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed."
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with the people or sites listed, except partners marked as such.": "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with the people or sites listed, except partners marked as such."
 }
