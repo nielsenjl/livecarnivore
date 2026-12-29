@@ -86,7 +86,6 @@
  "Finding {code}…": "{code}を検索しています…",
  "Fish and seafood": "魚介類",
  "Free carnivore community, open all year": "無料のカーニボアコミュニティ、一年中参加受付中",
- "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States, 18 and older, can enter.": "応募無料、米国内は送料無料。地図の参加者は全員人数に含まれますが、応募できるのは米国50州にお住まいの18歳以上の方に限ります。",
  "Get listed here": "ここに掲載する",
  "Getting started and recipes": "はじめ方とレシピ",
  "Giveaway": "プレゼント企画",
@@ -286,5 +285,6 @@
  "For U.S. residents only. See the Official Rules for who can enter.": "米国居住者限定です。応募資格は公式ルールをご確認ください。",
  "Enter the giveaway": "プレゼント企画に応募する",
  "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>お客様の情報を販売することも、広告主と共有することもありません。サイトの運営にはいくつかのサービスを利用しています。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
- "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "ピンはおおよそのエリアを示すもので、正確な位置ではないため、お住まいの都市の真上に表示されないことがあります。"
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "ピンはおおよそのエリアを示すもので、正確な位置ではないため、お住まいの都市の真上に表示されないことがあります。",
+ "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "参加無料、米国内は送料無料。地図上の全員が人数に数えられますが、応募できるのは米国50州の居住者で18歳以上（居住地の成年年齢がそれより高い場合は成年年齢以上）の方のみです。"
 }
