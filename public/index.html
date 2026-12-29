@@ -1465,6 +1465,8 @@ $('form').addEventListener('submit',function(e){
     if(loadFailed)load();
     say(msg,'form-msg ok',function(e){
       e.textContent=x.d.updated?T('Your pin is updated, {name}.',{name:p.name}):T('You’re on the map, {name}.',{name:p.name});
+      var pa=document.createElement('p');pa.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;line-height:1.5;margin:10px 0 0';
+      pa.textContent=T('Your pin shows a broad area, not your exact location, so it may not sit right on your city.');e.appendChild(pa);
       if(code){var box=document.createElement('div');box.className='code-box';
         var a=document.createElement('span');a.textContent=T('Your edit code');var k=document.createElement('strong');k.textContent=code;
         var z=document.createElement('span');z.textContent=T('Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.');

@@ -285,5 +285,6 @@
  "You’re on the map, but you haven’t entered the giveaway yet.": "Du är med på kartan, men du har inte anmält dig till utlottningen än.",
  "For U.S. residents only. See the Official Rules for who can enter.": "Endast för bosatta i USA. Se de officiella reglerna för vem som får delta.",
  "Enter the giveaway": "Delta i utlottningen",
- "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Ingen reklam, dina uppgifter förblir dina</b>Vi säljer aldrig dina uppgifter och delar dem inte med annonsörer. Några tjänster hjälper oss att driva webbplatsen. <a href=\"/privacy/\">Läs integritetspolicyn</a>."
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Ingen reklam, dina uppgifter förblir dina</b>Vi säljer aldrig dina uppgifter och delar dem inte med annonsörer. Några tjänster hjälper oss att driva webbplatsen. <a href=\"/privacy/\">Läs integritetspolicyn</a>.",
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "Din nål visar ett större område, inte din exakta plats, så den kanske inte hamnar precis på din stad."
 }
