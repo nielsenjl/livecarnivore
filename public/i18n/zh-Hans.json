@@ -10,7 +10,6 @@
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>隐私更新。</b>自 2027 年 1 月 10 日起，每个图钉会在加入或最后一次更新 24 个月后自动删除。<a href=\"/privacy/#keep\">查看详情</a>",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>如果以下任何一条适用于你，请先咨询医生。</b> 你在服用糖尿病或降压药物：减少碳水化合物可能会让血糖和血压迅速下降，医生可能需要在最初几天就调整剂量。切勿自行停用或更改处方药。你正在怀孕或哺乳，患有心脏病、肾病、痛风或胆囊疾病，曾有进食障碍，或未满18岁。",
  "<b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>你的邮箱不会公开</b>它绝不会显示在页面上，也绝不会提供给合作伙伴。报名后你会得到一个修改码。以后要修改定位标记，请用同一个邮箱和这个修改码再报名一次。",
- "<b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>你的定位标记只显示大致区域</b>我们会把标记移到地图网格上最近的点，通常距离你填写的邮政编码或城镇30公里以内，最远约40公里，所以标记可能出现在相邻区域。你的邮政编码（或你填写的城镇）不会出现在公开地图上。",
  "@{handle} on {platform}": "{platform} 上的 @{handle}",
  "A free online carnivore lifestyle community, open all year, with a worldwide map of members, educational and lifestyle resources, and the World Carnivore Month challenge every January.": "一个免费的肉食生活方式线上社区，全年开放，有全球成员地图、学习资料和生活方式资源，以及每年一月的 World Carnivore Month 挑战。",
  "A large community forum for everyday questions, meal photos and progress stories.": "一个大型社区论坛，可以问日常问题、晒餐食照片、分享进展。",
@@ -96,7 +95,6 @@
  "How to enter": "如何参加",
  "How we keep your information safe": "我们如何保护你的信息",
  "I feel tired or get headaches in the first week. Is that normal?": "第一周我感到疲倦或头痛，正常吗？",
- "I'm 16 or older. Show my approximate pin, country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "我已年满16岁。同意按照<a href=\"/privacy/\" target=\"_blank\">隐私政策</a>和<a href=\"/terms/\" target=\"_blank\">使用条款</a>，在这张公开地图上显示我的大致定位、国家、州或地区、饮食目标、加入日期，以及我选择公开的名字、城市或社交账号。",
  "If at least 500 people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "报名截止时，如果地图上至少有 500 人，一位幸运得主将获得 ThermoWorks RFX Starter Kit。",
  "Is there research on the carnivore diet?": "有关于食肉饮食的研究吗？",
  "Isn't this expensive?": "这样不会很贵吗？",
@@ -284,7 +282,6 @@
  "For U.S. residents only. See the Official Rules for who can enter.": "仅限美国居民。参加资格请见官方规则。",
  "Enter the giveaway": "参加抽奖",
  "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售你的信息，也不会与广告商分享。网站运营会借助少数几项服务。<a href=\"/privacy/\">阅读隐私政策</a>。",
- "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "图钉显示的是一个大致范围，而不是你的确切位置，因此可能不会正好落在你所在的城市上。",
  "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "免费参加，美国境内免运费。地图上的每个人都计入人数，但只有年满18岁（如居住地的成年年龄更高，则须达到该年龄）的美国50个州居民可以参加。",
  "<b>Leave any time</b>Delete your pin in the sign-up form with your email and edit code, or email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>随时可以退出</b>你可以在注册表单中用邮箱和编辑码删除图钉。用你报名时的邮箱发邮件到 <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a>，我们就会撤下你的标记。否则，图钉会在你加入或最后一次更新 24 个月后自动删除。",
  "Load my saved details": "载入我保存的信息",
@@ -294,5 +291,8 @@
  "Enter your email and edit code first.": "请先输入邮箱和编辑码。",
  "Your details are filled in. Change what you like, tick the box, then press Save my changes.": "信息已填好。修改需要的内容，勾选方框后保存。",
  "That email and edit code don't match. Check both, or press “Request a new code”.": "邮箱与编辑码不匹配。请检查两项，或申请新的编辑码。",
- "This pin can't be changed here. Email contact@livecarnivore.org.": "此图钉无法在这里修改。请发邮件至 contact@livecarnivore.org。"
+ "This pin can't be changed here. Email contact@livecarnivore.org.": "此图钉无法在这里修改。请发邮件至 contact@livecarnivore.org。",
+ "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>图钉不会显示你的确切位置</b>我们把图钉移到网格上最近的点，距你填写的邮编或城镇中心不超过8公里（5英里）。在邮编区域较大的农村地区，该中心可能离你更远。2026年12月28日之前保存的图钉仍保持较大范围（最多约40公里/25英里），直到你重新保存。你的邮编（或城镇）不会显示在公开地图上。",
+ "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "图钉显示的是大致位置而非确切地点，因此可能不会正好落在你的城市上。",
+ "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "我已年满16岁。同意按照<a href=\"/privacy/\" target=\"_blank\">隐私政策</a>和<a href=\"/terms/\" target=\"_blank\">使用条款</a>（距我的邮编或城镇约8公里以内），在这张公开地图上显示我的大致定位、国家、州或地区、饮食目标、加入日期，以及我选择公开的名字、城市或社交账号。"
 }

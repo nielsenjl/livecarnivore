@@ -49,7 +49,7 @@ async function schema(db) {
       state TEXT, city TEXT, zip TEXT, lat REAL, lng REAL, goal TEXT, created TEXT, updated TEXT)`),
     db.prepare("CREATE TABLE IF NOT EXISTS cm_rate (ip TEXT, ts INTEGER)"),
   ]);
-  for (const col of ["social_platform TEXT", "social_handle TEXT", "show_city INTEGER NOT NULL DEFAULT 0", "edit_hash TEXT", "hidden INTEGER NOT NULL DEFAULT 0"]) {
+  for (const col of ["social_platform TEXT", "social_handle TEXT", "show_city INTEGER NOT NULL DEFAULT 0", "edit_hash TEXT", "hidden INTEGER NOT NULL DEFAULT 0", "fine INTEGER NOT NULL DEFAULT 0"]) {
     try { await db.prepare("ALTER TABLE cm_participants ADD COLUMN " + col).run(); } catch (e) {} // already there
   }
 }
@@ -238,13 +238,16 @@ export async function ipHash(request) {
   return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Apply the same half-degree grid to legacy pins and new submissions. A pin moves at most a quarter degree each way:
-// usually under 20 mi / 30 km, never more than about 25 mi / 40 km at US latitudes (the page and Privacy Policy say so).
+// Public pins are snapped to a grid; the exact point is never sent out. Pins saved through a form that says
+// "within about 5 miles" (fine = 1) use a 0.1-degree grid: never more than 5 mi / 8 km from the looked-up point.
+// Everyone else signed up to a broad area and stays on the half-degree grid (up to about 25 mi / 40 km)
+// until they save their pin again (Jason, 2026-12-28).
 const half = (v) => Math.round(v * 2) / 2;
+const tenth = (v) => Math.round(v * 10) / 10;
 const publicRow = (r) => ({
   id: r.id, name: r.name, cc: r.cc, country: r.country, state: r.state, city: r.show_city === 1 ? r.city : "",
   // Only the date is public (YYYY-MM-DD, UTC); the full timestamp stays private.
-  lat: half(r.lat), lng: half(r.lng), goal: r.goal, joined: String(r.created || "").slice(0, 10),
+  lat: (r.fine === 1 ? tenth : half)(r.lat), lng: (r.fine === 1 ? tenth : half)(r.lng), goal: r.goal, joined: String(r.created || "").slice(0, 10),
   social: r.social_platform && r.social_handle ? { platform: r.social_platform, handle: r.social_handle } : null,
 });
 
@@ -374,7 +377,7 @@ export async function onRequest({ request, env, ctx }) {
 
   if (request.method === "GET") {
     const { results } = await db.prepare(
-      "SELECT id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle FROM cm_participants WHERE hidden = 0 ORDER BY id DESC LIMIT 20000"
+      "SELECT id,name,cc,country,state,city,show_city,fine,lat,lng,goal,created,social_platform,social_handle FROM cm_participants WHERE hidden = 0 ORDER BY id DESC LIMIT 20000"
     ).all();
     return json({ count: results.length, participants: results.map(publicRow), giveaway: { goal: GIVEAWAY.goal, ends: GIVEAWAY.ends } });
   }
@@ -448,14 +451,14 @@ export async function onRequest({ request, env, ctx }) {
   const ts = new Date().toISOString();
 
   const row = await db.prepare(
-    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,show_city,created,updated,edit_hash)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO cm_participants (email,name,cc,country,state,city,zip,lat,lng,goal,social_platform,social_handle,show_city,created,updated,edit_hash,fine)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(email) DO UPDATE SET name=excluded.name, cc=excluded.cc, country=excluded.country, state=excluded.state,
        city=excluded.city, zip=excluded.zip, lat=excluded.lat, lng=excluded.lng, goal=excluded.goal,
-       social_platform=excluded.social_platform, social_handle=excluded.social_handle, show_city=excluded.show_city, updated=excluded.updated
-     RETURNING id,name,cc,country,state,city,show_city,lat,lng,goal,created,social_platform,social_handle,hidden`
+       social_platform=excluded.social_platform, social_handle=excluded.social_handle, show_city=excluded.show_city, updated=excluded.updated, fine=excluded.fine
+     RETURNING id,name,cc,country,state,city,show_city,fine,lat,lng,goal,created,social_platform,social_handle,hidden`
   ).bind(email, name, cc, country, state, city, zip, lat, lng, goal, sp || null, sh || null, b.showCity === true ? 1 : 0, ts, ts,
-    editCode ? await editHash(email, editCode) : null).first();
+    editCode ? await editHash(email, editCode) : null, b.area === "near" ? 1 : 0).first();
   await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run();
 
   if (row.hidden) return json({ ok: true }); // hidden pins stay off the page (and out of alerts)
