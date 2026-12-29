@@ -1,0 +1,951 @@
+[
+ {
+  "id": "global-world-carnivore-month-2027",
+  "name": "World Carnivore Month (Jan 1–31)",
+  "local_name": null,
+  "date_2027": "2027-01-01",
+  "day_of_week": "Friday",
+  "recurrence_rule": "All of January, every year (started Jan 1, 2018 by Dr. Shawn Baker)",
+  "region": "Global",
+  "country_code": "GLOBAL",
+  "category": "carnivore",
+  "lead_in_date_2027": "2026-12-30",
+  "description": "Informal 31-day animal-food challenge observed every January. January 2027 is its 10th year. Runs through January 31.",
+  "hashtags": [
+   "WorldCarnivoreMonth",
+   "Carnivore",
+   "CarnivoreDiet"
+  ],
+  "source_url": "https://www.carnivorerx.com/what-is-world-carnivore-month/",
+  "end_date_2027": "2027-01-31",
+  "end_day_of_week": "Sunday"
+ },
+ {
+  "id": "au-national-bbq-day-australia-day-2027",
+  "name": "Australia Day / Australia's National BBQ Day",
+  "local_name": null,
+  "date_2027": "2027-01-26",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "January 26 every year",
+  "region": "Oceania",
+  "country_code": "AU",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-01-24",
+  "description": "Australia Day (Jan 26) is widely treated in Australia as the national BBQ day, with lamb, sausages ('snags') and backyard barbies.",
+  "hashtags": [
+   "AustraliaDay",
+   "Lamb",
+   "BBQ"
+  ],
+  "source_url": "https://www.onlysydney.com.au/bbq-day"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-01",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-01-29",
+  "day_of_week": "Friday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-01-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "jp-oniku-no-hi-feb-2027",
+  "name": "O-Niku no Hi (February Meat Day)",
+  "local_name": "お肉の日（2月9日）",
+  "date_2027": "2027-02-09",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "February 9 every year (February has no 29th except in leap years)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-02-07",
+  "description": "February stand-in for Japan's monthly Meat Day, promoted by the national butcher association since 2017. 2027 is not a leap year, so Feb 9 is February's only Meat Day.",
+  "hashtags": [
+   "お肉の日",
+   "肉の日",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-pork-rind-day-2027",
+  "name": "National Pork Rind Day",
+  "local_name": null,
+  "date_2027": "2027-02-14",
+  "day_of_week": "Sunday",
+  "recurrence_rule": "Day of the Super Bowl (Super Bowl LXI is Sunday, Feb 14, 2027)",
+  "region": "North America",
+  "country_code": "US",
+  "category": "pork",
+  "lead_in_date_2027": "2027-02-12",
+  "description": "Declared by Rudolph Foods in 2011 to fall on Super Bowl Sunday. NFL lists Super Bowl LXI on Sunday, February 14, 2027.",
+  "hashtags": [
+   "NationalPorkRindDay",
+   "PorkRinds",
+   "Carnivore"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-pork-rind-day-day-of-the-big-game"
+ },
+ {
+  "id": "nz-national-lamb-day-2027",
+  "name": "National Lamb Day (New Zealand)",
+  "local_name": null,
+  "date_2027": "2027-02-15",
+  "day_of_week": "Monday",
+  "recurrence_rule": "February 15 every year",
+  "region": "Oceania",
+  "country_code": "NZ",
+  "category": "poultry-lamb",
+  "lead_in_date_2027": "2027-02-13",
+  "description": "Marks the first shipment of frozen lamb from Port Chalmers, Otago to London on Feb 15, 1882. Supported by Beef + Lamb New Zealand.",
+  "hashtags": [
+   "NationalLambDay",
+   "Lamb",
+   "NewZealand"
+  ],
+  "source_url": "https://www.nationallambday.co.nz/"
+ },
+ {
+  "id": "uk-national-butchers-week-2027",
+  "name": "National Butchers' Week (UK), Mar 1–7",
+  "local_name": null,
+  "date_2027": "2027-03-01",
+  "day_of_week": "Monday",
+  "recurrence_rule": "First full week of March (Monday to Sunday)",
+  "region": "Europe",
+  "country_code": "GB",
+  "category": "butcher",
+  "lead_in_date_2027": "2027-02-27",
+  "description": "UK week celebrating local butchers and their craft, promoted by National Craft Butchers. In 2027 it runs Monday Mar 1 to Sunday Mar 7.",
+  "hashtags": [
+   "NationalButchersWeek",
+   "Butcher",
+   "EatMeat"
+  ],
+  "source_url": "https://www.awarenessdays.com/awareness-days-calendar/national-butchers-week/",
+  "end_date_2027": "2027-03-07",
+  "end_day_of_week": "Sunday"
+ },
+ {
+  "id": "us-national-meatball-day-2027",
+  "name": "National Meatball Day",
+  "local_name": null,
+  "date_2027": "2027-03-09",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "March 9 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-03-07",
+  "description": "US food day for meatballs, listed by National Day Calendar on March 9.",
+  "hashtags": [
+   "NationalMeatballDay",
+   "Meatballs"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-meatball-day-march-9"
+ },
+ {
+  "id": "us-national-corned-beef-cabbage-day-2027",
+  "name": "National Corned Beef and Cabbage Day",
+  "local_name": null,
+  "date_2027": "2027-03-17",
+  "day_of_week": "Wednesday",
+  "recurrence_rule": "March 17 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-03-15",
+  "description": "US food day on March 17 for corned beef, listed by National Day Calendar.",
+  "hashtags": [
+   "CornedBeef",
+   "StPatricksDay"
+  ],
+  "source_url": "https://www.nationaldaycalendar.com/national-day/national-corned-beef-and-cabbage-day-march-17"
+ },
+ {
+  "id": "us-national-cheesesteak-day-2027",
+  "name": "National Cheesesteak Day",
+  "local_name": null,
+  "date_2027": "2027-03-24",
+  "day_of_week": "Wednesday",
+  "recurrence_rule": "March 24 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-03-22",
+  "description": "Philadelphia's cheesesteak day, March 24.",
+  "hashtags": [
+   "NationalCheesesteakDay",
+   "Cheesesteak"
+  ],
+  "source_url": "https://calendarena.com/usa/national-cheesesteak-day/"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-03",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-03-29",
+  "day_of_week": "Monday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-03-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "br-dia-do-churrasco-2027",
+  "name": "Dia do Churrasco (Brazil)",
+  "local_name": "Dia do Churrasco e do Chimarrão",
+  "date_2027": "2027-04-24",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "April 24 every year",
+  "region": "South America",
+  "country_code": "BR",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-04-22",
+  "description": "Brazilian barbecue day. In Rio Grande do Sul it is official as Dia do Churrasco e do Chimarrão under State Law No. 11.929 of 2003.",
+  "hashtags": [
+   "DiaDoChurrasco",
+   "Churrasco",
+   "Picanha"
+  ],
+  "source_url": "https://umchurras.com.br/glossario/dia-do-churrasco/"
+ },
+ {
+  "id": "national-steak-day-2027",
+  "name": "National Steak Day",
+  "local_name": null,
+  "date_2027": "2027-04-25",
+  "day_of_week": "Sunday",
+  "recurrence_rule": "April 25 every year (since 2019)",
+  "region": "International",
+  "country_code": "INTL",
+  "category": "beef",
+  "lead_in_date_2027": "2027-04-23",
+  "description": "Unofficial steak day on April 25, observed in the UK (since 2019) and promoted by US steakhouses such as Ruth's Chris.",
+  "hashtags": [
+   "NationalSteakDay",
+   "Steak",
+   "Carnivore"
+  ],
+  "source_url": "https://www.checkiday.com/e3411bafea8c1d6c6489c191ae739882/national-steak-day-uk"
+ },
+ {
+  "id": "us-national-prime-rib-day-2027",
+  "name": "National Prime Rib Day",
+  "local_name": null,
+  "date_2027": "2027-04-27",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "April 27 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-04-25",
+  "description": "National Day Calendar lists National Prime Rib Day annually on April 27.",
+  "hashtags": [
+   "NationalPrimeRibDay",
+   "PrimeRib",
+   "Steak"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-prime-rib-day-april-27"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-04",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-04-29",
+  "day_of_week": "Thursday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-04-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-beef-month-2027",
+  "name": "National Beef Month (May)",
+  "local_name": null,
+  "date_2027": "2027-05-01",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "All of May",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-04-29",
+  "description": "May is recognized as National Beef Month in the US; US senators introduced resolutions supporting the designation (for example for May 2026).",
+  "hashtags": [
+   "NationalBeefMonth",
+   "Beef",
+   "Carnivore"
+  ],
+  "source_url": "https://www.beefmagazine.com/livestock-management/klobuchar-introduces-resolution-to-designate-may-as-national-beef-month",
+  "end_date_2027": "2027-05-31",
+  "end_day_of_week": "Monday"
+ },
+ {
+  "id": "us-national-barbecue-day-2027",
+  "name": "National Barbecue Day",
+  "local_name": null,
+  "date_2027": "2027-05-16",
+  "day_of_week": "Sunday",
+  "recurrence_rule": "May 16 every year (fixed date)",
+  "region": "North America",
+  "country_code": "US",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-05-14",
+  "description": "Fixed on May 16 each year, in the middle of National Barbecue Month (May).",
+  "hashtags": [
+   "NationalBarbecueDay",
+   "BBQ"
+  ],
+  "source_url": "https://memorialday2026.com/national-barbecue-day-2027/"
+ },
+ {
+  "id": "us-national-brisket-day-2027",
+  "name": "National Brisket Day",
+  "local_name": null,
+  "date_2027": "2027-05-28",
+  "day_of_week": "Friday",
+  "recurrence_rule": "May 28 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-05-26",
+  "description": "National Day Calendar lists National Brisket Day every year on May 28.",
+  "hashtags": [
+   "NationalBrisketDay",
+   "Brisket",
+   "BBQ"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-brisket-day-may-28"
+ },
+ {
+  "id": "us-national-hamburger-day-2027",
+  "name": "National Hamburger Day / National Burger Day (US)",
+  "local_name": null,
+  "date_2027": "2027-05-28",
+  "day_of_week": "Friday",
+  "recurrence_rule": "May 28 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-05-26",
+  "description": "National Day Calendar lists National Hamburger Day on May 28, closing National Burger Month. Burger Beast also places National Burger Day on May 28.",
+  "hashtags": [
+   "NationalBurgerDay",
+   "NationalHamburgerDay",
+   "Burger"
+  ],
+  "source_url": "https://www.nationaldaycalendar.com/national-day/national-hamburger-day-may-28"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-05",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-05-29",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-05-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-egg-day-2027",
+  "name": "National Egg Day",
+  "local_name": null,
+  "date_2027": "2027-06-03",
+  "day_of_week": "Thursday",
+  "recurrence_rule": "June 3 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "eggs-dairy",
+  "lead_in_date_2027": "2027-06-01",
+  "description": "Observed annually on June 3.",
+  "hashtags": [
+   "NationalEggDay",
+   "Eggs",
+   "Carnivore"
+  ],
+  "source_url": "https://calendarena.com/usa/national-egg-day/"
+ },
+ {
+  "id": "us-national-jerky-day-2027",
+  "name": "National Jerky Day",
+  "local_name": null,
+  "date_2027": "2027-06-12",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "June 12 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-06-10",
+  "description": "Founded in 2012 by Jack Link's and the Wisconsin Beef Council; listed by National Day Calendar on June 12.",
+  "hashtags": [
+   "NationalJerkyDay",
+   "Jerky",
+   "Carnivore"
+  ],
+  "source_url": "https://www.nationaldaycalendar.com/national-day/national-jerky-day-june-12"
+ },
+ {
+  "id": "us-national-wagyu-day-2027",
+  "name": "National Wagyu Day",
+  "local_name": null,
+  "date_2027": "2027-06-21",
+  "day_of_week": "Monday",
+  "recurrence_rule": "June 21 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-06-19",
+  "description": "Listed by National Day Calendar on June 21; also marked internationally as Wagyu Day.",
+  "hashtags": [
+   "WagyuDay",
+   "Wagyu",
+   "Steak"
+  ],
+  "source_url": "https://www.nationaldaycalendar.com/national-day/national-wagyu-day-june-21"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-06",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-06-29",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-06-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-fried-chicken-day-2027",
+  "name": "National Fried Chicken Day",
+  "local_name": null,
+  "date_2027": "2027-07-06",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "July 6 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "poultry-lamb",
+  "lead_in_date_2027": "2027-07-04",
+  "description": "US food day on July 6, widely marked by restaurant deals.",
+  "hashtags": [
+   "NationalFriedChickenDay",
+   "FriedChicken"
+  ],
+  "source_url": "https://www.daysoftheyear.com/tag/meat/"
+ },
+ {
+  "id": "us-national-hot-dog-day-2027",
+  "name": "National Hot Dog Day",
+  "local_name": null,
+  "date_2027": "2027-07-21",
+  "day_of_week": "Wednesday",
+  "recurrence_rule": "Third Wednesday in July",
+  "region": "North America",
+  "country_code": "US",
+  "category": "pork",
+  "lead_in_date_2027": "2027-07-19",
+  "description": "Falls on the third Wednesday in July; Almanac lists Wednesday, July 21, 2027.",
+  "hashtags": [
+   "NationalHotDogDay",
+   "HotDog"
+  ],
+  "source_url": "https://www.almanac.com/national-hot-dog-day"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-07",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-07-29",
+  "day_of_week": "Thursday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-07-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-chicken-wing-day-2027",
+  "name": "National Chicken Wing Day",
+  "local_name": null,
+  "date_2027": "2027-07-29",
+  "day_of_week": "Thursday",
+  "recurrence_rule": "July 29 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "poultry-lamb",
+  "lead_in_date_2027": "2027-07-27",
+  "description": "Declared in Buffalo in 1977 and celebrated annually on July 29.",
+  "hashtags": [
+   "NationalChickenWingDay",
+   "ChickenWings"
+  ],
+  "source_url": "https://www.nationalchickenwingday.com/"
+ },
+ {
+  "id": "us-national-filet-mignon-day-2027",
+  "name": "National Filet Mignon Day",
+  "local_name": null,
+  "date_2027": "2027-08-13",
+  "day_of_week": "Friday",
+  "recurrence_rule": "August 13 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-08-11",
+  "description": "National Day Calendar lists National Filet Mignon Day on August 13.",
+  "hashtags": [
+   "NationalFiletMignonDay",
+   "FiletMignon",
+   "Steak"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-filet-mignon-day-august-13"
+ },
+ {
+  "id": "world-bratwurst-day-2027",
+  "name": "World Bratwurst Day",
+  "local_name": null,
+  "date_2027": "2027-08-16",
+  "day_of_week": "Monday",
+  "recurrence_rule": "August 16 every year",
+  "region": "Global",
+  "country_code": "GLOBAL",
+  "category": "pork",
+  "lead_in_date_2027": "2027-08-14",
+  "description": "Celebrated annually on August 16.",
+  "hashtags": [
+   "WorldBratwurstDay",
+   "Bratwurst",
+   "Sausage"
+  ],
+  "source_url": "https://www.listofnationaldays.com/world-bratwurst-day/"
+ },
+ {
+  "id": "us-national-bacon-lovers-day-2027",
+  "name": "National Bacon Lovers Day",
+  "local_name": null,
+  "date_2027": "2027-08-20",
+  "day_of_week": "Friday",
+  "recurrence_rule": "August 20 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "pork",
+  "lead_in_date_2027": "2027-08-18",
+  "description": "National Day Calendar lists National Bacon Lovers Day on August 20; around since about 2015.",
+  "hashtags": [
+   "NationalBaconLoversDay",
+   "Bacon"
+  ],
+  "source_url": "https://nationaldaycalendar.com/national-bacon-lovers-day-august-20/"
+ },
+ {
+  "id": "uk-national-burger-day-2027",
+  "name": "National Burger Day (UK)",
+  "local_name": null,
+  "date_2027": "2027-08-26",
+  "day_of_week": "Thursday",
+  "recurrence_rule": "Last Thursday of August",
+  "region": "Europe",
+  "country_code": "GB",
+  "category": "beef",
+  "lead_in_date_2027": "2027-08-24",
+  "description": "UK National Burger Day falls on the last Thursday of August, ahead of the August bank holiday weekend. Thursday, August 26, 2027.",
+  "hashtags": [
+   "NationalBurgerDay",
+   "Burger",
+   "UK"
+  ],
+  "source_url": "https://www.awarenessdays.com/awareness-days-calendar/national-burger-day/"
+ },
+ {
+  "id": "jp-yakiniku-no-hi-2027",
+  "name": "Yakiniku Day (Japan's August Meat Day)",
+  "local_name": "焼肉の日",
+  "date_2027": "2027-08-29",
+  "day_of_week": "Sunday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-08-27",
+  "description": "August 29 is 焼肉の日 (Yakiniku Day), set in 1993 by the national yakiniku restaurant association (全国焼肉協会). It is also the August 肉の日.",
+  "hashtags": [
+   "焼肉の日",
+   "Yakiniku",
+   "肉の日"
+  ],
+  "source_url": "https://kamimura-bbq.com/topics/column040/"
+ },
+ {
+  "id": "us-national-baby-back-ribs-day-2027",
+  "name": "National Baby Back Ribs Day",
+  "local_name": null,
+  "date_2027": "2027-09-03",
+  "day_of_week": "Friday",
+  "recurrence_rule": "September 3 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-09-01",
+  "description": "Declared by Tony Roma's (Romacorp) in 2015; observed annually on September 3.",
+  "hashtags": [
+   "BabyBackRibs",
+   "Ribs",
+   "BBQ"
+  ],
+  "source_url": "https://www.checkiday.com/eb1f92bd254ac114f51a393842588569/national-baby-back-ribs-day"
+ },
+ {
+  "id": "intl-bacon-day-2027",
+  "name": "International Bacon Day",
+  "local_name": null,
+  "date_2027": "2027-09-04",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "First Saturday of September (Saturday before US Labor Day)",
+  "region": "Global",
+  "country_code": "GLOBAL",
+  "category": "pork",
+  "lead_in_date_2027": "2027-09-02",
+  "description": "Unofficial bacon holiday on the first Saturday of September. In 2027 that is Saturday, September 4, the Saturday before Labor Day (Mon Sep 6).",
+  "hashtags": [
+   "InternationalBaconDay",
+   "Bacon",
+   "Carnivore"
+  ],
+  "source_url": "https://www.awarenessdays.com/awareness-days-calendar/international-bacon-day/"
+ },
+ {
+  "id": "us-national-cheeseburger-day-2027",
+  "name": "National Cheeseburger Day",
+  "local_name": null,
+  "date_2027": "2027-09-18",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "September 18 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-09-16",
+  "description": "US food day on September 18, widely marked by burger chain deals.",
+  "hashtags": [
+   "NationalCheeseburgerDay",
+   "Cheeseburger",
+   "Burger"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-cheeseburger-day-september-18"
+ },
+ {
+  "id": "za-national-braai-day-2027",
+  "name": "National Braai Day (South Africa)",
+  "local_name": "Braai Day / Heritage Day",
+  "date_2027": "2027-09-24",
+  "day_of_week": "Friday",
+  "recurrence_rule": "September 24 every year (Heritage Day)",
+  "region": "Africa",
+  "country_code": "ZA",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-09-22",
+  "description": "Established in 2005 to unite South Africans around fires on September 24, which is also Heritage Day.",
+  "hashtags": [
+   "BraaiDay",
+   "Braai",
+   "SouthAfrica"
+  ],
+  "source_url": "https://braai.com/"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-09",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-09-29",
+  "day_of_week": "Wednesday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-09-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-sausage-day-2027",
+  "name": "National Sausage Day (start of National Sausage Month and National Pork Month)",
+  "local_name": null,
+  "date_2027": "2027-10-01",
+  "day_of_week": "Friday",
+  "recurrence_rule": "October 1 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "pork",
+  "lead_in_date_2027": "2027-09-29",
+  "description": "National Sausage Day is October 1, which also opens National Sausage Month and National Pork Month (all of October).",
+  "hashtags": [
+   "NationalSausageDay",
+   "Sausage",
+   "NationalPorkMonth"
+  ],
+  "source_url": "https://calendar-holidays.com/national-sausage-day/"
+ },
+ {
+  "id": "world-egg-day-2027",
+  "name": "World Egg Day",
+  "local_name": null,
+  "date_2027": "2027-10-08",
+  "day_of_week": "Friday",
+  "recurrence_rule": "Second Friday of October",
+  "region": "Global",
+  "country_code": "GLOBAL",
+  "category": "eggs-dairy",
+  "lead_in_date_2027": "2027-10-06",
+  "description": "Established in Vienna in 1996 by the World Egg Organisation for the second Friday of October. In 2027 that is Friday, October 8.",
+  "hashtags": [
+   "WorldEggDay",
+   "Eggs",
+   "Carnivore"
+  ],
+  "source_url": "https://www.wattagnet.com/egg/news/15836760/world-egg-day-2026-is-just-around-the-corner"
+ },
+ {
+  "id": "ar-dia-nacional-del-asado-2027",
+  "name": "Día Nacional del Asado (Argentina)",
+  "local_name": "Día Nacional del Asado",
+  "date_2027": "2027-10-11",
+  "day_of_week": "Monday",
+  "recurrence_rule": "October 11 every year",
+  "region": "South America",
+  "country_code": "AR",
+  "category": "bbq",
+  "lead_in_date_2027": "2027-10-09",
+  "description": "Argentina's national asado day, celebrated every October 11.",
+  "hashtags": [
+   "DiaDelAsado",
+   "Asado",
+   "Argentina"
+  ],
+  "source_url": "https://www.laopinionline.ar/dia-nacional-del-asado-que-se-celebra-el-11-octubre-n5399104"
+ },
+ {
+  "id": "us-national-pulled-pork-day-2027",
+  "name": "National Pulled Pork Day",
+  "local_name": null,
+  "date_2027": "2027-10-12",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "October 12 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "pork",
+  "lead_in_date_2027": "2027-10-10",
+  "description": "US food day on October 12 for pulled pork.",
+  "hashtags": [
+   "NationalPulledPorkDay",
+   "PulledPork",
+   "BBQ"
+  ],
+  "source_url": "https://anydayguide.com/calendar/5614"
+ },
+ {
+  "id": "uk-sausage-week-2027",
+  "name": "UK Sausage Week, Oct 25–31",
+  "local_name": null,
+  "date_2027": "2027-10-25",
+  "day_of_week": "Monday",
+  "recurrence_rule": "Annual autumn week; organisers set the 2027 dates as Oct 25–31",
+  "region": "Europe",
+  "country_code": "GB",
+  "category": "pork",
+  "lead_in_date_2027": "2027-10-23",
+  "description": "The UK's biggest annual sausage promotion, organised by YPL Exhibitions & Events with Meat Management. The official site lists 25th–31st October 2027.",
+  "hashtags": [
+   "UKSausageWeek",
+   "Sausages",
+   "Bangers"
+  ],
+  "source_url": "https://uksausageweek.com/",
+  "end_date_2027": "2027-10-31",
+  "end_day_of_week": "Sunday"
+ },
+ {
+  "id": "us-national-chicken-fried-steak-day-2027",
+  "name": "National Chicken Fried Steak Day",
+  "local_name": null,
+  "date_2027": "2027-10-26",
+  "day_of_week": "Tuesday",
+  "recurrence_rule": "October 26 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-10-24",
+  "description": "Texas classic day on October 26.",
+  "hashtags": [
+   "ChickenFriedSteak",
+   "Steak",
+   "Texas"
+  ],
+  "source_url": "https://anydayguide.com/calendar/4876"
+ },
+ {
+  "id": "jp-toriniku-no-hi-2027",
+  "name": "Kokusan Toriniku no Hi (Domestic Chicken Day, Japan's October Meat Day)",
+  "local_name": "国産とり肉の日",
+  "date_2027": "2027-10-29",
+  "day_of_week": "Friday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-10-27",
+  "description": "October 29 is 国産とり肉の日 (Domestic Chicken Day), promoted by the Japan Chicken Association (日本食鳥協会). It is also the October 肉の日.",
+  "hashtags": [
+   "国産とり肉の日",
+   "肉の日",
+   "Chicken"
+  ],
+  "source_url": "https://bestcalendar.jp/dates/kinenbi/4440"
+ },
+ {
+  "id": "us-national-bison-day-2027",
+  "name": "National Bison Day",
+  "local_name": null,
+  "date_2027": "2027-11-06",
+  "day_of_week": "Saturday",
+  "recurrence_rule": "First Saturday of November (designated annually by US Senate resolution since 2012)",
+  "region": "North America",
+  "country_code": "US",
+  "category": "beef",
+  "lead_in_date_2027": "2027-11-04",
+  "description": "US Senate has designated the first Saturday in November as National Bison Day since 2012. In 2027 that is Saturday, November 6.",
+  "hashtags": [
+   "NationalBisonDay",
+   "Bison"
+  ],
+  "source_url": "https://nationalbison.org/2026-national-bison-day-saturday-november-7/"
+ },
+ {
+  "id": "us-national-butter-day-2027",
+  "name": "National Butter Day",
+  "local_name": null,
+  "date_2027": "2027-11-17",
+  "day_of_week": "Wednesday",
+  "recurrence_rule": "November 17 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "eggs-dairy",
+  "lead_in_date_2027": "2027-11-15",
+  "description": "Founded in 2021 by Dinner Bell Creamery (AMPI) and registered by National Day Calendar for November 17.",
+  "hashtags": [
+   "NationalButterDay",
+   "Butter",
+   "Carnivore"
+  ],
+  "source_url": "https://nationaldaycalendar.com/celebrations/national-butter-day-november-17"
+ },
+ {
+  "id": "jp-ii-niku-no-hi-2027",
+  "name": "Ii Niku no Hi (Good Meat Day, Japan's November Meat Day)",
+  "local_name": "いい肉の日",
+  "date_2027": "2027-11-29",
+  "day_of_week": "Monday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-11-27",
+  "description": "November 29 is いい肉の日 ('ii' = 11, 'niku' = 29, Good Meat Day), promoted by wagyu groups such as Miyazaki beef. It is also the November 肉の日.",
+  "hashtags": [
+   "いい肉の日",
+   "肉の日",
+   "Wagyu"
+  ],
+  "source_url": "https://bestcalendar.jp/dates/kinenbi/4934"
+ },
+ {
+  "id": "jp-niku-no-hi-2027-12",
+  "name": "Niku no Hi (Meat Day)",
+  "local_name": "肉の日",
+  "date_2027": "2027-12-29",
+  "day_of_week": "Wednesday",
+  "recurrence_rule": "29th of the month (2 = 'ni', 9 = 'ku', together 'niku' = meat)",
+  "region": "Asia",
+  "country_code": "JP",
+  "category": "international",
+  "lead_in_date_2027": "2027-12-27",
+  "description": "Japan's monthly Meat Day. The 29th has been called 肉の日 since at least the late 1960s, and the national butcher association (全肉連) runs special sales around it.",
+  "hashtags": [
+   "肉の日",
+   "MeatDay",
+   "Carnivore"
+  ],
+  "source_url": "https://www.haradaeigo.com/holiday/niku-no-hi/history/"
+ },
+ {
+  "id": "us-national-bacon-day-2027",
+  "name": "National Bacon Day",
+  "local_name": null,
+  "date_2027": "2027-12-30",
+  "day_of_week": "Thursday",
+  "recurrence_rule": "December 30 every year",
+  "region": "North America",
+  "country_code": "US",
+  "category": "pork",
+  "lead_in_date_2027": "2027-12-28",
+  "description": "Created by Danya Goodman and Meff Leonard as a gift-giving holiday anyone could share. Observed December 30.",
+  "hashtags": [
+   "NationalBaconDay",
+   "Bacon",
+   "Carnivore"
+  ],
+  "source_url": "https://calendarena.com/usa/national-bacon-day/"
+ }
+]
