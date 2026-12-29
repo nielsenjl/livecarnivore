@@ -144,7 +144,7 @@
  "Name": "Name",
  "No pins yet. Be the first one on the map.": "No pins yet. Be the first one on the map.",
  "No place called “{place}” found. Try adding the state or country.": "No place called “{place}” found. Try adding the state or country.",
- "No postal code where you live? Enter your town or city.": "No postal code where you live? Enter your town or city.",
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.",
  "Nobody has signed up yet. <a href=\"#join\">Be the first</a>.": "Nobody has signed up yet. <a href=\"#join\">Be the first</a>.",
  "Nobody matches that filter. Try another country or clear the search.": "Nobody matches that filter. Try another country or clear the search.",
  "None": "None",
