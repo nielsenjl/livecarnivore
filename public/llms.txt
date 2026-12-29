@@ -5,6 +5,7 @@
 ## Pages
 
 - [Home: map, what to eat, common questions, resources, partners](https://livecarnivore.org/)
+- [World Carnivore Month 2027: food list and a simple 31-day plan](https://livecarnivore.org/world-carnivore-month/)
 - [About: Jason's story and the tools he uses](https://livecarnivore.org/about/)
 - [Privacy Policy](https://livecarnivore.org/privacy/)
 - [Terms of Use](https://livecarnivore.org/terms/)
