@@ -400,9 +400,9 @@ a.voice.add:hover{background:rgba(67,36,20,.4)}
 .supported .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .supported .lbl{font-size:14px;color:var(--soft);flex:none}
 .marquee{flex:1;min-width:0;align-self:stretch;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite;will-change:transform;backface-visibility:hidden}
 .marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .mq-set{display:flex;gap:22px;padding-right:22px}
 .mq-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:180px;text-decoration:none;color:var(--soft)}
 .mq-item .logo{width:180px;height:64px;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s}
@@ -412,6 +412,7 @@ a.voice.add:hover{background:rgba(67,36,20,.4)}
 .mq-item:hover .logo,.mq-item:focus-visible .logo{filter:none;opacity:1}
 .mq-item.add .logo{background:transparent;border:1px dashed var(--line-field);filter:none;opacity:1;color:var(--soft);font-size:14px;font-family:var(--text);font-weight:600;text-align:center;line-height:1.2;padding:0 10px}
 .mq-item.add:hover .logo{background:var(--surface);color:var(--accent)}
+@media (hover:none){.marquee{-webkit-mask-image:none;mask-image:none}.mq-item .logo{filter:none;opacity:1;transition:none}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none;width:auto;flex-wrap:wrap}.mq-set[aria-hidden]{display:none}.marquee{-webkit-mask-image:none;mask-image:none}}
 .logo.wide img{padding:4px 6px}
 .logo{display:flex;align-items:center;justify-content:center;border-radius:var(--radius-s);background:var(--lc-forged-bronze);overflow:hidden;font-family:var(--display);font-weight:700;color:var(--accent);font-size:24px}
@@ -1546,9 +1547,9 @@ var SAMPLE_SP=[
   {id:-5,business:'Sample Coaching',website:'https://example.com',tier:'supporter',blurb:'',logo:''},
   {id:-6,business:'Sample Steakhouse',website:'https://example.com',tier:'supporter',blurb:'',logo:''}];
 function initials(n){return String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();}
-function logo(sp){
+function logo(sp,eager){
   var ini=esc(initials(sp.business));
-  return '<div class="logo">'+(sp.logo?'<img src="'+esc(sp.logo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="'+ini+'">':'<span aria-hidden="true">'+ini+'</span>')+'</div>';
+  return '<div class="logo">'+(sp.logo?'<img src="'+esc(sp.logo)+'" alt="" '+(eager?'':'loading="lazy" ')+'referrerpolicy="no-referrer" data-ini="'+ini+'">':'<span aria-hidden="true">'+ini+'</span>')+'</div>';
 }
 document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.ini!=null&&t.naturalHeight&&t.naturalWidth/t.naturalHeight>1.6)t.parentNode.classList.add('wide');},true);
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.ini!=null){var sp=document.createElement('span');sp.textContent=t.dataset.ini;t.replaceWith(sp);}},true);
@@ -1563,12 +1564,13 @@ function spSocial(s){
 function renderSponsors(){
   var feat=sponsors.filter(function(s){return s.tier==='featured';}),part=sponsors.filter(function(s){return s.tier==='partner';}),sup=sponsors.filter(function(s){return s.tier==='supporter';});
   var spon=sponsors.filter(function(s){return s.tier==='sponsor';}),strip=feat.concat(part,spon);
-  var one=strip.map(function(s){return '<a class="mq-item" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<small>'+esc(s.business)+'</small></a>';}).join('')
+  var one=strip.map(function(s){return '<a class="mq-item" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s,true)+'<small>'+esc(s.business)+'</small></a>';}).join('')
     +'<a class="mq-item add" href="#partners"><div class="logo">'+T('Your logo here')+'</div><small>'+T('Become a partner')+'</small></a>';
   /* the set repeats so the strip is never empty while it scrolls; copies are hidden from screen readers and the keyboard */
-  var reps=Math.max(2,Math.ceil(2200/((strip.length+1)*202))),sets='';
+  var setW=(strip.length+1)*202,reps=Math.max(1,Math.ceil(Math.min(2200,Math.max(window.innerWidth,window.innerHeight))/setW)),sets='';
   for(var i=0;i<reps*2;i++)sets+='<div class="mq-set"'+(i?' aria-hidden="true" inert':'')+'>'+one+'</div>';
   $('mq-track').innerHTML=sets;
+  $('mq-track').style.animationDuration=Math.round(reps*setW/60)+'s';
   var big=feat.concat(part,spon),html='';
   if(big.length)html+='<div class="sp-grid">'+big.map(function(s){return '<div class="sp-card'+(s.tier==='featured'?' featured':'')+'"><a class="sp-main" href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+logo(s)+'<b>'+esc(s.business)+'</b>'+(s.blurb?'<span>'+esc(s.blurb)+'</span>':'')+'<small>'+(s.tier==='featured'?T('Featured partner'):s.tier==='sponsor'?T('Sponsor'):T('Partner'))+'</small></a>'+spSocial(s)+'</div>';}).join('')+'</div>';
   if(sup.length)html+='<p class="sp-supporters"><b>'+T('Supporters:')+'</b> '+sup.map(function(s){return '<a href="'+esc(s.website)+'" target="_blank" rel="sponsored noopener">'+esc(s.business)+'</a>';}).join(' ')+'</p>';
