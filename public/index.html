@@ -676,7 +676,7 @@ LIVE CARNIVORE™</a>
 <details class="safe fold" id="safety" open>
 <summary><h3 class="safe-h">Your privacy and safety</h3></summary>
 <ul class="join-points">
-<li><b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.</li>
+<li><b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.</li>
 <li><b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.</li>
 <li><b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as "Anonymous carnivore".</li>
 <li><b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href="/privacy/">Read the Privacy Policy</a>.</li>
@@ -740,7 +740,7 @@ LIVE CARNIVORE™</a>
 <option value="curious">Just curious for now</option>
 </select>
 </div>
-<label class="check"><input type="checkbox" id="f-consent" required> <span>I'm 16 or older. Show my approximate pin, country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href="/privacy/" target="_blank">Privacy Policy</a> and <a href="/terms/" target="_blank">Terms of Use</a>.</span></label>
+<label class="check"><input type="checkbox" id="f-consent" required> <span>I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href="/privacy/" target="_blank">Privacy Policy</a> and <a href="/terms/" target="_blank">Terms of Use</a>.</span></label>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div id="cf-turnstile" class="human"></div>
 <button class="btn" type="submit" id="f-submit">Put me on the map</button>
@@ -1487,7 +1487,7 @@ $('form').addEventListener('submit',function(e){
   if(!tsToken)return err('Checking you\u2019re human\u2026 give it a second, then press the button again.');
   btn.disabled=true;btn.textContent=T('Adding your pin…');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
-    name:$('f-name').value.trim(),email:email,cc:cc,country:cnameEn(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,
+    name:$('f-name').value.trim(),email:email,cc:cc,country:cnameEn(cc),zip:zip,showCity:$('f-city').checked,goal:$('f-goal').value,social_platform:$('f-sp').value,social_handle:$('f-sh').value.trim(),consent:true,area:'near',
     editCode:$('f-code').value.trim(),website:f.website.value,turnstile:tsToken,lat:found&&found.lat,lng:found&&found.lng,state:found&&found.state,city:found&&found.city})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){
@@ -1503,7 +1503,7 @@ $('form').addEventListener('submit',function(e){
     say(msg,'form-msg ok',function(e){
       e.textContent=x.d.updated?T('Your pin is updated, {name}.',{name:p.name}):T('You’re on the map, {name}.',{name:p.name});
       var pa=document.createElement('p');pa.style.cssText='font-family:var(--text);font-size:16px;font-weight:400;line-height:1.5;margin:10px 0 0';
-      pa.textContent=T('Your pin shows a broad area, not your exact location, so it may not sit right on your city.');e.appendChild(pa);
+      pa.textContent=T('Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.');e.appendChild(pa);
       if(code){var box=document.createElement('div');box.className='code-box';
         var a=document.createElement('span');a.textContent=T('Your edit code');var k=document.createElement('strong');k.textContent=code;
         var z=document.createElement('span');z.textContent=T('Save it somewhere safe. You’ll need it with your email to change your pin later, and we can’t show it again.');
