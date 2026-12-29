@@ -249,17 +249,16 @@ const publicRow = (r) => ({
 });
 
 // Discord alerts (Worker secret DISCORD_WEBHOOK; unset = no alerts). Sent in the background, so a Discord
-// outage never slows or breaks a sign-up. Sign-up alerts carry only what the public map shows; the
-// "code needed" alert also carries the email so Jason knows where to send the code (Privacy Policy says so).
+// outage never slows or breaks a sign-up. Alerts carry only what the public map shows, or a pin number. Never an email.
 const PLATFORM_LABEL = { instagram: "Instagram", x: "X", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads" };
 const GOAL_LABEL = { strict: "Strict carnivore", lion: "Lion diet", ketovore: "Ketovore", animal: "Animal-based", already: "Already carnivore", curious: "Just curious" };
 const md = (v) => String(v == null ? "" : v).replace(/[\\*_~`|>#\[\]()@<:]/g, "\\$&").slice(0, 80);
-export function alertText(kind, p, email) {
+export function alertText(kind, p) {
   if (kind === "code" || kind === "request") {
-    return `${kind === "request" ? "🔁 **New edit code requested**" : "🔑 **Edit code needed**"} for \`${email}\` (pin #${p.id}, ${p.reason}).\n` +
-      `📋 Paste to Claude:\n\`\`\`\nMake a Live Carnivore edit code for ${email} (pin #${p.id}) and give me the steps and the reply to send.\n\`\`\`\n` +
-      `Only send the code TO that address.`;
+    return `${kind === "request" ? "🔁 **New edit code requested**" : "🔑 **Edit code needed**"} for pin #${p.id} (${p.reason}).\n` +
+      `Find the address in D1: \`SELECT email FROM cm_participants WHERE id = ${Number(p.id)};\` Only send a code TO that address.`;
   }
+  if (kind === "removed") return `🗑️ **Pin removed by its owner:** #${Number(p.id)}.`;
   const r = publicRow(p);
   const where = [r.city, r.state].filter(Boolean).join(", ");
   const social = r.social ? ` · @${md(r.social.handle)} on ${PLATFORM_LABEL[r.social.platform] || md(r.social.platform)}` : "";
@@ -307,7 +306,7 @@ async function sendCode(db, env, ctx, id, email) {
     await db.prepare("UPDATE cm_participants SET edit_hash = ? WHERE id = ?").bind(await editHash(email, code), id).run();
     notify(env, ctx, `📧 **New edit code emailed** for pin #${id}.`);
   } else {
-    notify(env, ctx, alertText("request", { id, reason: `asked for a new code; the automatic email failed, ${why}` }, email));
+    notify(env, ctx, alertText("request", { id, reason: `asked for a new code; the automatic email failed, ${why}` }));
   }
 }
 async function requestCode(db, env, ctx, request, b) {
@@ -324,7 +323,7 @@ async function requestCode(db, env, ctx, request, b) {
   const row = await db.prepare("SELECT id, hidden FROM cm_participants WHERE email = ?").bind(email).first();
   if (row && !row.hidden) {
     if (!env.RESEND_API_KEY) {
-      notify(env, ctx, alertText("request", { id: row.id, reason: "asked for a new code" }, email));
+      notify(env, ctx, alertText("request", { id: row.id, reason: "asked for a new code" }));
     } else {
       // Per-address limit, kept in the same one-hour table under a scrambled key (never the email itself).
       const key = "mail:" + (await editHash(email, "")).slice(0, 24);
@@ -337,6 +336,35 @@ async function requestCode(db, env, ctx, request, b) {
     }
   }
   return json({ ok: true, requested: true, message: REQUESTED });
+}
+
+// Owner actions, proved with the same email and edit code as a change:
+//   {action:"load"}   -> the details saved for the form, so changing one field keeps the rest
+//   {action:"delete"} -> removes the pin
+// One answer for an unknown email and a wrong code, and wrong tries count toward the hourly limit.
+// Hidden pins can't be loaded or deleted here, so hiding can't be undone by deleting and signing up again.
+async function ownPin(db, env, ctx, request, b) {
+  const email = clean(b.email, 120).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please enter a valid email." }, 400);
+  if (!(await human(env, b.turnstile, request, "signup")))
+    return json({ error: "We couldn't confirm you're human. Wait for the check above the button to finish, then try again." }, 403);
+  const ip = await ipHash(request);
+  await purgeRateLimit(db);
+  const rc = await db.prepare("SELECT COUNT(*) AS n FROM cm_rate WHERE ip = ?").bind(ip).first();
+  if (rc && rc.n >= 5) return json({ error: "Too many requests from this connection. Try again in an hour." }, 429);
+  const row = await db.prepare("SELECT id, edit_hash, hidden, name, cc, zip, goal, social_platform, social_handle, show_city FROM cm_participants WHERE email = ?").bind(email).first();
+  if (!row || !row.edit_hash || !normCode(b.editCode) || (await editHash(email, b.editCode)) !== row.edit_hash) {
+    await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, Date.now()).run();
+    return json({ error: "That email and edit code don't match. Check both, or press “Request a new code”." }, 403);
+  }
+  if (row.hidden) return json({ error: "This pin can't be changed here. Email contact@livecarnivore.org." }, 403);
+  if (b.action === "delete") {
+    await db.prepare("DELETE FROM cm_participants WHERE id = ?").bind(row.id).run();
+    notify(env, ctx, alertText("removed", { id: row.id }));
+    return json({ ok: true, deleted: true, id: row.id });
+  }
+  return json({ ok: true, details: { name: row.name, cc: row.cc, zip: row.zip, goal: row.goal,
+    social_platform: row.social_platform || "", social_handle: row.social_handle || "", showCity: row.show_city === 1 } });
 }
 
 export async function onRequest({ request, env, ctx }) {
@@ -357,6 +385,7 @@ export async function onRequest({ request, env, ctx }) {
   try { b = await request.json(); } catch (e) { return json({ error: "Bad request." }, 400); }
   if (b.website) return json({ ok: true }); // honeypot: bots fill hidden fields
   if (b.action === "requestCode") return requestCode(db, env, ctx, request, b);
+  if (b.action === "load" || b.action === "delete") return ownPin(db, env, ctx, request, b);
 
   const email = clean(b.email, 120).toLowerCase();
   const cc = clean(b.cc, 2).toUpperCase();
@@ -394,7 +423,7 @@ export async function onRequest({ request, env, ctx }) {
     const ok = existing.edit_hash && normCode(b.editCode) && (await editHash(email, b.editCode)) === existing.edit_hash;
     if (!ok) {
       await db.prepare("INSERT INTO cm_rate (ip, ts) VALUES (?, ?)").bind(ip, now).run(); // wrong guesses count toward the limit
-      notify(env, ctx, alertText("code", { id: existing.id, reason: !existing.edit_hash ? "signed up before edit codes" : normCode(b.editCode) ? "wrong code entered" : "no code entered" }, email));
+      notify(env, ctx, alertText("code", { id: existing.id, reason: !existing.edit_hash ? "signed up before edit codes" : normCode(b.editCode) ? "wrong code entered" : "no code entered" }));
       return json({ needCode: true, error: "This email is already on the map. To change your pin, type your edit code in the Edit code box, then press the button again. No code? Press “Request a new code” under that box." }, 403);
     }
   } else {

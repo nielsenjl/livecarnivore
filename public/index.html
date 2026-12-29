@@ -682,7 +682,7 @@ LIVE CARNIVORE™</a>
 <li><b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href="/privacy/">Read the Privacy Policy</a>.</li>
 <li><b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.</li>
 <li><b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.</li>
-<li><b>Leave any time</b>Email <a href="mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.</li>
+<li><b>Leave any time</b>Delete your pin in the sign-up form with your email and edit code, or email <a href="mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map">contact@livecarnivore.org</a> from the address you signed up with. Otherwise it's deleted automatically 24 months after you join or last update it.</li>
 </ul>
 </details>
 </div>
@@ -704,6 +704,9 @@ LIVE CARNIVORE™</a>
 <small class="hint" id="f-code-hint">Lost your code, or signed up before December 15, 2026?</small>
 <button class="linkish" type="button" id="req-code">Request a new code</button>
 <small class="hint" id="req-msg" role="status" aria-live="polite"></small>
+<button class="linkish" type="button" id="load-pin">Load my saved details</button>
+<button class="linkish" type="button" id="del-pin">Delete my pin</button>
+<small class="hint" id="own-msg" role="status" aria-live="polite"></small>
 </div>
 <div class="row2">
 <div class="field">
@@ -1431,6 +1434,39 @@ $('req-code').addEventListener('click',function(){
     show(T('Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.'));})
   .catch(function(e){show(T(e.message||'That didn\u2019t go through. Try again.'),1);b.disabled=false;})
   .then(function(){tsReset();});
+});
+// Load or delete your own pin, proved with the email and edit code.
+var delArmed=0;
+function ownPin(action,btn,done){
+  var m=$('own-msg'),email=$('f-email').value.trim(),code=$('f-code').value.trim();
+  function show(t,bad){m.textContent=t;m.style.color=bad?'var(--error)':'';}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!code){show(T('Enter your email and edit code first.'),1);(code?$('f-email'):$('f-code')).focus();return;}
+  if(!tsToken&&(tsFailed||!window.turnstile))return tsError();
+  if(!tsToken)return show(T('Checking you\u2019re human\u2026 give it a second, then press the button again.'),1);
+  btn.disabled=true;show(T('Sending\u2026'));
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:action,email:email,editCode:code,website:$('form').website.value,turnstile:tsToken})})
+  .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+  .then(function(x){if(!x.ok||!x.d.ok)throw new Error(x.d.error||'That didn\u2019t go through. Try again.');done(x.d,show);})
+  .catch(function(e){show(T(e.message||'That didn\u2019t go through. Try again.'),1);})
+  .then(function(){btn.disabled=false;tsReset();});
+}
+$('load-pin').addEventListener('click',function(){
+  ownPin('load',this,function(d,show){
+    var v=d.details;$('f-name').value=v.name==='Anonymous carnivore'?'':v.name||'';$('f-cc').value=v.cc;$('f-zip').value=v.zip||'';
+    $('f-goal').value=v.goal||'';$('f-sp').value=v.social_platform;$('f-sh').value=v.social_handle;$('f-city').checked=v.showCity;
+    lookup();show(T('Your details are filled in. Change what you like, tick the box, then press Save my changes.'));
+  });
+});
+$('del-pin').addEventListener('click',function(){
+  var b=this;
+  function rest(){delArmed=0;b.textContent=T('Delete my pin');}
+  // Two presses, so one stray tap can't delete anything.
+  if(!delArmed){delArmed=setTimeout(rest,8000);b.textContent=T('Press again to delete your pin for good');return;}
+  clearTimeout(delArmed);rest();
+  ownPin('delete',b,function(d,show){
+    people=people.filter(function(o){return o.id!==d.id;});refresh();$('f-code').value='';
+    show(T('Your pin has been deleted.'));
+  });
 });
 $('form').addEventListener('submit',function(e){
   e.preventDefault();

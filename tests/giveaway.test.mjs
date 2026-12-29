@@ -187,3 +187,17 @@ test('sharing previews name the prize and use an image that exists', () => {
   const png = readFileSync(new URL('../public/og-giveaway.png', import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
+
+test('the count at closing is saved once, and only after closing', async (t) => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { closingCount, GIVEAWAY } = await import('../src/api/giveaway.js');
+  const sql = new DatabaseSync(':memory:'); t.after(() => sql.close());
+  sql.exec('CREATE TABLE cm_participants (id INTEGER PRIMARY KEY, hidden INTEGER DEFAULT 0)');
+  sql.exec('INSERT INTO cm_participants (hidden) VALUES (0),(0),(1)');
+  const db = { prepare: (q) => { let a = []; const s = { bind: (...x) => (a = x, s), run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) }; return s; } };
+  const end = Date.parse(GIVEAWAY.ends);
+  assert.equal(await closingCount(db, GIVEAWAY, end - 1000), null);
+  assert.equal(await closingCount(db, GIVEAWAY, end + 1000), 2);
+  sql.exec('INSERT INTO cm_participants (hidden) VALUES (0)');
+  assert.equal(await closingCount(db, GIVEAWAY, end + 9e5), 2);
+});
