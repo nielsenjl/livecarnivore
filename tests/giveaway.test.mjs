@@ -183,7 +183,7 @@ test('sharing previews name the prize and use an image that exists', () => {
   const page = read('public/giveaway/index.html');
   assert.match(page, /<title>[^<]*ThermoWorks RFX Starter Kit/);
   assert.match(page, /og:title" content="[^"]*ThermoWorks RFX Starter Kit/);
-  assert.match(page, /og:image" content="https:\/\/livecarnivore\.org\/og-giveaway\.png"/);
+  assert.match(page, /og:image" content="https:\/\/livecarnivore\.org\/og-giveaway\.png(\?v=\d+)?"/);
   const png = readFileSync(new URL('../public/og-giveaway.png', import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });

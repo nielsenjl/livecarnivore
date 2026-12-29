@@ -1,4 +1,4 @@
-// Builds the link preview images in the site's own colours and fonts: public/og.png, and public/og-giveaway.png (words only, no product picture).
+// Builds the link preview images in the site's own colours and fonts: public/og.png, and public/og-giveaway.png (words and the photo of the prize box).
 // Run from a folder with: npm i d3-geo world-atlas topojson-client playwright
 //   node <repo>/tools/make-og.mjs            both
 //   node <repo>/tools/make-og.mjs giveaway   only the giveaway one
@@ -54,7 +54,8 @@ svg.g{opacity:.5}p.w{font-variant-numeric:lining-nums;top:352px;font:700 42px/1.
 .f span{padding:11px 18px;border:1.5px solid #A8663F;border-radius:7px;background:#1A1310;font-weight:700;font-size:19px;letter-spacing:.07em;text-transform:uppercase}</style>
 <h1>500 carnivores.<em style="font-style:normal">One winner.</em></h1><p class="w">Win a ThermoWorks RFX Starter Kit!</p>
 <p class="d">Drawing if 500 people are on the map when entries close.<br>Open to residents of the 50 United States, 18 or older<br>(or the age of majority where you live, if higher).</p>
-<div class="f"><span>Free to enter</span><span>No purchase necessary</span><span>Free U.S. shipping</span></div>`;
+<div class="f"><span>Free to enter</span><span>No purchase necessary</span><span>Free U.S. shipping</span></div>
+<div style="position:absolute;left:887px;top:98px;width:270px;height:434px;overflow:hidden;border-radius:6px;transform:rotate(4deg);box-shadow:6px 18px 36px #000c"><img src="data:image/webp;base64,${readFileSync(new URL("giveaway/rfx-box-800.webp", pub)).toString("base64")}" style="position:absolute;width:318px;left:-24px;top:-5px"></div>`;
 
 const b = await chromium.launch();
 const page = await b.newPage({ viewport: { width: 1200, height: 630 } });
