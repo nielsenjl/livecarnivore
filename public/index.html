@@ -283,7 +283,7 @@ tr.found{background:var(--surface-raised);outline:2px solid var(--accent)}
 .maplibregl-ctrl-group:not(:empty){background:rgba(17,14,13,.92);border:1px solid var(--line-field);border-radius:var(--radius-s);box-shadow:none;overflow:hidden}
 .maplibregl-ctrl-group button+button{border-top-color:var(--rule)}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon,.maplibregl-ctrl-attrib-button{filter:invert(.92) sepia(.3)}
-.maplibregl-ctrl-attrib{background:rgba(17,14,13,.86)!important;color:var(--soft)}
+.maplibregl-ctrl-attrib{background:rgba(17,14,13,.86)!important;color:var(--soft)!important}
 .maplibregl-ctrl-attrib a{color:var(--soft)!important}
 .maplibregl-ctrl-attrib-button{background-color:transparent!important}
 .maplibregl-cooperative-gesture-screen{background:rgba(9,8,8,.72);font-family:var(--text)}
@@ -1089,7 +1089,7 @@ function ledger(){
   var list=filtered(),tb=$('ledger');
   if(loadFailed){tb.innerHTML='';$('ledger-empty').hidden=false;$('ledger-empty').innerHTML=loadError();$('more').hidden=true;return;}
   tb.innerHTML=list.slice(0,shown).map(function(p){
-    var d=p.joined?new Date(String(p.joined).slice(0,10)+'T00:00:00Z').toLocaleDateString(LOC(),{month:'short',day:'numeric',timeZone:'UTC'}):'';
+    var d=p.joined?new Date(String(p.joined).slice(0,10)+'T00:00:00Z').toLocaleDateString(LOC(),{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'';
     return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+(place(p)?esc(place(p))+'<div class="muted">'+esc(cname(p.cc))+'</div>':esc(cname(p.cc)))+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
   }).join('');
   var e=$('ledger-empty');
@@ -1427,6 +1427,7 @@ $('req-code').addEventListener('click',function(){
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'requestCode',email:email,website:$('form').website.value,turnstile:tsToken})})
   .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
   .then(function(x){if(!x.ok)throw new Error(x.d.error||'That didn\u2019t go through. Try again.');
+    setTimeout(function(){b.disabled=false;},60000);
     show(T('Request sent. If that email is on the map, a new code is on its way from contact@livecarnivore.org. It usually arrives within a few minutes. Check your spam folder too.'));})
   .catch(function(e){show(T(e.message||'That didn\u2019t go through. Try again.'),1);b.disabled=false;})
   .then(function(){tsReset();});
