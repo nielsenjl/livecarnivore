@@ -716,7 +716,7 @@ LIVE CARNIVORE™</a>
 <div class="field">
 <label for="f-zip">ZIP or postal code <small>(private, used for lookup)</small></label>
 <input id="f-zip" name="zip" required maxlength="60" autocomplete="postal-code" aria-describedby="f-zip-hint">
-<small class="hint" id="f-zip-hint">No postal code where you live? Enter your town or city.</small>
+<small class="hint" id="f-zip-hint">No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.</small>
 </div>
 </div>
 <div class="where" id="where" aria-live="polite"></div>
@@ -1416,7 +1416,6 @@ function lookup(){
   });
 }
 $('f-zip').addEventListener('change',lookup);
-$('f-zip').addEventListener('blur',lookup);
 $('f-cc').addEventListener('change',function(){if($('f-zip').value.trim())lookup();});
 function btnLabel(){return $('code-field').hidden?T('Put me on the map'):T('Save my changes');}
 $('show-code').addEventListener('click',function(){$('code-field').hidden=false;this.hidden=true;$('f-submit').textContent=btnLabel();$('f-code').focus();});

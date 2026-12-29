@@ -131,7 +131,6 @@
  "Name": "이름",
  "No pins yet. Be the first one on the map.": "아직 핀이 없어요. 지도에 첫 번째로 이름을 올려 보세요.",
  "No place called “{place}” found. Try adding the state or country.": "'{place}'(이)라는 장소를 찾지 못했어요. 주나 국가를 추가해 보세요.",
- "No postal code where you live? Enter your town or city.": "사는 곳에 우편번호가 없나요? 동네나 도시 이름을 입력하세요.",
  "Nobody has signed up yet. <a href=\"#join\">Be the first</a>.": "아직 아무도 참여하지 않았어요. <a href=\"#join\">첫 번째로 참여하기</a>.",
  "Nobody matches that filter. Try another country or clear the search.": "조건에 맞는 사람이 없어요. 다른 국가를 선택하거나 검색어를 지워 보세요.",
  "None": "없음",
@@ -294,5 +293,6 @@
  "This pin can't be changed here. Email contact@livecarnivore.org.": "이 핀은 여기에서 변경할 수 없습니다. contact@livecarnivore.org로 이메일을 보내 주세요.",
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>핀은 정확한 위치를 표시하지 않습니다</b>핀은 격자의 가장 가까운 지점으로 옮겨지며, 입력한 우편번호나 도시의 중심에서 8km(5마일) 이내에 표시됩니다. 우편번호 구역이 넓은 시골에서는 그 중심이 실제 위치에서 더 멀 수 있습니다. 2026년 12월 28일 이전에 저장한 핀은 다시 저장하기 전까지 최대 약 40km(25마일)의 넓은 범위를 유지합니다. 우편번호(또는 도시)는 공개 지도에 표시되지 않습니다.",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "핀은 정확한 위치가 아닌 대략적인 지점을 표시하므로 도시 위에 딱 맞지 않을 수 있습니다.",
- "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "저는 만 16세 이상입니다. <a href=\"/privacy/\" target=\"_blank\">개인정보 처리방침</a>과 <a href=\"/terms/\" target=\"_blank\">이용약관</a>에 따라 대략적인 핀 (내 우편번호 또는 도시에서 약 8km 이내), 국가, 주 또는 지역, 식단 목표, 참여 날짜, 그리고 제가 공개하기로 선택한 이름, 도시, SNS 아이디를 이 공개 지도에 표시하는 데 동의합니다."
+ "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "저는 만 16세 이상입니다. <a href=\"/privacy/\" target=\"_blank\">개인정보 처리방침</a>과 <a href=\"/terms/\" target=\"_blank\">이용약관</a>에 따라 대략적인 핀 (내 우편번호 또는 도시에서 약 8km 이내), 국가, 주 또는 지역, 식단 목표, 참여 날짜, 그리고 제가 공개하기로 선택한 이름, 도시, SNS 아이디를 이 공개 지도에 표시하는 데 동의합니다.",
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "사는 곳에 우편번호가 없나요? 동네나 도시 이름을 입력하세요. 지역을 찾기 위해 입력한 내용을 지도 검색 서비스로 보냅니다."
 }
