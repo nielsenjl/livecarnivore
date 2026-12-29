@@ -11,7 +11,7 @@ const SECURITY = {
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "geolocation=(), microphone=(), camera=(), payment=()",
-  "Strict-Transport-Security": "max-age=300",
+  "Strict-Transport-Security": "max-age=86400",
 };
 const secure = (res) => {
   const out = new Response(res.body, res);
