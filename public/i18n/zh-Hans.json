@@ -285,5 +285,6 @@
  "You’re on the map, but you haven’t entered the giveaway yet.": "你已出现在地图上，但尚未参加抽奖。",
  "For U.S. residents only. See the Official Rules for who can enter.": "仅限美国居民。参加资格请见官方规则。",
  "Enter the giveaway": "参加抽奖",
- "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售你的信息，也不会与广告商分享。网站运营会借助少数几项服务。<a href=\"/privacy/\">阅读隐私政策</a>。"
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>没有广告，你的信息属于你</b>我们绝不出售你的信息，也不会与广告商分享。网站运营会借助少数几项服务。<a href=\"/privacy/\">阅读隐私政策</a>。",
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "图钉显示的是一个大致范围，而不是你的确切位置，因此可能不会正好落在你所在的城市上。"
 }

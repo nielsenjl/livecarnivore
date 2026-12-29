@@ -285,5 +285,6 @@
  "You’re on the map, but you haven’t entered the giveaway yet.": "Ya estás en el mapa, pero aún no has entrado en el sorteo.",
  "For U.S. residents only. See the Official Rules for who can enter.": "Solo para residentes de EE. UU. Consulta las Reglas oficiales para saber quién puede participar.",
  "Enter the giveaway": "Entrar en el sorteo",
- "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Sin anuncios, tus datos son tuyos</b>Nunca vendemos tu información ni la compartimos con anunciantes. Algunos servicios nos ayudan a gestionar el sitio. <a href=\"/privacy/\">Lee la Política de privacidad</a>."
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>Sin anuncios, tus datos son tuyos</b>Nunca vendemos tu información ni la compartimos con anunciantes. Algunos servicios nos ayudan a gestionar el sitio. <a href=\"/privacy/\">Lee la Política de privacidad</a>.",
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "Tu pin muestra una zona amplia, no tu ubicación exacta, así que puede que no quede justo sobre tu ciudad."
 }

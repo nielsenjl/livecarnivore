@@ -285,5 +285,6 @@
  "You’re on the map, but you haven’t entered the giveaway yet.": "地図には登録されましたが、プレゼント企画にはまだ応募していません。",
  "For U.S. residents only. See the Official Rules for who can enter.": "米国居住者限定です。応募資格は公式ルールをご確認ください。",
  "Enter the giveaway": "プレゼント企画に応募する",
- "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>お客様の情報を販売することも、広告主と共有することもありません。サイトの運営にはいくつかのサービスを利用しています。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。"
+ "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>お客様の情報を販売することも、広告主と共有することもありません。サイトの運営にはいくつかのサービスを利用しています。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
+ "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "ピンはおおよそのエリアを示すもので、正確な位置ではないため、お住まいの都市の真上に表示されないことがあります。"
 }
