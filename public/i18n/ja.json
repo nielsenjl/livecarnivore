@@ -158,7 +158,6 @@
  "Private lookup: {place}.": "非公開で検索：{place}。",
  "Processed meats with sugar or fillers": "砂糖や増量剤入りの加工肉",
  "Put me on the map": "地図に追加する",
- "Put your pin<span>on the map.</span>": "あなたのピンを<span>地図に。</span>",
  "Questions": "質問",
  "Questions people ask": "よくある質問",
  "Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.": "牧場、精肉店、農場、肉の宅配。配送先や販売場所を教えてください。",
@@ -269,7 +268,6 @@
  "{n} days to go": "残り{n}日",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "{goal}人まであと{n}人。応募締切の時点で地図の参加者が{goal}人以上なら、1名様にThermoWorks RFX Starter Kitをプレゼントします。",
  "{n} people here": "ここに{n}人",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. All rights reserved. 掲載している人物やサイトとは提携していません。",
  "View my pin on the globe": "地球儀で自分のピンを見る",
  "Copy code": "コードをコピー",
  "Code copied": "コピーしました",
@@ -294,5 +292,8 @@
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>ピンが正確な位置を示すことはありません</b>ピンはグリッド上の最も近い点に移動し、入力した郵便番号または町の中心から8km（5マイル）以内に表示されます。郵便番号の区域が広い地方では、その中心がご自宅から離れている場合があります。2026年12月28日より前に保存されたピンは、もう一度保存するまで最大約40km（25マイル）の広い範囲のままです。郵便番号（または町名）は公開地図に表示されません。",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "ピンは正確な位置ではなく、おおよその地点を示すため、あなたの町の真上にならない場合があります。",
  "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "私は16歳以上です。おおよそのピン（郵便番号または町から約8km以内）、国、州または地域、食事の目標、参加日、そして私が公開を選んだ名前・市区町村・SNSのユーザー名を、<a href=\"/privacy/\" target=\"_blank\">プライバシーポリシー</a>と<a href=\"/terms/\" target=\"_blank\">利用規約</a>に従ってこの公開地図に表示することに同意します。",
- "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "お住まいの地域に郵便番号がない場合は、町名や市の名前を入力してください。お住まいの地域を調べるため、入力内容は地図検索サービスに送信されます。"
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "お住まいの地域に郵便番号がない場合は、町名や市の名前を入力してください。お住まいの地域を調べるため、入力内容は地図検索サービスに送信されます。",
+ "Join the worldwide<span>carnivore community map.</span>": "世界の<span>カーニボア仲間の地図に参加しよう。</span>",
+ "<b>Take medicine, pregnant, or have a health condition?</b> Talk to your doctor first. <a href=\"#doctor\">Read the full warning.</a>": "<b>服薬中、妊娠中、または持病がありますか？</b>まず医師に相談してください。<a href=\"#doctor\">注意事項の全文を読む</a>",
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with the people or sites listed, except partners marked as such.": "© 2026 Live Carnivore LLC. All rights reserved. 掲載している人物やサイトとは提携していません（パートナーと明記したものを除く）。"
 }

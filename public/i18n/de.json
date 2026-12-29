@@ -158,7 +158,6 @@
  "Private lookup: {place}.": "Private Suche: {place}.",
  "Processed meats with sugar or fillers": "Wurstwaren mit Zucker oder Füllstoffen",
  "Put me on the map": "Auf die Karte setzen",
- "Put your pin<span>on the map.</span>": "Setz deine Markierung<span>auf die Karte.</span>",
  "Questions": "Fragen",
  "Questions people ask": "Häufige Fragen",
  "Ranches, butchers, farms and meat delivery. Tell us where you ship or sell.": "Höfe, Metzgereien, Farmen und Fleischlieferdienste. Sag uns, wohin du lieferst oder wo du verkaufst.",
@@ -269,7 +268,6 @@
  "{n} days to go": "Noch {n} Tage",
  "{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "Noch {n} bis {goal}. Sind bei Teilnahmeschluss mindestens {goal} Menschen auf der Karte, gewinnt eine Person ein ThermoWorks RFX Starter Kit.",
  "{n} people here": "{n} Personen hier",
- "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with any of the people or sites listed.": "© 2026 Live Carnivore LLC. Alle Rechte vorbehalten. Nicht verbunden mit den genannten Personen oder Websites.",
  "View my pin on the globe": "Meinen Pin auf dem Globus ansehen",
  "Copy code": "Code kopieren",
  "Code copied": "Code kopiert",
@@ -294,5 +292,8 @@
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>Dein Pin zeigt nie deinen genauen Standort</b>Wir setzen deinen Pin auf den nächsten Rasterpunkt, höchstens 8 km (5 Meilen) von der Mitte der eingegebenen Postleitzahl oder Stadt entfernt. Bei großen ländlichen Postleitzahlgebieten kann diese Mitte weiter von dir entfernt sein. Vor dem 28. Dezember 2026 gespeicherte Pins behalten den gröberen Bereich von bis zu etwa 40 km (25 Meilen), bis du sie erneut speicherst. Deine Postleitzahl (oder Stadt) erscheint nicht auf der öffentlichen Karte.",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "Dein Pin zeigt eine ungefähre Stelle, nicht deinen genauen Standort, daher liegt er vielleicht nicht genau auf deiner Stadt.",
  "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "Ich bin 16 oder älter. Zeigt meine ungefähre Markierung (im Umkreis von etwa 8 km um meine Postleitzahl oder Stadt), mein Land, meinen Bundesstaat oder meine Region, mein Ernährungsziel, mein Beitrittsdatum und den Namen, Ort oder Social-Media-Namen, den ich teilen möchte, auf dieser öffentlichen Karte, gemäß <a href=\"/privacy/\" target=\"_blank\">Datenschutzerklärung</a> und <a href=\"/terms/\" target=\"_blank\">Nutzungsbedingungen</a>.",
- "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "Keine Postleitzahl bei dir? Gib deinen Ort oder deine Stadt ein. Wir senden die Eingabe an einen Kartendienst, um deine Gegend zu finden."
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "Keine Postleitzahl bei dir? Gib deinen Ort oder deine Stadt ein. Wir senden die Eingabe an einen Kartendienst, um deine Gegend zu finden.",
+ "Join the worldwide<span>carnivore community map.</span>": "Komm auf die Weltkarte<span>der Carnivore-Community.</span>",
+ "<b>Take medicine, pregnant, or have a health condition?</b> Talk to your doctor first. <a href=\"#doctor\">Read the full warning.</a>": "<b>Nimmst du Medikamente, bist du schwanger oder hast du eine Erkrankung?</b> Sprich zuerst mit deinem Arzt. <a href=\"#doctor\">Den ganzen Warnhinweis lesen.</a>",
+ "© 2026 Live Carnivore LLC. All rights reserved. Not affiliated with the people or sites listed, except partners marked as such.": "© 2026 Live Carnivore LLC. Alle Rechte vorbehalten. Keine Verbindung zu den genannten Personen oder Websites, ausgenommen als solche gekennzeichnete Partner."
 }
