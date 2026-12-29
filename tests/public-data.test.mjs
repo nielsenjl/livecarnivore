@@ -57,3 +57,21 @@ test('the cron trigger is configured for production and staging', () => {
   const cfg = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
   assert.equal((cfg.match(/"triggers": \{ "crons": \["\*\/15 \* \* \* \*"\] \}/g) || []).length, 2);
 });
+
+test('only pins saved with the 5-mile wording get the finer grid; older pins stay broad', async (t) => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { onRequest } = await import('../src/api/carnivore.js');
+  const { HUMAN, TOKEN, mockFetch } = await import('./helpers.mjs');
+  const sql = new DatabaseSync(':memory:'); t.after(() => sql.close());
+  const run = (q, a) => { const st = sql.prepare(q); return st.columns().length ? { results: st.all(...a) } : { meta: st.run(...a) }; };
+  const db = { prepare: (q) => { let a = []; const s = { bind: (...x) => (a = x, s), run: async () => run(q, a), all: async () => run(q, a), first: async () => run(q, a).results[0] ?? null }; return s; },
+    batch: async (l) => Promise.all(l.map((x) => x.run())) };
+  mockFetch(t, async () => Response.json({ places: [{ latitude: 40.3916, longitude: -111.8508, state: 'Utah', 'place name': 'Lehi' }] }));
+  const call = async (x, ip) => (await onRequest({ request: new Request('https://example.org/api/carnivore', x ? { method: 'POST', body: JSON.stringify({ zip: '84043', cc: 'US', consent: true, turnstile: TOKEN, ...x }), headers: { 'cf-connecting-ip': ip } } : {}), env: { ...HUMAN, DB: db } })).json();
+  const near = await call({ email: 'near@example.org', area: 'near' }, '1.1.1.1');
+  assert.deepEqual([near.participant.lat, near.participant.lng], [40.4, -111.9]);
+  const old = await call({ email: 'old@example.org' }, '2.2.2.2');
+  assert.deepEqual([old.participant.lat, old.participant.lng], [40.5, -112]);
+  const list = (await call()).participants;
+  assert.deepEqual(list.map((p) => p.lat).sort(), [40.4, 40.5]);
+});

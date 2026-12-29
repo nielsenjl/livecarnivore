@@ -42,7 +42,7 @@ Keep production credentials in Worker secrets. Use test Turnstile credentials on
 ## Participant privacy
 
 - The public list and signup response use the same field allowlist. Email, postal code and unrounded lookup coordinates stay out of both responses. The postal lookup providers are described in the privacy policy.
-- Publish approximate pins on a one-degree grid. Keep city hidden unless the current submission explicitly opts in. Names and social handles are optional. Keep the age and consent check separate from city sharing.
+- Publish approximate pins only: a 0.1-degree grid for pins saved with `area: "near"`, a half-degree grid for the rest. Keep city hidden unless the current submission explicitly opts in. Names and social handles are optional. Keep the age and consent check separate from city sharing.
 - The Worker adds the integer show_city column on first use with a default of zero. Existing rows keep their private data. Test both a fresh database and an upgrade before release.
 - Update signup copy, FAQ, privacy policy, terms and applicable dates alongside behavior changes. If a rollback is needed, preserve the public response filtering. Reverting to the previous API could republish private fields.
 

@@ -36,7 +36,7 @@ Positioning (Jason, 2026-12-27): speak first to people who already live carnivor
 Never push untested changes straight to `main`. Never test sign-ups against the production database.
 
 ## Rules
-- The public API omits emails and postal codes. Round both pin coordinates to the nearest half degree. City requires explicit opt-in on every submission.
+- The public API omits emails and postal codes. Pins saved through a form that says "within about 5 miles" (`fine = 1`) are rounded to 0.1 degree; all others stay on the half-degree grid. Never tighten an existing pin without the owner saving it again. City requires explicit opt-in on every submission.
 - The page calls them **Partners** (since 2026-12-18, Jason): a two-way relationship, no money. Never word partners as paying or funding the site.
   Tier `sponsor` (label "Sponsor") = a business that donates a product or prize, never money.
   Featured, partner and sponsor tiers scroll in the grey logo strip under the globe, always with a "Your logo here / Become a partner" spot.

@@ -10,7 +10,6 @@
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>プライバシーに関するお知らせ</b> 2027年1月10日から、各ピンは登録または最後の更新から24か月後に自動的に削除されます。<a href=\"/privacy/#keep\">詳しく見る</a>",
  "<b>Talk to your doctor first if any of these apply.</b> You take medicine for diabetes or blood pressure: cutting carbs can lower blood sugar and blood pressure quickly, and your doctor may need to change your doses in the first days. Don't stop or change a prescribed medicine on your own. You're pregnant or breastfeeding, have heart disease, kidney disease, gout or gallbladder problems, have had an eating disorder, or are under 18.": "<b>次のどれかに当てはまる場合は、先に医師に相談してください。</b> 糖尿病や血圧の薬を飲んでいる：炭水化物を減らすと血糖値や血圧が急に下がることがあり、最初の数日で医師が薬の量を調整する必要があるかもしれません。処方された薬を自己判断でやめたり変えたりしないでください。妊娠中・授乳中である、心臓病・腎臓病・痛風・胆のうの病気がある、摂食障害の経験がある、18歳未満である。",
  "<b>Your email stays private</b>It's never shown on the page or given to partners. When you sign up you get an edit code. To change your pin later, sign up again with the same email and that code.": "<b>メールアドレスは非公開です</b>ページに表示されることも、パートナーに渡されることもありません。登録すると編集コードが発行されます。あとでピンを変更するには、同じメールアドレスとそのコードでもう一度登録してください。",
- "<b>Your pin shows a broad area</b>We move your pin to the nearest point on a map grid. It usually lands within 20 miles (30 km) of the postal code or town you entered, and never more than about 25 miles (40 km) away. It may appear in a neighboring area. Your postal code (or town, if you entered one) stays off the public map.": "<b>ピンはおおまかな地域を示します</b>ピンは地図上の格子の最も近い点に移して表示します。入力した郵便番号や町からたいてい30km以内、最大でも約40kmの位置です。近くの別の地域に表示されることがあります。郵便番号（または入力した町名）は公開地図には表示されません。",
  "@{handle} on {platform}": "{platform}の@{handle}",
  "A free online carnivore lifestyle community, open all year, with a worldwide map of members, educational and lifestyle resources, and the World Carnivore Month challenge every January.": "カーニボアのライフスタイルを楽しむ人のための、一年中参加できる無料オンラインコミュニティです。メンバーの世界地図、学びと暮らしに役立つ情報、毎年1月の World Carnivore Month チャレンジがあります。",
  "A large community forum for everyday questions, meal photos and progress stories.": "日々の質問、食事の写真、経過報告が集まる大きなコミュニティ掲示板です。",
@@ -96,7 +95,6 @@
  "How to enter": "応募方法",
  "How we keep your information safe": "情報の守り方",
  "I feel tired or get headaches in the first week. Is that normal?": "最初の1週間、だるさや頭痛があります。普通ですか？",
- "I'm 16 or older. Show my approximate pin, country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "私は16歳以上です。おおよそのピン、国、州または地域、食事の目標、参加日、そして私が公開を選んだ名前・市区町村・SNSのユーザー名を、<a href=\"/privacy/\" target=\"_blank\">プライバシーポリシー</a>と<a href=\"/terms/\" target=\"_blank\">利用規約</a>に従ってこの公開地図に表示することに同意します。",
  "If at least 500 people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.": "応募締切の時点で地図の参加者が500人以上なら、1名様にThermoWorks RFX Starter Kitをプレゼントします。",
  "Is there research on the carnivore diet?": "カーニボア食の研究はある？",
  "Isn't this expensive?": "お金がかからない？",
@@ -284,7 +282,6 @@
  "For U.S. residents only. See the Official Rules for who can enter.": "米国居住者限定です。応募資格は公式ルールをご確認ください。",
  "Enter the giveaway": "プレゼント企画に応募する",
  "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>お客様の情報を販売することも、広告主と共有することもありません。サイトの運営にはいくつかのサービスを利用しています。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
- "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "ピンはおおよそのエリアを示すもので、正確な位置ではないため、お住まいの都市の真上に表示されないことがあります。",
  "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "参加無料、米国内は送料無料。地図上の全員が人数に数えられますが、応募できるのは米国50州の居住者で18歳以上（居住地の成年年齢がそれより高い場合は成年年齢以上）の方のみです。",
  "<b>Leave any time</b>Delete your pin in the sign-up form with your email and edit code, or email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>いつでも削除できます</b>メールアドレスと編集コードを使って登録フォームからピンを削除できます。登録したメールアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> にメールをいただければ、ピンを削除します。削除の依頼がない場合も、登録または最後の更新から24か月後に自動的に削除されます。",
  "Load my saved details": "保存した内容を読み込む",
@@ -294,5 +291,8 @@
  "Enter your email and edit code first.": "先にメールアドレスと編集コードを入力してください。",
  "Your details are filled in. Change what you like, tick the box, then press Save my changes.": "保存内容を入力しました。必要な箇所を変更し、チェックを入れて保存してください。",
  "That email and edit code don't match. Check both, or press “Request a new code”.": "メールアドレスと編集コードが一致しません。両方を確認するか、新しいコードをリクエストしてください。",
- "This pin can't be changed here. Email contact@livecarnivore.org.": "このピンはここでは変更できません。contact@livecarnivore.org にご連絡ください。"
+ "This pin can't be changed here. Email contact@livecarnivore.org.": "このピンはここでは変更できません。contact@livecarnivore.org にご連絡ください。",
+ "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>ピンが正確な位置を示すことはありません</b>ピンはグリッド上の最も近い点に移動し、入力した郵便番号または町の中心から8km（5マイル）以内に表示されます。郵便番号の区域が広い地方では、その中心がご自宅から離れている場合があります。2026年12月28日より前に保存されたピンは、もう一度保存するまで最大約40km（25マイル）の広い範囲のままです。郵便番号（または町名）は公開地図に表示されません。",
+ "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "ピンは正確な位置ではなく、おおよその地点を示すため、あなたの町の真上にならない場合があります。",
+ "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "私は16歳以上です。おおよそのピン（郵便番号または町から約8km以内）、国、州または地域、食事の目標、参加日、そして私が公開を選んだ名前・市区町村・SNSのユーザー名を、<a href=\"/privacy/\" target=\"_blank\">プライバシーポリシー</a>と<a href=\"/terms/\" target=\"_blank\">利用規約</a>に従ってこの公開地図に表示することに同意します。"
 }
