@@ -131,7 +131,6 @@
  "Name": "名前",
  "No pins yet. Be the first one on the map.": "まだピンがありません。最初の参加者になりましょう。",
  "No place called “{place}” found. Try adding the state or country.": "「{place}」という場所は見つかりませんでした。州や国を加えてみてください。",
- "No postal code where you live? Enter your town or city.": "お住まいの地域に郵便番号がない場合は、町名や市の名前を入力してください。",
  "Nobody has signed up yet. <a href=\"#join\">Be the first</a>.": "まだ誰も登録していません。<a href=\"#join\">最初の参加者になる</a>。",
  "Nobody matches that filter. Try another country or clear the search.": "条件に合う人はいません。別の国を選ぶか、検索をクリアしてください。",
  "None": "なし",
@@ -294,5 +293,6 @@
  "This pin can't be changed here. Email contact@livecarnivore.org.": "このピンはここでは変更できません。contact@livecarnivore.org にご連絡ください。",
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>ピンが正確な位置を示すことはありません</b>ピンはグリッド上の最も近い点に移動し、入力した郵便番号または町の中心から8km（5マイル）以内に表示されます。郵便番号の区域が広い地方では、その中心がご自宅から離れている場合があります。2026年12月28日より前に保存されたピンは、もう一度保存するまで最大約40km（25マイル）の広い範囲のままです。郵便番号（または町名）は公開地図に表示されません。",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "ピンは正確な位置ではなく、おおよその地点を示すため、あなたの町の真上にならない場合があります。",
- "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "私は16歳以上です。おおよそのピン（郵便番号または町から約8km以内）、国、州または地域、食事の目標、参加日、そして私が公開を選んだ名前・市区町村・SNSのユーザー名を、<a href=\"/privacy/\" target=\"_blank\">プライバシーポリシー</a>と<a href=\"/terms/\" target=\"_blank\">利用規約</a>に従ってこの公開地図に表示することに同意します。"
+ "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "私は16歳以上です。おおよそのピン（郵便番号または町から約8km以内）、国、州または地域、食事の目標、参加日、そして私が公開を選んだ名前・市区町村・SNSのユーザー名を、<a href=\"/privacy/\" target=\"_blank\">プライバシーポリシー</a>と<a href=\"/terms/\" target=\"_blank\">利用規約</a>に従ってこの公開地図に表示することに同意します。",
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "お住まいの地域に郵便番号がない場合は、町名や市の名前を入力してください。お住まいの地域を調べるため、入力内容は地図検索サービスに送信されます。"
 }

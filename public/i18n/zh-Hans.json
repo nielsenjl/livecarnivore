@@ -131,7 +131,6 @@
  "Name": "名字",
  "No pins yet. Be the first one on the map.": "还没有定位标记。成为地图上的第一个人吧。",
  "No place called “{place}” found. Try adding the state or country.": "没有找到名为“{place}”的地方。试试加上州或国家。",
- "No postal code where you live? Enter your town or city.": "你住的地方没有邮政编码？请输入城镇或城市名。",
  "Nobody has signed up yet. <a href=\"#join\">Be the first</a>.": "还没有人报名。<a href=\"#join\">成为第一个</a>。",
  "Nobody matches that filter. Try another country or clear the search.": "没有符合筛选条件的人。换个国家试试，或清除搜索。",
  "None": "无",
@@ -294,5 +293,6 @@
  "This pin can't be changed here. Email contact@livecarnivore.org.": "此图钉无法在这里修改。请发邮件至 contact@livecarnivore.org。",
  "<b>Your pin is never your exact spot</b>We move your pin to the nearest point on a map grid, within 5 miles (8 km) of the centre of the postal code or town you entered. Large rural postal codes can put that centre farther from you. Pins saved before December 28, 2026 keep a broader area, up to about 25 miles (40 km), until you save them again. Your postal code (or town, if you entered one) stays off the public map.": "<b>图钉不会显示你的确切位置</b>我们把图钉移到网格上最近的点，距你填写的邮编或城镇中心不超过8公里（5英里）。在邮编区域较大的农村地区，该中心可能离你更远。2026年12月28日之前保存的图钉仍保持较大范围（最多约40公里/25英里），直到你重新保存。你的邮编（或城镇）不会显示在公开地图上。",
  "Your pin shows an approximate spot, not your exact location, so it may not sit right on your city.": "图钉显示的是大致位置而非确切地点，因此可能不会正好落在你的城市上。",
- "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "我已年满16岁。同意按照<a href=\"/privacy/\" target=\"_blank\">隐私政策</a>和<a href=\"/terms/\" target=\"_blank\">使用条款</a>（距我的邮编或城镇约8公里以内），在这张公开地图上显示我的大致定位、国家、州或地区、饮食目标、加入日期，以及我选择公开的名字、城市或社交账号。"
+ "I'm 16 or older. Show my approximate pin (within about 5 miles or 8 km of my postal code or town), country, state or region, dietary goal, join date and any name, city or social handle I choose to share on this public map, under the <a href=\"/privacy/\" target=\"_blank\">Privacy Policy</a> and <a href=\"/terms/\" target=\"_blank\">Terms of Use</a>.": "我已年满16岁。同意按照<a href=\"/privacy/\" target=\"_blank\">隐私政策</a>和<a href=\"/terms/\" target=\"_blank\">使用条款</a>（距我的邮编或城镇约8公里以内），在这张公开地图上显示我的大致定位、国家、州或地区、饮食目标、加入日期，以及我选择公开的名字、城市或社交账号。",
+ "No postal code where you live? Enter your town or city. We send this to a map lookup service to find your area.": "你住的地方没有邮政编码？请输入城镇或城市名。为查找你所在的区域，输入内容会发送给地图查询服务。"
 }
