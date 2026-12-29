@@ -192,7 +192,7 @@ p{margin:0 0 16px;max-width:66ch}
 .hero h1{font-size:clamp(44px,4.2vw,72px);line-height:.98;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .hero h1 span{display:block}
 /* For keyboard and screen reader users: out of sight until focused. */
-.skip,.see{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip,.see{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:fixed;left:12px;top:12px;z-index:1000;width:auto;height:auto;clip-path:none;padding:12px 18px;background:var(--surface-raised);color:var(--accent);border:1px solid var(--lc-molten-copper);border-radius:var(--radius-s);font-weight:700}
 main:focus{outline:none}
 .see:focus-visible{position:static;display:block;width:auto;height:auto;clip-path:none;margin-top:6px;padding:4px 10px;background:transparent;color:var(--accent);border:1px solid var(--lc-molten-copper);border-radius:var(--radius-s);font:600 13px var(--text);cursor:pointer}
@@ -1047,7 +1047,7 @@ function countries(){var cur=$('f-cc').value||guess,sorted=CODES.slice().sort(fu
 countries();
 
 /* ---------- data ---------- */
-var people=[],giveaway=null;
+var people=[],giveaway=null,arrived=false;
 function sample(){
   var S=[['Austin','TX','US',30.27,-97.74,'78701'],['Denver','CO','US',39.74,-104.99,'80202'],['Nashville','TN','US',36.16,-86.78,'37203'],['Phoenix','AZ','US',33.45,-112.07,'85004'],['Boise','ID','US',43.62,-116.2,'83702'],['Tampa','FL','US',27.95,-82.46,'33602'],['Columbus','OH','US',39.96,-83,'43215'],['Seattle','WA','US',47.61,-122.33,'98101'],['Billings','MT','US',45.78,-108.5,'59101'],['Calgary','AB','CA',51.05,-114.07,'T2P'],['Toronto','ON','CA',43.65,-79.38,'M5H'],['Monterrey','NL','MX',25.67,-100.31,'64000'],['London','England','GB',51.51,-0.13,'SW1A'],['Manchester','England','GB',53.48,-2.24,'M1'],['Dublin','Leinster','IE',53.35,-6.26,'D02'],['Berlin','Berlin','DE',52.52,13.39,'10115'],['Munich','Bavaria','DE',48.14,11.58,'80331'],['Amsterdam','North Holland','NL',52.37,4.9,'1012'],['Stockholm','Stockholm','SE',59.33,18.07,'111 20'],['Oslo','Oslo','NO',59.91,10.75,'0150'],['Warsaw','Masovia','PL',52.23,21.01,'00-001'],['Madrid','Madrid','ES',40.42,-3.7,'28013'],['Lisbon','Lisbon','PT',38.72,-9.14,'1100'],['Perth','WA','AU',-31.95,115.86,'6000'],['Brisbane','QLD','AU',-27.47,153.03,'4000'],['Auckland','Auckland','NZ',-36.85,174.76,'1010'],['Cape Town','Western Cape','ZA',-33.92,18.42,'8001'],['Johannesburg','Gauteng','ZA',-26.2,28.05,'2001'],['São Paulo','SP','BR',-23.55,-46.63,'01001'],['Buenos Aires','CABA','AR',-34.6,-58.38,'C1002'],['Tokyo','Tokyo','JP',35.68,139.69,'100-0001'],['Manila','Metro Manila','PH',14.6,120.98,'1000'],['Bengaluru','Karnataka','IN',12.97,77.59,'560001'],['Dubai','Dubai','AE',25.2,55.27,''],['Nairobi','Nairobi','KE',-1.29,36.82,'00100'],['Reykjavík','Capital Region','IS',64.15,-21.94,'101']];
   var N=['Sam','Alex','Jordan','Casey','Riley','Morgan','Taylor','Jamie','Chris','Pat'];
@@ -1056,7 +1056,7 @@ function sample(){
 // A list that failed to load is not an empty list: say so, offer a retry, and never show it as zero.
 var loadFailed=false;
 function load(){
-  function show(d){loadFailed=false;giveaway=d.giveaway||null;people=(d.participants||[]).concat(DEMO?sample():[]);refresh();}
+  function show(d){loadFailed=false;arrived=true;giveaway=d.giveaway||null;people=(d.participants||[]).concat(DEMO?sample():[]);refresh();}
   return fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!Array.isArray(d.participants))throw 0;return d;})
   .then(show,function(){if(DEMO)return show({});loadFailed=true;refresh();});
 }
@@ -1083,7 +1083,9 @@ function tally(){
   count('t-people',people.length);count('t-countries',Object.keys(cs).length);count('t-regions',Object.keys(rs).length);
   // Giveaway goal: real sign-ups only (never the ?demo=1 sample pins). Goal and end date come from src/api/giveaway.js; no giveaway, no box.
   var real=people.filter(function(p){return !p.sample;}).length,GOAL=giveaway?giveaway.goal:0;
-  $('goal').hidden=!giveaway||Date.now()>Date.parse(giveaway.ends);if(!giveaway)return note();
+  // Until the list arrives the box stays where it is, so the form below doesn't jump.
+  if(arrived)$('goal').hidden=!giveaway||Date.now()>Date.parse(giveaway.ends);
+  if(!giveaway)return note();
   $('goal-n').textContent=real.toLocaleString(LOC())+' / '+GOAL.toLocaleString(LOC());
   $('goal-fill').style.width=Math.min(100,real/GOAL*100)+'%';$('goal-bar').setAttribute('aria-valuenow',real);$('goal-bar').setAttribute('aria-valuemax',GOAL);
   $('goal-t').textContent=real>=GOAL?T('We reached {goal}! If at least {goal} people are still on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.',{goal:GOAL.toLocaleString(LOC())}):T('{n} more to reach {goal}. If at least {goal} people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.',{n:(GOAL-real).toLocaleString(LOC()),goal:GOAL.toLocaleString(LOC())});
