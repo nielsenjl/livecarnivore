@@ -69,6 +69,28 @@ async function load(env, ctx) {
   return list;
 }
 
+// The /shop/ page with the products already written into it, so search engines can read them.
+// The page's own script draws the same list again; if anything here fails, that script still does the job.
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = (v, c) => new Intl.NumberFormat("en-US", { style: "currency", currency: c || "USD" }).format(v);
+export async function page({ request, env, ctx }) {
+  const res = await env.ASSETS.fetch(request);
+  if (request.method !== "GET" || res.status !== 200) return res;
+  let list;
+  try { list = await load(env, ctx); } catch (e) { console.log("shop page: " + e.message); return res; }
+  if (!list.length) return res;
+  const items = list.map((p) => {
+    const price = p.soldOut ? "Sold out" : (p.price != null ? money(p.price, p.currency) : "") + (p.compareAt ? " <s>" + money(p.compareAt, p.currency) + "</s>" : "");
+    const img = p.src ? `<img src="/api/shop/img/${esc(p.id)}" alt="" width="600" height="600" loading="lazy">` : "";
+    return `<a class="item" href="${esc(p.url)}" target="_blank" rel="noopener">${img}<b>${esc(p.name)}</b><span>${price}</span></a>`;
+  }).join("");
+  const html = (await res.text()).replace('<div class="grid" id="grid" hidden></div>', () => `<div class="grid" id="grid">${items}</div>`);
+  const headers = new Headers(res.headers);
+  for (const h of ["content-length", "etag", "last-modified"]) headers.delete(h);
+  headers.set("cache-control", "public, max-age=300");
+  return new Response(html, { status: 200, headers });
+}
+
 export async function onRequest({ request, env, ctx }) {
   if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, 0);
   const { pathname } = new URL(request.url);

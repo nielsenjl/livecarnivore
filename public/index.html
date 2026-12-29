@@ -191,6 +191,11 @@ p{margin:0 0 16px;max-width:66ch}
 .hero-text{padding:56px 40px 48px max(28px,calc((100vw - 1240px)/2 + 28px));display:flex;flex-direction:column;justify-content:center;gap:22px}
 .hero h1{font-size:clamp(44px,4.2vw,72px);line-height:.98;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .hero h1 span{display:block}
+/* For keyboard and screen reader users: out of sight until focused. */
+.skip,.see{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;left:12px;top:12px;z-index:1000;width:auto;height:auto;clip-path:none;padding:12px 18px;background:var(--surface-raised);color:var(--accent);border:1px solid var(--lc-molten-copper);border-radius:var(--radius-s);font-weight:700}
+main:focus{outline:none}
+.see:focus-visible{position:static;display:block;width:auto;height:auto;clip-path:none;margin-top:6px;padding:4px 10px;background:transparent;color:var(--accent);border:1px solid var(--lc-molten-copper);border-radius:var(--radius-s);font:600 13px var(--text);cursor:pointer}
 .cal-pill{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;margin-top:16px;padding:8px 20px;border:1px solid var(--lc-molten-copper);border-radius:999px;box-shadow:var(--glow);font-weight:700;font-size:16px;text-decoration:none}
 .cal-pill::after{content:"\2192";margin-left:10px}
 @media (min-width:1500px){.hero{grid-template-columns:calc((100vw - 1240px)/2 + 588px) minmax(0,1fr)}}
@@ -577,6 +582,7 @@ details.fold-all>summary h3.cat{margin:0;padding:20px 0;font-size:25px}
 <script src="/i18n.js"></script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="bar">
 <div class="wrap">
@@ -601,7 +607,7 @@ LIVE CARNIVORE™</a>
 </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero">
 <div class="hero-text">
 <div class="marks">
@@ -660,12 +666,14 @@ LIVE CARNIVORE™</a>
 </div>
 <div class="event-side">
 <div id="clock" class="clock" role="timer"></div>
-<a class="goal" id="goal" href="/giveaway/" hidden>
+<a class="goal" id="goal" href="/giveaway/">
 <span class="goal-top"><span class="goal-h">500 carnivores. One winner.</span><span class="goal-n" id="goal-n" translate="no">– / 500</span></span>
 <span class="goal-bar" role="progressbar" aria-label="People on the map toward the giveaway goal" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="goal-bar"><span id="goal-fill"></span></span>
 <span class="goal-t"><span id="goal-t">If at least 500 people are on the map when entries close, one winner gets a ThermoWorks RFX Starter Kit.</span></span>
 <span class="goal-t goal-w"><span>Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.</span> <u>How to enter</u></span>
 </a>
+<script>/* The box holds its place while the numbers load, so the form below doesn't jump. Gone after entries close (same date as src/api/giveaway.js). */
+if(Date.now()>Date.parse('2027-02-01T06:59:59Z'))document.getElementById('goal').hidden=true;</script>
 </div>
 </div>
 </section>
@@ -1099,7 +1107,7 @@ function ledger(){
   if(loadFailed){tb.innerHTML='';$('ledger-empty').hidden=false;$('ledger-empty').innerHTML=loadError();$('more').hidden=true;return;}
   tb.innerHTML=list.slice(0,shown).map(function(p){
     var d=p.joined?new Date(String(p.joined).slice(0,10)+'T00:00:00Z').toLocaleDateString(LOC(),{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'';
-    return '<tr data-id="'+p.id+'" tabindex="0"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'</td><td>'+(place(p)?esc(place(p))+'<div class="muted">'+esc(cname(p.cc))+'</div>':esc(cname(p.cc)))+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
+    return '<tr data-id="'+p.id+'"><td class="who">'+flag(p.cc)+''+esc(p.name)+(social(p)?'<br>'+social(p):'')+'<button class="see" type="button" aria-label="'+esc(T('Show on map')+': '+p.name)+'">'+T('Show on map')+'</button></td><td>'+(place(p)?esc(place(p))+'<div class="muted">'+esc(cname(p.cc))+'</div>':esc(cname(p.cc)))+'</td><td class="hide-sm muted">'+esc(d)+'</td></tr>';
   }).join('');
   var e=$('ledger-empty');
   e.hidden=list.length>0;
@@ -1123,7 +1131,6 @@ $('cbars').addEventListener('click',function(e){var b=e.target.closest('.cbar');
   var pts=people.filter(function(p){return p.cc===b.dataset.cc;});fitTo(pts);});
 function pick(e){if(e.target.closest('a'))return;var tr=e.target.closest('tr[data-id]');if(!tr)return;var p=people.find(function(x){return String(x.id)===tr.dataset.id;});if(p&&map){goTo(p);$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}}
 $('ledger').addEventListener('click',pick);
-$('ledger').addEventListener('keydown',function(e){if(e.key==='Enter')pick(e);});
 
 /* ---------- map ---------- */
 // Pins are rounded to half a degree, so people in one area share a spot: zoom stops at city level and

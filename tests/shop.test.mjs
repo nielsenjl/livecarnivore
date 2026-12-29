@@ -42,3 +42,17 @@ test('/api/shop serves photos through this site and never exposes the token or F
   assert.equal(miss.status, 404);
   assert.ok(seen.every((u) => /^https:\/\/(storefront-api\.fourthwall\.com|cdn\.example-fourthwall\.test)\//.test(u)));
 });
+
+test('the shop page arrives with the products in it, and unchanged if the store cannot be reached', async (t) => {
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = async () => new Response(JSON.stringify({ results: [{ id: 'prod_page', name: 'Steak <Tee>', slug: 'steak-tee', images: [{ url: 'https://img.example/a.jpg' }], variants: [{ unitPrice: { value: 25, currency: 'USD' } }] }] }));
+  const html = '<div class="grid" id="grid" hidden></div>';
+  const fresh = await import('../src/api/shop.js?page'); // no product list cached from the tests above
+  const call = (env) => fresh.page({ request: new Request('https://example.org/shop/'), env: { ...env, ASSETS: { fetch: async () => new Response(html) } }, ctx: { waitUntil() {} } }).then((r) => r.text());
+  assert.equal(await call({}), html);
+  const out = await call({ FOURTHWALL_TOKEN: 'ptkn_test' });
+  assert.match(out, /<div class="grid" id="grid"><a class="item" href="https:\/\/shop\.livecarnivore\.org\/products\/steak-tee"/);
+  assert.match(out, /\$25\.00/);
+  assert.ok(!out.includes('img.example'));
+});
