@@ -190,7 +190,7 @@ function drawList(){
   shown=events.filter(function(e){return(!v.month||day(e.date_2027).getMonth()+1===+v.month)&&(!v.region||e.region===v.region)&&(!v.category||e.category===v.category)&&(!v.country||e.country_code===v.country);});
   var filtered=F.some(function(f){return v[f];});
   $('result').textContent='Showing '+shown.length+' of '+events.length+' events.';
-  $('all').textContent=filtered?'Download these '+shown.length+' events':'Download full 2027 calendar';$('all').disabled=!shown.length;
+  $('all').textContent=filtered?(shown.length===1?'Download this event':'Download these '+shown.length+' events'):'Download full 2027 calendar';$('all').disabled=!shown.length;
   list.textContent='';var month=-1;
   shown.forEach(function(e){
     var d=day(e.date_2027);
