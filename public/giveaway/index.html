@@ -213,6 +213,14 @@ var LINK='https://livecarnivore.org/giveaway/';
 $('copy').addEventListener('click',function(){var b=this;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy the giveaway link';},2500);}
   if(navigator.clipboard)navigator.clipboard.writeText(LINK).then(done,function(){prompt('Copy this link:',LINK);});else prompt('Copy this link:',LINK);});
 var day=function(iso){return new Date(iso).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/Denver'});};
+// What happened once entries closed, from the count saved at closing.
+function closedText(g){
+  var T=Number(g.goal).toLocaleString('en-US'),f=g.finalCount;
+  if(typeof f!=='number')return 'Entries are closed. The drawing happens only if at least '+T+' people were on the map at closing.';
+  if(f<g.goal)return 'Entries are closed. The map had '+f.toLocaleString('en-US')+' of '+T+' people at closing, so there is no drawing. Thanks to everyone who took part!';
+  return g.winnerPicked?'Entries are closed. The winner has been drawn and contacted by email. Thanks to everyone who took part!'
+    :'Entries are closed. We reached '+T+'! One winner will be drawn from the eligible entries and contacted by email.';
+}
 fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(g){
   if(!g)return;
   if(g.prize)$('prize').textContent=g.prize;
@@ -221,7 +229,7 @@ fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(funct
     var n=g.count,t=g.goal;$('count').textContent=n.toLocaleString('en-US');$('target').textContent=t.toLocaleString('en-US');
     $('fill').style.width=Math.min(100,n/t*100)+'%';$('track').setAttribute('aria-valuemax',t);$('track').setAttribute('aria-valuenow',n);
     var T=t.toLocaleString('en-US'),by=' when entries close at 11:59 PM Mountain Time on '+day(g.ends)+'.';
-    $('goal-t').textContent=g.status==='closed'?'Entries are closed. The drawing depends on whether at least '+T+' people were on the map when entries closed on '+day(g.ends)+'.'
+    $('goal-t').textContent=g.status==='closed'?closedText(g)
       :n>=t?'We reached '+T+'! The drawing happens if at least '+T+' people are still on the map'+by
       :(t-n).toLocaleString('en-US')+' to go. The drawing happens only if at least '+T+' people are on the map'+by;
     $('goal').hidden=false;
@@ -231,7 +239,7 @@ fetch('/api/giveaway').then(function(r){return r.ok?r.json():null;}).catch(funct
   else return;
   if(!g.open){
     form.hidden=true;var c=$('closed');c.hidden=false;
-    c.textContent=g.status==='soon'?'Entries open on '+day(g.starts)+' (Mountain Time). Join the map now so you\u2019re ready.':'This giveaway has ended. Thanks to everyone who took part! Keep an eye on our social accounts for the winner.';
+    c.textContent=g.status==='soon'?'Entries open on '+day(g.starts)+' (Mountain Time). Join the map now so you\u2019re ready.':closedText(g);
   }
 });
 form.addEventListener('submit',function(e){

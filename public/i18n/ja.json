@@ -5,7 +5,6 @@
  "90-day challenge": "90日チャレンジ",
  "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">概要</a> · <a href=\"/giveaway/\">プレゼント企画</a> · <a href=\"/privacy/\">プライバシーポリシー</a> · <a href=\"/terms/\">利用規約</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名前は任意です</b>名前やニックネームを入力するか、空欄のままにすると「匿名のカーニボア」と表示されます。",
- "<b>Leave any time</b>Email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with and we'll take your pin down. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>いつでも削除できます</b>登録したメールアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> にメールをいただければ、ピンを削除します。削除の依頼がない場合も、登録または最後の更新から24か月後に自動的に削除されます。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>パスワードも支払いもなし</b>このサイトには乗っ取られるアカウントも、カード情報もありません。すべてのページはCloudflareを通じた安全な暗号化通信（HTTPS）を使い、ボット対策で偽の登録を防いでいます。",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>ピンを変更できるのはあなただけ</b>編集コードは暗号化した形でのみ保存し、コードそのものは保存しません。新しいコードは、ピンに登録済みのメールアドレスにだけ送られます。",
  "<b>Privacy update.</b> From January 10, 2027, each pin is deleted automatically 24 months after the person joined or last updated it. <a href=\"/privacy/#keep\">Read the details</a>": "<b>プライバシーに関するお知らせ</b> 2027年1月10日から、各ピンは登録または最後の更新から24か月後に自動的に削除されます。<a href=\"/privacy/#keep\">詳しく見る</a>",
@@ -286,5 +285,14 @@
  "Enter the giveaway": "プレゼント企画に応募する",
  "<b>No ads, your data stays yours</b>We never sell your information or share it with advertisers. A few services help us run the site. <a href=\"/privacy/\">Read the Privacy Policy</a>.": "<b>広告なし、あなたの情報はあなたのもの</b>お客様の情報を販売することも、広告主と共有することもありません。サイトの運営にはいくつかのサービスを利用しています。<a href=\"/privacy/\">プライバシーポリシーを読む</a>。",
  "Your pin shows a broad area, not your exact location, so it may not sit right on your city.": "ピンはおおよそのエリアを示すもので、正確な位置ではないため、お住まいの都市の真上に表示されないことがあります。",
- "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "参加無料、米国内は送料無料。地図上の全員が人数に数えられますが、応募できるのは米国50州の居住者で18歳以上（居住地の成年年齢がそれより高い場合は成年年齢以上）の方のみです。"
+ "Free to enter, free U.S. shipping. Everyone on the map counts, but only residents of the 50 United States who are 18 or older (or the age of majority where you live, if higher) can enter.": "参加無料、米国内は送料無料。地図上の全員が人数に数えられますが、応募できるのは米国50州の居住者で18歳以上（居住地の成年年齢がそれより高い場合は成年年齢以上）の方のみです。",
+ "<b>Leave any time</b>Delete your pin in the sign-up form with your email and edit code, or email <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> from the address you signed up with. Otherwise it's deleted automatically 24 months after you join or last update it.": "<b>いつでも削除できます</b>メールアドレスと編集コードを使って登録フォームからピンを削除できます。登録したメールアドレスから <a href=\"mailto:contact@livecarnivore.org?subject=Remove%20me%20from%20the%20map\">contact@livecarnivore.org</a> にメールをいただければ、ピンを削除します。削除の依頼がない場合も、登録または最後の更新から24か月後に自動的に削除されます。",
+ "Load my saved details": "保存した内容を読み込む",
+ "Delete my pin": "自分のピンを削除",
+ "Press again to delete your pin for good": "もう一度押すとピンが完全に削除されます",
+ "Your pin has been deleted.": "ピンを削除しました。",
+ "Enter your email and edit code first.": "先にメールアドレスと編集コードを入力してください。",
+ "Your details are filled in. Change what you like, tick the box, then press Save my changes.": "保存内容を入力しました。必要な箇所を変更し、チェックを入れて保存してください。",
+ "That email and edit code don't match. Check both, or press “Request a new code”.": "メールアドレスと編集コードが一致しません。両方を確認するか、新しいコードをリクエストしてください。",
+ "This pin can't be changed here. Email contact@livecarnivore.org.": "このピンはここでは変更できません。contact@livecarnivore.org にご連絡ください。"
 }

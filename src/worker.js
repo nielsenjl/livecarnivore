@@ -3,7 +3,7 @@
 import { onRequest as participants, purgeRateLimit, purgeExpired } from "./api/carnivore.js";
 import { onRequest as sponsors } from "./api/sponsors.js";
 import { onRequest as shop } from "./api/shop.js";
-import { onRequest as giveaway, purgeGiveaway } from "./api/giveaway.js";
+import { onRequest as giveaway, purgeGiveaway, closingCount } from "./api/giveaway.js";
 
 // Same security headers as public/_headers (which only covers static files).
 const SECURITY = {
@@ -34,5 +34,6 @@ export default {
     ctx.waitUntil(purgeRateLimit(env.DB));
     ctx.waitUntil(purgeGiveaway(env.DB));
     ctx.waitUntil(purgeExpired(env.DB));
+    ctx.waitUntil(closingCount(env.DB));
   },
 };
