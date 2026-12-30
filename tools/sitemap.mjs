@@ -9,6 +9,7 @@ const PAGES = [
   ["/", "public/index.html"],
   ["/world-carnivore-month/", "public/world-carnivore-month/index.html"],
   ["/about/", "public/about/index.html"],
+  ["/field-guide/", "public/field-guide/index.html"],
   ["/privacy/", "public/privacy/index.html"],
   ["/terms/", "public/terms/index.html"],
   ["/shop/", "public/shop/index.html"],
