@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carnivore Shirts and Gear | Live Carnivore</title>
-<meta name="description" content="Live Carnivore shirts and gear. Every purchase helps pay for livecarnivore.org and keeps the community map free.">
+<meta name="description" content="The Live Carnivore shop is coming soon.">
 <link rel="canonical" href="https://livecarnivore.org/shop/">
 <meta property="og:title" content="Carnivore Shirts and Gear | Live Carnivore">
-<meta property="og:description" content="Live Carnivore shirts and gear. Every purchase helps keep the site and the map free.">
+<meta property="og:description" content="The Live Carnivore shop is coming soon.">
 <meta property="og:url" content="https://livecarnivore.org/shop/">
 <meta property="og:image" content="https://livecarnivore.org/og.png?v=2">
 <meta name="theme-color" content="#090808">
@@ -20,48 +20,16 @@
 <link rel="stylesheet" href="/theme.css">
 <style>
 .page{max-width:1080px}
-.page .lede{max-width:44ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;margin:44px 0 36px}
-.item{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--body)}
-.item img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);transition:border-color var(--ease),box-shadow var(--ease)}
-.item:hover img{border-color:var(--line);box-shadow:var(--glow)}
-.item b{font-family:var(--display);font-size:22px;line-height:1.2;margin-top:8px;transition:color var(--ease)}
-.item:hover b{color:var(--accent)}
-.item span{font-size:16px;color:var(--soft)}
-.item s{margin-left:6px}
-.empty{margin:36px 0;font-size:18px}
-.note{color:var(--soft);font-size:15px;margin:22px 0 0;max-width:62ch}
-@media (max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:18px}.item b{font-size:18px}.item span{font-size:15px}}
+.page .lede{max-width:44ch;margin-bottom:32px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap page"><a class="brand" href="/" aria-label="LIVE CARNIVORE™ home">LIVE CARNIVORE™</a><a class="back" href="/">Back to the map</a></div></header>
 <main class="wrap page">
 <h1>Shop</h1>
-<p class="lede">Live Carnivore™ shirts and gear. Every purchase helps pay for the site and keeps the map free.</p>
-
-<div class="grid" id="grid" hidden></div>
-<p class="empty" id="empty" hidden>The products didn't load here, but you can still see everything in the shop.</p>
-
-<a class="btn" href="https://shop.livecarnivore.org" target="_blank" rel="noopener">Visit the shop</a>
-<p class="note">Fourthwall handles payment. We never see your card, but we can see order details to help you.</p>
+<p class="lede"><b>Coming soon.</b> Live Carnivore™ shirts and gear are on the way.</p>
+<a class="btn" href="/">Back to the map</a>
 </main>
 <footer><div class="wrap page">© 2026 Live Carnivore LLC. All rights reserved. · <a href="/">Map</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:contact@livecarnivore.org">contact@livecarnivore.org</a></div></footer>
-<script>
-(function(){
-"use strict";
-var STORE=/^https:\/\/shop\.livecarnivore\.org\//;
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function money(v,c){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c||'USD'}).format(v);}catch(e){return '$'+v;}}
-fetch('/api/shop?v=3').then(function(r){return r.ok?r.json():{products:[]};}).catch(function(){return {products:[]};}).then(function(d){
-  var list=(d.products||[]).filter(function(p){return STORE.test(p.url);}),g=document.getElementById('grid');
-  g.innerHTML=list.map(function(p){
-    var price=p.soldOut?'Sold out':(p.price!=null?money(p.price,p.currency):'')+(p.compareAt?' <s>'+money(p.compareAt,p.currency)+'</s>':'');
-    return '<a class="item" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.image?'<img src="'+esc(p.image)+'" alt="" width="600" height="600" loading="lazy">':'')+'<b>'+esc(p.name)+'</b><span>'+price+'</span></a>';
-  }).join('');
-  g.hidden=!list.length;document.getElementById('empty').hidden=!!list.length;
-});
-})();
-</script>
 </body>
 </html>

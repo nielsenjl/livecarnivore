@@ -2,7 +2,6 @@
 // Static files (the page) are served from ./public; these routes run code.
 import { onRequest as participants, purgeRateLimit, purgeExpired } from "./api/carnivore.js";
 import { onRequest as sponsors } from "./api/sponsors.js";
-import { onRequest as shop, page as shopPage } from "./api/shop.js";
 import { onRequest as giveaway, purgeGiveaway, closingCount } from "./api/giveaway.js";
 
 // Same security headers as public/_headers (which only covers static files).
@@ -19,6 +18,10 @@ const secure = (res) => {
   return out;
 };
 
+// The shop is closed ("coming soon"): no product list, and nothing is asked of Fourthwall.
+// To reopen, revert the commit that added this; src/api/shop.js is unchanged.
+const shop = () => new Response('{"products":[]}', { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
 const routes = { "/api/carnivore": participants, "/api/sponsors": sponsors, "/api/shop": shop, "/api/giveaway": giveaway };
 
 export default {
@@ -26,7 +29,6 @@ export default {
     const { pathname } = new URL(request.url);
     const handler = routes[pathname.replace(/\/$/, "")] || (pathname.startsWith("/api/shop/img/") ? shop : null);
     if (handler) return secure(await handler({ request, env, ctx }));
-    if (pathname === "/shop/") return secure(await shopPage({ request, env, ctx }));
     return env.ASSETS.fetch(request);
   },
   // Cron trigger (wrangler.jsonc): delete scrambled IPs older than one hour, even when nobody signs up,
