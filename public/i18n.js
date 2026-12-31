@@ -20,7 +20,7 @@
   // Containers the page script fills in itself, and names that must stay as written.
   var SKIP = 'script,style,svg,noscript,template,.lang,[translate=no],.brand,#f-cc,#l-cc,#ledger,#cbars,#results,#sp-now,' +
     '#feat-row,#clock,#map,#map-note,#form-msg,#where,#ledger-empty,#when,#cf-turnstile,.hp,#t-people,#t-countries,#t-regions,' +
-    '.voice:not(.add)>h3';
+    '.voice:not(.add)>h3:not(.tr)';
   var HOLDS = 'input,select,textarea,button,iframe,[id]';
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
