@@ -1,4 +1,4 @@
-// Lists every English string on the homepage into public/i18n/en.json, and checks each language file against it.
+// Lists every English string on the homepage and the resources page into public/i18n/en.json, and checks each language file against it.
 //
 //   npm install --no-save jsdom      (once; jsdom is only needed for this tool)
 //   node tools/i18n-extract.mjs       writes public/i18n/en.json and prints what each language is missing
@@ -18,6 +18,9 @@ const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://livecarn
 dom.window.fetch = () => Promise.reject(new Error('offline'));
 dom.window.eval(read('public/i18n.js'));
 const keys = new Set(dom.window.LC.collect(dom.window.document).map(u => u.key).filter(Boolean));
+
+// The resources page shares the same language files.
+for (const u of (() => { const d = new JSDOM(read('public/resources/index.html'), { runScripts: 'outside-only', url: 'https://livecarnivore.org/resources/' }); d.window.eval(read('public/i18n.js')); return d.window.LC.collect(d.window.document); })()) if (u.key) keys.add(u.key);
 
 // T('...') and T("...") in the page script; literals are evaluated so \u escapes become real characters.
 const script = html.slice(html.indexOf('<script>\n(function'));
