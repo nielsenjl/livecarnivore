@@ -1,6 +1,7 @@
 # Permanent (301) instead of the default temporary redirect.
 /about /about/ 301
 /shop /shop/ 301
+/resources /resources/ 301
 /giveaway /giveaway/ 301
 /privacy /privacy/ 301
 /terms /terms/ 301

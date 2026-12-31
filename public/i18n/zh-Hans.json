@@ -3,7 +3,7 @@
  "31 days.<span>Just meat.</span>": "31天。<span>只吃肉。</span>",
  "500 carnivores. One winner.": "500 位肉食者，1 位幸运得主。",
  "90-day challenge": "90天挑战",
- "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">关于</a> · <a href=\"/giveaway/\">抽奖活动</a> · <a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/field-guide/\">Field guide</a> · <a href=\"/meat-calendar/\">Meat calendar</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">关于</a> · <a href=\"/giveaway/\">抽奖活动</a> · <a href=\"/field-guide/\">实用指南</a> · <a href=\"/meat-calendar/\">肉食日历</a> · <a href=\"/privacy/\">隐私政策</a> · <a href=\"/terms/\">使用条款</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>名字可以不填</b>可以填名字、昵称，或者留空，这样会显示为“匿名食肉者”。",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>无需密码，无需付款</b>本网站没有可被盗用的账户，也不涉及银行卡信息。每个页面都通过 Cloudflare 使用安全的加密连接（HTTPS），人机验证会拦截虚假报名。",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>只有你能修改你的标记</b>我们只保存修改码的加密形式，从不保存修改码本身。新的修改码只会发送到该标记上已登记的邮箱。",
@@ -301,5 +301,13 @@
  "Skip to content": "跳到正文",
  "Show on map": "在地图上显示",
  "Field guide": "实用指南",
- "Free 30-Day Field Guide": "免费 30 天指南"
+ "Free 30-Day Field Guide": "免费 30 天指南",
+ "Tira Cole's site on meat-based eating, with a getting-started guide, FAQs, recipes, book and podcast picks, and pages on livestock farming.": "Tira Cole 的肉食饮食网站，有入门指南、常见问题、食谱、书籍和播客推荐，以及畜牧业专题页面。",
+ "Tira Cole's free directory of ranchers, farmers, butchers and fishers in several countries. Find meat, seafood, eggs and dairy, and buy direct.": "Tira Cole 创办的免费名录，收录多个国家的牧场、农户、肉铺和渔民。查找肉类、海鲜、蛋和奶制品，直接向卖家购买。",
+ "Carnivore Resources | Live Carnivore": "肉食资源 | Live Carnivore",
+ "Carnivore resources: doctors, creators and podcasts, getting started and recipes, where to buy meat, and community, books and research.": "肉食资源：医生、创作者和播客，入门与食谱，哪里买肉，以及社区、书籍和研究。",
+ "Back to the map": "返回地图",
+ "Resource groups": "资源分类",
+ "Browse resources": "浏览资源",
+ "Doctors, creators, recipes, places to buy meat and community picks, all in one place.": "医生、创作者、食谱、买肉渠道和社区推荐，尽在一处。"
 }

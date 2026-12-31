@@ -3,7 +3,7 @@
  "31 days.<span>Just meat.</span>": "31 giorni.<span>Solo carne.</span>",
  "500 carnivores. One winner.": "500 carnivori. Una sola persona vince.",
  "90-day challenge": "Sfida di 90 giorni",
- "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Info</a> · <a href=\"/giveaway/\">Concorso</a> · <a href=\"/privacy/\">Informativa sulla privacy</a> · <a href=\"/terms/\">Condizioni d’uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
+ "<a href=\"/about/\">About</a> · <a href=\"/giveaway/\">Giveaway</a> · <a href=\"/field-guide/\">Field guide</a> · <a href=\"/meat-calendar/\">Meat calendar</a> · <a href=\"/privacy/\">Privacy Policy</a> · <a href=\"/terms/\">Terms of Use</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>": "<a href=\"/about/\">Info</a> · <a href=\"/giveaway/\">Concorso</a> · <a href=\"/field-guide/\">Guida pratica</a> · <a href=\"/meat-calendar/\">Calendario della carne</a> · <a href=\"/privacy/\">Informativa sulla privacy</a> · <a href=\"/terms/\">Condizioni d’uso</a> · <a href=\"mailto:contact@livecarnivore.org\">contact@livecarnivore.org</a>",
  "<b>A name is optional</b>Use a first name, a nickname, or leave it blank to show as \"Anonymous carnivore\".": "<b>Il nome è facoltativo</b>Usa un nome, un soprannome o lascialo vuoto per comparire come «Carnivoro anonimo».",
  "<b>No passwords, no payments</b>There's no account to break into and no card details on this site. Every page uses a secure, encrypted connection (HTTPS) through Cloudflare, and a bot check keeps out fake sign-ups.": "<b>Niente password, niente pagamenti</b>Non c’è nessun account da violare e nessun dato di carta su questo sito. Ogni pagina usa una connessione sicura e cifrata (HTTPS) tramite Cloudflare, e un controllo anti-bot blocca le iscrizioni false.",
  "<b>Only you can change your pin</b>We store only a scrambled version of your edit code, never the code itself. A new code is only ever emailed to the address already on your pin.": "<b>Solo tu puoi cambiare il tuo segnaposto</b>Conserviamo solo una versione cifrata del tuo codice di modifica, mai il codice stesso. Un nuovo codice viene inviato solo all’indirizzo già associato al tuo segnaposto.",
@@ -301,5 +301,13 @@
  "Skip to content": "Vai al contenuto",
  "Show on map": "Mostra sulla mappa",
  "Field guide": "Guida pratica",
- "Free 30-Day Field Guide": "Guida pratica di 30 giorni gratis"
+ "Free 30-Day Field Guide": "Guida pratica di 30 giorni gratis",
+ "Tira Cole's site on meat-based eating, with a getting-started guide, FAQs, recipes, book and podcast picks, and pages on livestock farming.": "Il sito di Tira Cole sull’alimentazione a base di carne, con una guida per iniziare, domande frequenti, ricette, libri e podcast consigliati e pagine sull’allevamento.",
+ "Tira Cole's free directory of ranchers, farmers, butchers and fishers in several countries. Find meat, seafood, eggs and dairy, and buy direct.": "L’elenco gratuito di Tira Cole di allevatori, agricoltori, macellai e pescatori in diversi Paesi. Trova carne, pesce, uova e latticini e compra direttamente.",
+ "Carnivore Resources | Live Carnivore": "Risorse carnivore | Live Carnivore",
+ "Carnivore resources: doctors, creators and podcasts, getting started and recipes, where to buy meat, and community, books and research.": "Risorse carnivore: medici, creator e podcast, primi passi e ricette, dove comprare la carne, e comunità, libri e ricerca.",
+ "Back to the map": "Torna alla mappa",
+ "Resource groups": "Categorie di risorse",
+ "Browse resources": "Esplora le risorse",
+ "Doctors, creators, recipes, places to buy meat and community picks, all in one place.": "Medici, creator, ricette, dove comprare la carne e comunità consigliate, tutto in un posto."
 }
