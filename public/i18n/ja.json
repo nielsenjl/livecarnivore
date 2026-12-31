@@ -309,5 +309,8 @@
  "Back to the map": "地図に戻る",
  "Resource groups": "リソースの分類",
  "Browse resources": "リソースを見る",
- "Doctors, creators, recipes, places to buy meat and community picks, all in one place.": "医師、クリエイター、レシピ、肉の購入先、おすすめのコミュニティをまとめて紹介します。"
+ "Doctors, creators, recipes, places to buy meat and community picks, all in one place.": "医師、クリエイター、レシピ、肉の購入先、おすすめのコミュニティをまとめて紹介します。",
+ "Keto macro calculator": "ケトのマクロ計算ツール",
+ "A free keto calculator on an outside site that estimates your daily protein and fat. It's built for keto, so set carbs to 0 for carnivore. Estimates only, not medical advice.": "1日のたんぱく質と脂質の目安を計算できる、外部サイトの無料ケト計算ツールです。ケト向けに作られているので、カーニボアの場合は炭水化物を0に設定してください。あくまで目安であり、医学的な助言ではありません。",
+ "Open the calculator": "計算ツールを開く"
 }
